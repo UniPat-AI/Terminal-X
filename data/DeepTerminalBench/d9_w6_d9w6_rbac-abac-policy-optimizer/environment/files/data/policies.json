@@ -1,0 +1,8202 @@
+[
+  {
+    "policy_id": "pol_0346",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "billing",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 51,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0112",
+    "type": "RBAC",
+    "role": "hr_viewer",
+    "resource_type": "repository",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 44,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0337",
+    "type": "RBAC",
+    "role": "data_admin",
+    "resource_type": "certificate",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 66,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0063",
+    "type": "RBAC",
+    "role": "devops_engineer",
+    "resource_type": "billing",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 79,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0232",
+    "type": "RBAC",
+    "role": "contractor",
+    "resource_type": "pipeline",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 26,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0710",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "dashboard",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 78,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0605",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 22,
+    "conditions": "user.years_experience >= 9 and user.department == \"devops\""
+  },
+  {
+    "policy_id": "pol_0364",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "user_profile",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 21,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0742",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 38,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0113",
+    "type": "RBAC",
+    "role": "data_analyst",
+    "resource_type": "deployment",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 56,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0327",
+    "type": "RBAC",
+    "role": "sales_lead",
+    "resource_type": "billing",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 33,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0570",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 32,
+    "conditions": "user.active == True and user.years_experience >= 4 and user.department in [\"devops\"]"
+  },
+  {
+    "policy_id": "pol_0592",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 97,
+    "conditions": "user.department in [\"engineering\", \"data\", \"finance\", \"devops\"]"
+  },
+  {
+    "policy_id": "pol_0030",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "environment",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 58,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0203",
+    "type": "RBAC",
+    "role": "team_lead",
+    "resource_type": "server",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 79,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0453",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "repository",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 21,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0131",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "container",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 3,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0026",
+    "type": "RBAC",
+    "role": "service_account",
+    "resource_type": "pipeline",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 57,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0451",
+    "type": "RBAC",
+    "role": "intern",
+    "resource_type": "secret",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 20,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0415",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "configuration",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 21,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0679",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 41,
+    "conditions": "user.department in [\"data\", \"engineering\", \"devops\", \"product\"]"
+  },
+  {
+    "policy_id": "pol_0134",
+    "type": "RBAC",
+    "role": "legal_viewer",
+    "resource_type": "metric",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 55,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0073",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "user_profile",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0379",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "pipeline",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 10,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0423",
+    "type": "RBAC",
+    "role": "qa_tester",
+    "resource_type": "deployment",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 32,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0529",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 82,
+    "conditions": "user.team_size <= 19"
+  },
+  {
+    "policy_id": "pol_0449",
+    "type": "RBAC",
+    "role": "finance_analyst",
+    "resource_type": "report",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 37,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0404",
+    "type": "RBAC",
+    "role": "product_manager",
+    "resource_type": "deployment",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 96,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0240",
+    "type": "RBAC",
+    "role": "legal_analyst",
+    "resource_type": "dashboard",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 1,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0623",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 33,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0012",
+    "type": "RBAC",
+    "role": "data_analyst",
+    "resource_type": "container",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 40,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0510",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 92,
+    "conditions": "user.years_experience >= 3 and user.department == \"data\""
+  },
+  {
+    "policy_id": "pol_0109",
+    "type": "RBAC",
+    "role": "finance_viewer",
+    "resource_type": "server",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 14,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0149",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "billing",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 36,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0429",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "dashboard",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 26,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0271",
+    "type": "RBAC",
+    "role": "hr_admin",
+    "resource_type": "audit_log",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 73,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0712",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 37,
+    "conditions": "user.department == \"finance\""
+  },
+  {
+    "policy_id": "pol_0573",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 71,
+    "conditions": "user.department in [\"sales\", \"data\", \"qa\"]"
+  },
+  {
+    "policy_id": "pol_0355",
+    "type": "RBAC",
+    "role": "org_manager",
+    "resource_type": "user_profile",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 49,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0276",
+    "type": "RBAC",
+    "role": "external_auditor",
+    "resource_type": "container",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 6,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0252",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "secret",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 87,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0254",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "database",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0777",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 76,
+    "conditions": "user.clearance_level >= 3 and user.location in [\"ap-northeast\", \"eu-west\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0504",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 21,
+    "conditions": "user.years_experience >= 4"
+  },
+  {
+    "policy_id": "pol_0074",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "user_profile",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 69,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0306",
+    "type": "RBAC",
+    "role": "org_manager",
+    "resource_type": "environment",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 73,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0418",
+    "type": "RBAC",
+    "role": "external_auditor",
+    "resource_type": "metric",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 90,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0599",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "report",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 75,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0244",
+    "type": "RBAC",
+    "role": "hr_viewer",
+    "resource_type": "document",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 17,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0217",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "configuration",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 72,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0417",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "user_profile",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 43,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0813",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "*",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 95,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0695",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "report",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 54,
+    "conditions": "user.active == True"
+  },
+  {
+    "policy_id": "pol_0064",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "user_profile",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 24,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0497",
+    "type": "RBAC",
+    "role": "data_engineer",
+    "resource_type": "api_endpoint",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 19,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0367",
+    "type": "RBAC",
+    "role": "qa_tester",
+    "resource_type": "database",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 17,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0515",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 67,
+    "conditions": "user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0542",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "dashboard",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 80,
+    "conditions": "user.years_experience >= 4 and user.clearance_level >= 3"
+  },
+  {
+    "policy_id": "pol_0675",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 12,
+    "conditions": "user.department == \"product\""
+  },
+  {
+    "policy_id": "pol_0339",
+    "type": "RBAC",
+    "role": "senior_engineer",
+    "resource_type": "alert",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 64,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0272",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "configuration",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 30,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0089",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "environment",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 6,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0544",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "configuration",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 80,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0762",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 76,
+    "conditions": "user.team_size <= 39"
+  },
+  {
+    "policy_id": "pol_0441",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "environment",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 72,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0446",
+    "type": "RBAC",
+    "role": "intern",
+    "resource_type": "billing",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 60,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0050",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "environment",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 71,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0070",
+    "type": "RBAC",
+    "role": "qa_engineer",
+    "resource_type": "billing",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 15,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0148",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "environment",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 11,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0637",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 91,
+    "conditions": "user.team_size <= 33"
+  },
+  {
+    "policy_id": "pol_0571",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 92,
+    "conditions": "user.years_experience >= 10 and user.department == \"marketing\""
+  },
+  {
+    "policy_id": "pol_0163",
+    "type": "RBAC",
+    "role": "product_owner",
+    "resource_type": "metric",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 35,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0663",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 62,
+    "conditions": "user.clearance_level >= 4 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0057",
+    "type": "RBAC",
+    "role": "qa_tester",
+    "resource_type": "certificate",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 98,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0650",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 93,
+    "conditions": "user.department in [\"marketing\", \"engineering\"]"
+  },
+  {
+    "policy_id": "pol_0432",
+    "type": "RBAC",
+    "role": "intern",
+    "resource_type": "deployment",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 68,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0315",
+    "type": "RBAC",
+    "role": "scrum_master",
+    "resource_type": "server",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 2,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0082",
+    "type": "RBAC",
+    "role": "finance_analyst",
+    "resource_type": "dashboard",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 39,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0117",
+    "type": "RBAC",
+    "role": "qa_engineer",
+    "resource_type": "log",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 88,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0208",
+    "type": "RBAC",
+    "role": "devops_viewer",
+    "resource_type": "container",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 48,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0069",
+    "type": "RBAC",
+    "role": "sales_viewer",
+    "resource_type": "configuration",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 40,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0145",
+    "type": "RBAC",
+    "role": "qa_lead",
+    "resource_type": "repository",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 77,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0253",
+    "type": "RBAC",
+    "role": "scrum_master",
+    "resource_type": "database",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 60,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0360",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "server",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 49,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0802",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "*",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 84,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0236",
+    "type": "RBAC",
+    "role": "legal_viewer",
+    "resource_type": "repository",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 71,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0701",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 37,
+    "conditions": "user.clearance_level >= 1 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0184",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "document",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 52,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0076",
+    "type": "RBAC",
+    "role": "hr_admin",
+    "resource_type": "configuration",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 3,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0114",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "secret",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 86,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0587",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 11,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0538",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 59,
+    "conditions": "user.active == True and user.years_experience >= 5 and user.department in [\"legal\", \"product\"]"
+  },
+  {
+    "policy_id": "pol_0474",
+    "type": "RBAC",
+    "role": "scrum_master",
+    "resource_type": "billing",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 50,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0810",
+    "type": "RBAC",
+    "role": "admin",
+    "resource_type": "*",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 86,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0398",
+    "type": "RBAC",
+    "role": "marketing_viewer",
+    "resource_type": "database",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 8,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0036",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "api_endpoint",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 75,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0396",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "database",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 18,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0726",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "report",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 27,
+    "conditions": "user.active == True"
+  },
+  {
+    "policy_id": "pol_0662",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "configuration",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 14,
+    "conditions": "user.department == \"devops\""
+  },
+  {
+    "policy_id": "pol_0176",
+    "type": "RBAC",
+    "role": "devops_viewer",
+    "resource_type": "database",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 8,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0676",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 95,
+    "conditions": "user.department == \"support\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0248",
+    "type": "RBAC",
+    "role": "api_consumer",
+    "resource_type": "container",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 48,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0065",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "dashboard",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 1,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0533",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 87,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0519",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "configuration",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 16,
+    "conditions": "user.clearance_level >= 1 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0440",
+    "type": "RBAC",
+    "role": "qa_tester",
+    "resource_type": "log",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 91,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0368",
+    "type": "RBAC",
+    "role": "scrum_master",
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 81,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0043",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "repository",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 85,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0773",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 99,
+    "conditions": "user.clearance_level >= 2 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0223",
+    "type": "RBAC",
+    "role": "devops_engineer",
+    "resource_type": "secret",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 95,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0401",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "dashboard",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 65,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0167",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "api_endpoint",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 68,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0664",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 64,
+    "conditions": "user.location in [\"ap-northeast\", \"eu-west\"]"
+  },
+  {
+    "policy_id": "pol_0476",
+    "type": "RBAC",
+    "role": "scrum_master",
+    "resource_type": "environment",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 55,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0387",
+    "type": "RBAC",
+    "role": "external_auditor",
+    "resource_type": "billing",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 28,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0121",
+    "type": "RBAC",
+    "role": "hr_manager",
+    "resource_type": "configuration",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 58,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0765",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 91,
+    "conditions": "user.location in [\"eu-west\", \"ap-northeast\", \"ap-southeast\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0795",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 30,
+    "conditions": "user.clearance_level >= 2 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0657",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 98,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0715",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 93,
+    "conditions": "user.active == True"
+  },
+  {
+    "policy_id": "pol_0612",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 97,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0626",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 29,
+    "conditions": "user.location in [\"eu-west\"]"
+  },
+  {
+    "policy_id": "pol_0561",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 43,
+    "conditions": "user.location in [\"ap-southeast\", \"us-east\", \"eu-west\"]"
+  },
+  {
+    "policy_id": "pol_0437",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "document",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 31,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0754",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 18,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0455",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "alert",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 72,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0764",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 95,
+    "conditions": "user.years_experience >= 10 and user.clearance_level >= 3"
+  },
+  {
+    "policy_id": "pol_0293",
+    "type": "RBAC",
+    "role": "hr_viewer",
+    "resource_type": "api_endpoint",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 57,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0633",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 62,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0372",
+    "type": "RBAC",
+    "role": "qa_engineer",
+    "resource_type": "server",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 69,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0029",
+    "type": "RBAC",
+    "role": "contractor",
+    "resource_type": "secret",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 96,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0390",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "container",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 88,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0462",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "server",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 14,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0265",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "user_profile",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 67,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0752",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 78,
+    "conditions": "user.clearance_level >= 3 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0164",
+    "type": "RBAC",
+    "role": "team_lead",
+    "resource_type": "report",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 87,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0609",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 47,
+    "conditions": "user.active == True and user.years_experience >= 1 and user.department in [\"engineering\", \"marketing\", \"legal\"]"
+  },
+  {
+    "policy_id": "pol_0375",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "deployment",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 49,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0594",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 12,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0687",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 89,
+    "conditions": "user.team_size <= 21"
+  },
+  {
+    "policy_id": "pol_0166",
+    "type": "RBAC",
+    "role": "sales_viewer",
+    "resource_type": "repository",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 87,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0316",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "billing",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 63,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0772",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 46,
+    "conditions": "user.clearance_level >= 1 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0210",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "container",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 81,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0723",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 7,
+    "conditions": "user.years_experience >= 2 and user.department == \"support\""
+  },
+  {
+    "policy_id": "pol_0003",
+    "type": "RBAC",
+    "role": "hr_viewer",
+    "resource_type": "document",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 68,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0103",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "server",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0228",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "server",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 26,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0196",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "log",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 84,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0021",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "document",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 100,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0520",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 28,
+    "conditions": "user.location in [\"eu-west\", \"eu-central\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0644",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "secret",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 36,
+    "conditions": "user.team_size <= 31"
+  },
+  {
+    "policy_id": "pol_0728",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 2,
+    "conditions": "user.location in [\"eu-central\", \"us-west\"]"
+  },
+  {
+    "policy_id": "pol_0420",
+    "type": "RBAC",
+    "role": "contractor",
+    "resource_type": "audit_log",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 4,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0393",
+    "type": "RBAC",
+    "role": "marketing_viewer",
+    "resource_type": "repository",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 31,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0188",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "certificate",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 59,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0332",
+    "type": "RBAC",
+    "role": "api_consumer",
+    "resource_type": "environment",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 9,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0266",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "document",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 88,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0467",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "container",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0549",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 43,
+    "conditions": "user.mfa_enabled == True and user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0670",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 2,
+    "conditions": "user.years_experience >= 3 and user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0347",
+    "type": "RBAC",
+    "role": "ux_researcher",
+    "resource_type": "deployment",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 22,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0724",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 64,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0038",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "document",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 92,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0201",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "repository",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 13,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0263",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "api_endpoint",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 37,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0444",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "log",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 86,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0399",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "secret",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 53,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0714",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "configuration",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 83,
+    "conditions": "user.department == \"support\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0717",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 97,
+    "conditions": "user.location in [\"ap-southeast\", \"eu-central\", \"eu-west\"]"
+  },
+  {
+    "policy_id": "pol_0249",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "alert",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 10,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0292",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "configuration",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 58,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0295",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "metric",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 77,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0048",
+    "type": "RBAC",
+    "role": "finance_analyst",
+    "resource_type": "audit_log",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 64,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0127",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "deployment",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 92,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0035",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "database",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0796",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "configuration",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 42,
+    "conditions": "user.department == \"hr\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0312",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "api_endpoint",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 24,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0711",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 64,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0601",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "dashboard",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 49,
+    "conditions": "user.department in [\"support\", \"sales\", \"marketing\"]"
+  },
+  {
+    "policy_id": "pol_0788",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 79,
+    "conditions": "user.department == \"product\""
+  },
+  {
+    "policy_id": "pol_0562",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "configuration",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 52,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0738",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "secret",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 26,
+    "conditions": "user.department in [\"devops\", \"marketing\", \"finance\"]"
+  },
+  {
+    "policy_id": "pol_0128",
+    "type": "RBAC",
+    "role": "ux_designer",
+    "resource_type": "log",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 28,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0430",
+    "type": "RBAC",
+    "role": "devops_engineer",
+    "resource_type": "repository",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 55,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0092",
+    "type": "RBAC",
+    "role": "devops_viewer",
+    "resource_type": "audit_log",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 86,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0094",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "environment",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 45,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0245",
+    "type": "RBAC",
+    "role": "product_owner",
+    "resource_type": "configuration",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 12,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0411",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "dashboard",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 40,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0806",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "*",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 91,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0056",
+    "type": "RBAC",
+    "role": "legal_analyst",
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 39,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0006",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "billing",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 81,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0585",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 37,
+    "conditions": "user.department == \"devops\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0499",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "alert",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 58,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0220",
+    "type": "RBAC",
+    "role": "sales_lead",
+    "resource_type": "pipeline",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 15,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0125",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 72,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0809",
+    "type": "RBAC",
+    "role": "admin",
+    "resource_type": "*",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 91,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0350",
+    "type": "RBAC",
+    "role": "finance_analyst",
+    "resource_type": "report",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0438",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "alert",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 88,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0294",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "metric",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 94,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0152",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "alert",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 34,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0108",
+    "type": "RBAC",
+    "role": "intern",
+    "resource_type": "configuration",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 17,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0625",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 53,
+    "conditions": "user.years_experience >= 4 and user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0603",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 30,
+    "conditions": "user.clearance_level >= 4 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0261",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "audit_log",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 48,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0273",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "certificate",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 7,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0442",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "database",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 61,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0456",
+    "type": "RBAC",
+    "role": "finance_analyst",
+    "resource_type": "alert",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 93,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0521",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 44,
+    "conditions": "user.years_experience >= 6"
+  },
+  {
+    "policy_id": "pol_0582",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 13,
+    "conditions": "user.clearance_level >= 3 and user.location in [\"us-west\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0308",
+    "type": "RBAC",
+    "role": "scrum_master",
+    "resource_type": "billing",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 21,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0032",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "database",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 81,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0471",
+    "type": "RBAC",
+    "role": "intern",
+    "resource_type": "log",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 97,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0024",
+    "type": "RBAC",
+    "role": "data_engineer",
+    "resource_type": "dashboard",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 2,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0539",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 29,
+    "conditions": "user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0783",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 98,
+    "conditions": "user.team_size <= 10"
+  },
+  {
+    "policy_id": "pol_0180",
+    "type": "RBAC",
+    "role": "team_lead",
+    "resource_type": "alert",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 10,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0118",
+    "type": "RBAC",
+    "role": "legal_viewer",
+    "resource_type": "log",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 85,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0741",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 51,
+    "conditions": "user.location in [\"us-west\", \"ap-southeast\"]"
+  },
+  {
+    "policy_id": "pol_0371",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "configuration",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 9,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0305",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "document",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 64,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0489",
+    "type": "RBAC",
+    "role": "data_analyst",
+    "resource_type": "repository",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 78,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0054",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "server",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 21,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0495",
+    "type": "RBAC",
+    "role": "data_engineer",
+    "resource_type": "document",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 19,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0100",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "alert",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 26,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0718",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 94,
+    "conditions": "user.active == True and user.years_experience >= 9 and user.department in [\"marketing\", \"hr\"]"
+  },
+  {
+    "policy_id": "pol_0443",
+    "type": "RBAC",
+    "role": "product_owner",
+    "resource_type": "environment",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 65,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0569",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 40,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0545",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 76,
+    "conditions": "user.team_size <= 30"
+  },
+  {
+    "policy_id": "pol_0564",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 74,
+    "conditions": "user.years_experience >= 7 and user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0040",
+    "type": "RBAC",
+    "role": "marketing_viewer",
+    "resource_type": "repository",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 91,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0122",
+    "type": "RBAC",
+    "role": "data_engineer",
+    "resource_type": "pipeline",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 87,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0424",
+    "type": "RBAC",
+    "role": "hr_admin",
+    "resource_type": "container",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 41,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0359",
+    "type": "RBAC",
+    "role": "product_manager",
+    "resource_type": "audit_log",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 5,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0801",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "*",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 99,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0216",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "database",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 79,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0784",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 46,
+    "conditions": "user.mfa_enabled == True and user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0595",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 94,
+    "conditions": "user.department in [\"devops\", \"finance\", \"product\", \"legal\"]"
+  },
+  {
+    "policy_id": "pol_0686",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 58,
+    "conditions": "user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0630",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 22,
+    "conditions": "user.years_experience >= 6 and user.department == \"product\""
+  },
+  {
+    "policy_id": "pol_0185",
+    "type": "RBAC",
+    "role": "contractor",
+    "resource_type": "api_endpoint",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 89,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0794",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 9,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0688",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 94,
+    "conditions": "user.years_experience >= 9"
+  },
+  {
+    "policy_id": "pol_0052",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 5,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0557",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 52,
+    "conditions": "user.clearance_level >= 1 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0419",
+    "type": "RBAC",
+    "role": "devops_engineer",
+    "resource_type": "billing",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 78,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0362",
+    "type": "RBAC",
+    "role": "sales_lead",
+    "resource_type": "configuration",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 18,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0528",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 4,
+    "conditions": "user.department == \"qa\""
+  },
+  {
+    "policy_id": "pol_0703",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 44,
+    "conditions": "user.location in [\"eu-central\", \"eu-west\"]"
+  },
+  {
+    "policy_id": "pol_0077",
+    "type": "RBAC",
+    "role": "data_analyst",
+    "resource_type": "deployment",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 46,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0757",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "dashboard",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 8,
+    "conditions": "user.clearance_level >= 4 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0226",
+    "type": "RBAC",
+    "role": "contractor",
+    "resource_type": "alert",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 96,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0674",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 26,
+    "conditions": "user.clearance_level >= 2"
+  },
+  {
+    "policy_id": "pol_0722",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 61,
+    "conditions": "user.years_experience >= 2"
+  },
+  {
+    "policy_id": "pol_0583",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 82,
+    "conditions": "user.clearance_level >= 3 and user.location in [\"eu-central\", \"us-west\", \"eu-west\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0581",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 36,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0565",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 3,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0084",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "pipeline",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 4,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0689",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "report",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 17,
+    "conditions": "user.years_experience >= 6 and user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0234",
+    "type": "RBAC",
+    "role": "devops_viewer",
+    "resource_type": "container",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 59,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0506",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 22,
+    "conditions": "user.department == \"devops\""
+  },
+  {
+    "policy_id": "pol_0072",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "document",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 44,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0684",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 19,
+    "conditions": "user.team_size <= 24"
+  },
+  {
+    "policy_id": "pol_0624",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 20,
+    "conditions": "user.team_size <= 31"
+  },
+  {
+    "policy_id": "pol_0566",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 43,
+    "conditions": "user.active == True and user.years_experience >= 10 and user.department in [\"finance\", \"qa\", \"sales\", \"data\"]"
+  },
+  {
+    "policy_id": "pol_0466",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "alert",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 94,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0066",
+    "type": "RBAC",
+    "role": "senior_engineer",
+    "resource_type": "document",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 16,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0321",
+    "type": "RBAC",
+    "role": "sales_viewer",
+    "resource_type": "certificate",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 77,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0431",
+    "type": "RBAC",
+    "role": "legal_viewer",
+    "resource_type": "report",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 48,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0268",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "document",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 3,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0593",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 83,
+    "conditions": "user.location in [\"eu-west\", \"us-east\", \"eu-central\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0737",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 32,
+    "conditions": "user.mfa_enabled == True and user.clearance_level >= 2"
+  },
+  {
+    "policy_id": "pol_0333",
+    "type": "RBAC",
+    "role": "team_lead",
+    "resource_type": "deployment",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 92,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0349",
+    "type": "RBAC",
+    "role": "ux_researcher",
+    "resource_type": "server",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 93,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0680",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 33,
+    "conditions": "user.years_experience >= 10"
+  },
+  {
+    "policy_id": "pol_0555",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 82,
+    "conditions": "user.team_size <= 32"
+  },
+  {
+    "policy_id": "pol_0470",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "log",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 27,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0540",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 29,
+    "conditions": "user.department == \"finance\""
+  },
+  {
+    "policy_id": "pol_0307",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "report",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 16,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0055",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "configuration",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 96,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0817",
+    "type": "RBAC",
+    "role": "admin",
+    "resource_type": "*",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 92,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0119",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "api_endpoint",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 75,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0811",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "*",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 80,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0642",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 68,
+    "conditions": "user.department in [\"marketing\"]"
+  },
+  {
+    "policy_id": "pol_0205",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "log",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 88,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0247",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "deployment",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 60,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0304",
+    "type": "RBAC",
+    "role": "tech_writer",
+    "resource_type": "repository",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0395",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "configuration",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 56,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0616",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 84,
+    "conditions": "user.department in [\"product\", \"marketing\", \"devops\", \"finance\"]"
+  },
+  {
+    "policy_id": "pol_0691",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 46,
+    "conditions": "user.clearance_level >= 3"
+  },
+  {
+    "policy_id": "pol_0768",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 85,
+    "conditions": "user.department == \"marketing\""
+  },
+  {
+    "policy_id": "pol_0636",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 47,
+    "conditions": "user.years_experience >= 1 and user.department == \"finance\""
+  },
+  {
+    "policy_id": "pol_0343",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "audit_log",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 55,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0233",
+    "type": "RBAC",
+    "role": "product_manager",
+    "resource_type": "container",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 8,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0224",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "audit_log",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 4,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0011",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "configuration",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 17,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0766",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 19,
+    "conditions": "user.clearance_level >= 4 and user.location in [\"us-west\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0503",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 26,
+    "conditions": "user.years_experience >= 7 and user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0567",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 50,
+    "conditions": "user.active == True and user.years_experience >= 2 and user.department in [\"engineering\", \"marketing\"]"
+  },
+  {
+    "policy_id": "pol_0700",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 49,
+    "conditions": "user.mfa_enabled == True and user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0816",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "*",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 81,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0310",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "certificate",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 47,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0678",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 92,
+    "conditions": "user.location in [\"ap-northeast\", \"us-west\", \"ap-southeast\"]"
+  },
+  {
+    "policy_id": "pol_0051",
+    "type": "RBAC",
+    "role": "devops_viewer",
+    "resource_type": "environment",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 19,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0786",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 1,
+    "conditions": "user.location in [\"ap-northeast\", \"eu-central\"]"
+  },
+  {
+    "policy_id": "pol_0171",
+    "type": "RBAC",
+    "role": "senior_engineer",
+    "resource_type": "server",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 17,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0322",
+    "type": "RBAC",
+    "role": "hr_admin",
+    "resource_type": "secret",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 4,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0652",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 91,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0081",
+    "type": "RBAC",
+    "role": "qa_engineer",
+    "resource_type": "secret",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 12,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0004",
+    "type": "RBAC",
+    "role": "qa_engineer",
+    "resource_type": "secret",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 21,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0648",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 17,
+    "conditions": "user.mfa_enabled == True and user.clearance_level >= 3"
+  },
+  {
+    "policy_id": "pol_0551",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 72,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0725",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 69,
+    "conditions": "user.years_experience >= 4 and user.department == \"data\""
+  },
+  {
+    "policy_id": "pol_0769",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 94,
+    "conditions": "user.department == \"legal\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0787",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 44,
+    "conditions": "user.active == True and user.years_experience >= 8 and user.department in [\"legal\", \"marketing\"]"
+  },
+  {
+    "policy_id": "pol_0193",
+    "type": "RBAC",
+    "role": "contractor",
+    "resource_type": "deployment",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 9,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0288",
+    "type": "RBAC",
+    "role": "api_consumer",
+    "resource_type": "report",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 69,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0190",
+    "type": "RBAC",
+    "role": "ux_designer",
+    "resource_type": "pipeline",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 14,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0693",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 96,
+    "conditions": "user.team_size <= 10"
+  },
+  {
+    "policy_id": "pol_0496",
+    "type": "RBAC",
+    "role": "marketing_viewer",
+    "resource_type": "dashboard",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 69,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0815",
+    "type": "RBAC",
+    "role": "admin",
+    "resource_type": "*",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 87,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0492",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "log",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 79,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0243",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "server",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 11,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0405",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "metric",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 23,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0622",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 28,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0454",
+    "type": "RBAC",
+    "role": "external_auditor",
+    "resource_type": "alert",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 64,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0410",
+    "type": "RBAC",
+    "role": "qa_engineer",
+    "resource_type": "document",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 85,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0016",
+    "type": "RBAC",
+    "role": "contractor",
+    "resource_type": "document",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 53,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0133",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "container",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 90,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0239",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "metric",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 56,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0397",
+    "type": "RBAC",
+    "role": "admin",
+    "resource_type": "report",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 23,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0366",
+    "type": "RBAC",
+    "role": "ux_designer",
+    "resource_type": "environment",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 37,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0464",
+    "type": "RBAC",
+    "role": "sales_lead",
+    "resource_type": "user_profile",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 35,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0262",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "api_endpoint",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 59,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0409",
+    "type": "RBAC",
+    "role": "devops_viewer",
+    "resource_type": "container",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 48,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0137",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "billing",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 70,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0282",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "audit_log",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 38,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0655",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 23,
+    "conditions": "user.active == True and user.years_experience >= 6 and user.department in [\"hr\", \"data\"]"
+  },
+  {
+    "policy_id": "pol_0175",
+    "type": "RBAC",
+    "role": "sales_lead",
+    "resource_type": "secret",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 10,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0106",
+    "type": "RBAC",
+    "role": "data_admin",
+    "resource_type": "secret",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 4,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0747",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 73,
+    "conditions": "user.department == \"marketing\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0668",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 47,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0177",
+    "type": "RBAC",
+    "role": "devops_engineer",
+    "resource_type": "report",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 63,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0222",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "database",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 56,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0699",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 91,
+    "conditions": "user.clearance_level >= 2 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0618",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "secret",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 69,
+    "conditions": "user.active == True and user.years_experience >= 7 and user.department in [\"sales\", \"finance\", \"product\", \"devops\"]"
+  },
+  {
+    "policy_id": "pol_0275",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "repository",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 23,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0579",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 13,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0800",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "*",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 97,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0299",
+    "type": "RBAC",
+    "role": "external_auditor",
+    "resource_type": "deployment",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 49,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0018",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "report",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 14,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0087",
+    "type": "RBAC",
+    "role": "api_consumer",
+    "resource_type": "server",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 5,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0351",
+    "type": "RBAC",
+    "role": "ux_researcher",
+    "resource_type": "certificate",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 52,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0323",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "server",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 89,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0230",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "metric",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 79,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0267",
+    "type": "RBAC",
+    "role": "hr_manager",
+    "resource_type": "container",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 57,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0388",
+    "type": "RBAC",
+    "role": "sales_lead",
+    "resource_type": "alert",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 69,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0178",
+    "type": "RBAC",
+    "role": "data_engineer",
+    "resource_type": "environment",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 63,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0186",
+    "type": "RBAC",
+    "role": "api_consumer",
+    "resource_type": "user_profile",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 46,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0296",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "container",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 68,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0181",
+    "type": "RBAC",
+    "role": "org_manager",
+    "resource_type": "deployment",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 3,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0771",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 85,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0047",
+    "type": "RBAC",
+    "role": "data_engineer",
+    "resource_type": "document",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 64,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0135",
+    "type": "RBAC",
+    "role": "hr_viewer",
+    "resource_type": "alert",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 24,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0225",
+    "type": "RBAC",
+    "role": "finance_analyst",
+    "resource_type": "billing",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 31,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0357",
+    "type": "RBAC",
+    "role": "team_lead",
+    "resource_type": "api_endpoint",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 26,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0132",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "user_profile",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 18,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0151",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "server",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 95,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0491",
+    "type": "RBAC",
+    "role": "ux_researcher",
+    "resource_type": "server",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 62,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0789",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 34,
+    "conditions": "user.years_experience >= 5 and user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0139",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "certificate",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 89,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0527",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 16,
+    "conditions": "user.years_experience >= 1"
+  },
+  {
+    "policy_id": "pol_0115",
+    "type": "RBAC",
+    "role": "org_manager",
+    "resource_type": "deployment",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 77,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0211",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "log",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 63,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0161",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "configuration",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 41,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0502",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "dashboard",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 88,
+    "conditions": "user.location in [\"us-west\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0071",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "secret",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 73,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0653",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 36,
+    "conditions": "user.mfa_enabled == True and user.clearance_level >= 3"
+  },
+  {
+    "policy_id": "pol_0091",
+    "type": "RBAC",
+    "role": "qa_engineer",
+    "resource_type": "pipeline",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 37,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0610",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 19,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0493",
+    "type": "RBAC",
+    "role": "scrum_master",
+    "resource_type": "log",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 18,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0194",
+    "type": "RBAC",
+    "role": "hr_manager",
+    "resource_type": "configuration",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 58,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0027",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "user_profile",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 32,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0158",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "repository",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 39,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0804",
+    "type": "RBAC",
+    "role": "admin",
+    "resource_type": "*",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 90,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0468",
+    "type": "RBAC",
+    "role": "qa_lead",
+    "resource_type": "secret",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 71,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0812",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "*",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 96,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0744",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 32,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0328",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "api_endpoint",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 97,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0348",
+    "type": "RBAC",
+    "role": "org_manager",
+    "resource_type": "certificate",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 77,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0157",
+    "type": "RBAC",
+    "role": "product_owner",
+    "resource_type": "database",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 15,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0126",
+    "type": "RBAC",
+    "role": "product_owner",
+    "resource_type": "server",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 31,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0370",
+    "type": "RBAC",
+    "role": "tech_writer",
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 32,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0041",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "certificate",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 50,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0235",
+    "type": "RBAC",
+    "role": "tech_writer",
+    "resource_type": "repository",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 38,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0191",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "certificate",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 81,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0480",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "configuration",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 88,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0751",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 87,
+    "conditions": "user.active == True and user.years_experience >= 10 and user.department in [\"data\", \"engineering\", \"marketing\", \"devops\"]"
+  },
+  {
+    "policy_id": "pol_0530",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 22,
+    "conditions": "user.years_experience >= 4 and user.department == \"devops\""
+  },
+  {
+    "policy_id": "pol_0458",
+    "type": "RBAC",
+    "role": "data_admin",
+    "resource_type": "repository",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 85,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0596",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 9,
+    "conditions": "user.team_size <= 10"
+  },
+  {
+    "policy_id": "pol_0661",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 11,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0708",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 83,
+    "conditions": "user.location in [\"eu-central\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0302",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "document",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 39,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0461",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "server",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 88,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0781",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 54,
+    "conditions": "user.active == True"
+  },
+  {
+    "policy_id": "pol_0414",
+    "type": "RBAC",
+    "role": "devops_engineer",
+    "resource_type": "configuration",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 97,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0475",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "report",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 55,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0586",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "dashboard",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 24,
+    "conditions": "user.clearance_level >= 2"
+  },
+  {
+    "policy_id": "pol_0046",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "configuration",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 17,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0059",
+    "type": "RBAC",
+    "role": "senior_engineer",
+    "resource_type": "report",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 68,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0045",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "metric",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 99,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0588",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "dashboard",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 58,
+    "conditions": "user.team_size <= 29"
+  },
+  {
+    "policy_id": "pol_0289",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "api_endpoint",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 41,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0517",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 75,
+    "conditions": "user.team_size <= 28"
+  },
+  {
+    "policy_id": "pol_0547",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 84,
+    "conditions": "user.clearance_level >= 4 and user.location in [\"us-west\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0290",
+    "type": "RBAC",
+    "role": "legal_viewer",
+    "resource_type": "environment",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 47,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0730",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "report",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 59,
+    "conditions": "user.years_experience >= 5 and user.department == \"devops\""
+  },
+  {
+    "policy_id": "pol_0683",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 51,
+    "conditions": "user.department in [\"hr\", \"legal\", \"sales\", \"data\"]"
+  },
+  {
+    "policy_id": "pol_0729",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 68,
+    "conditions": "user.clearance_level >= 3 and user.location in [\"us-east\", \"eu-central\", \"us-west\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0179",
+    "type": "RBAC",
+    "role": "team_lead",
+    "resource_type": "container",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0287",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "environment",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 29,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0600",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 1,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0159",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "audit_log",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 91,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0001",
+    "type": "RBAC",
+    "role": "finance_viewer",
+    "resource_type": "server",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 77,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0382",
+    "type": "RBAC",
+    "role": "external_auditor",
+    "resource_type": "deployment",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 35,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0746",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 38,
+    "conditions": "user.clearance_level >= 4 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0704",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 47,
+    "conditions": "user.location in [\"ap-southeast\", \"us-east\", \"us-west\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0660",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 37,
+    "conditions": "user.active == True"
+  },
+  {
+    "policy_id": "pol_0727",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "configuration",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 88,
+    "conditions": "user.location in [\"ap-northeast\", \"us-east\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0352",
+    "type": "RBAC",
+    "role": "finance_analyst",
+    "resource_type": "billing",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 59,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0101",
+    "type": "RBAC",
+    "role": "external_auditor",
+    "resource_type": "audit_log",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 97,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0311",
+    "type": "RBAC",
+    "role": "tech_writer",
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 68,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0141",
+    "type": "RBAC",
+    "role": "hr_admin",
+    "resource_type": "environment",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 81,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0022",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "container",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 48,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0682",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 73,
+    "conditions": "user.team_size <= 37"
+  },
+  {
+    "policy_id": "pol_0509",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 2,
+    "conditions": "user.location in [\"eu-central\", \"us-west\", \"ap-southeast\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0487",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "metric",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 93,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0136",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "environment",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 94,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0373",
+    "type": "RBAC",
+    "role": "qa_tester",
+    "resource_type": "database",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 55,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0818",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "*",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 84,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0634",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 1,
+    "conditions": "user.department == \"qa\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0389",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "metric",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 47,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0422",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "document",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 40,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0098",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "database",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 12,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0033",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "pipeline",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 39,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0478",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "container",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0342",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "environment",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 57,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0341",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "secret",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 37,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0709",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 48,
+    "conditions": "user.years_experience >= 3 and user.department == \"finance\""
+  },
+  {
+    "policy_id": "pol_0213",
+    "type": "RBAC",
+    "role": "external_auditor",
+    "resource_type": "deployment",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 99,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0206",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "audit_log",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 28,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0748",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 59,
+    "conditions": "user.department in [\"support\"]"
+  },
+  {
+    "policy_id": "pol_0007",
+    "type": "RBAC",
+    "role": "devops_engineer",
+    "resource_type": "log",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 36,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0264",
+    "type": "RBAC",
+    "role": "org_manager",
+    "resource_type": "server",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 90,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0187",
+    "type": "RBAC",
+    "role": "product_manager",
+    "resource_type": "configuration",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0692",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 85,
+    "conditions": "user.mfa_enabled == True and user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0300",
+    "type": "RBAC",
+    "role": "qa_lead",
+    "resource_type": "audit_log",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 39,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0086",
+    "type": "RBAC",
+    "role": "contractor",
+    "resource_type": "billing",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 19,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0707",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 73,
+    "conditions": "user.active == True and user.years_experience >= 8 and user.department in [\"hr\", \"finance\", \"product\", \"support\"]"
+  },
+  {
+    "policy_id": "pol_0459",
+    "type": "RBAC",
+    "role": "legal_analyst",
+    "resource_type": "pipeline",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 74,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0162",
+    "type": "RBAC",
+    "role": "hr_admin",
+    "resource_type": "database",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 82,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0460",
+    "type": "RBAC",
+    "role": "data_admin",
+    "resource_type": "metric",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 64,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0541",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 81,
+    "conditions": "user.team_size <= 25"
+  },
+  {
+    "policy_id": "pol_0344",
+    "type": "RBAC",
+    "role": "data_engineer",
+    "resource_type": "api_endpoint",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 48,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0677",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 81,
+    "conditions": "user.years_experience >= 10 and user.department == \"legal\""
+  },
+  {
+    "policy_id": "pol_0556",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 11,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0008",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "container",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 85,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0702",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 81,
+    "conditions": "user.clearance_level >= 2 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0314",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "configuration",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 89,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0335",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "server",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 91,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0099",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "log",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 76,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0617",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 74,
+    "conditions": "user.department in [\"data\"]"
+  },
+  {
+    "policy_id": "pol_0142",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "api_endpoint",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 44,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0278",
+    "type": "RBAC",
+    "role": "data_admin",
+    "resource_type": "pipeline",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 45,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0782",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "configuration",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 11,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0049",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "pipeline",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 57,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0627",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "report",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 22,
+    "conditions": "user.department in [\"data\", \"legal\", \"support\", \"product\"]"
+  },
+  {
+    "policy_id": "pol_0513",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 100,
+    "conditions": "user.department == \"data\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0563",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 60,
+    "conditions": "user.department in [\"qa\", \"hr\"]"
+  },
+  {
+    "policy_id": "pol_0326",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "metric",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 5,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0814",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "*",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 89,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0028",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "log",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 49,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0061",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "billing",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 89,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0433",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "alert",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 92,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0427",
+    "type": "RBAC",
+    "role": "scrum_master",
+    "resource_type": "repository",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 74,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0759",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 62,
+    "conditions": "user.years_experience >= 10 and user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0042",
+    "type": "RBAC",
+    "role": "contractor",
+    "resource_type": "billing",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 49,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0067",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "pipeline",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 43,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0611",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 43,
+    "conditions": "user.department == \"product\""
+  },
+  {
+    "policy_id": "pol_0548",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 65,
+    "conditions": "user.location in [\"us-west\", \"ap-northeast\", \"eu-central\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0090",
+    "type": "RBAC",
+    "role": "team_lead",
+    "resource_type": "billing",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 98,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0614",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 19,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0361",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "alert",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 72,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0819",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "*",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 82,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0365",
+    "type": "RBAC",
+    "role": "finance_viewer",
+    "resource_type": "database",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 76,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0755",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 57,
+    "conditions": "user.clearance_level >= 3"
+  },
+  {
+    "policy_id": "pol_0615",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 20,
+    "conditions": "user.department in [\"hr\", \"devops\", \"engineering\"]"
+  },
+  {
+    "policy_id": "pol_0621",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 57,
+    "conditions": "user.department == \"data\""
+  },
+  {
+    "policy_id": "pol_0189",
+    "type": "RBAC",
+    "role": "service_account",
+    "resource_type": "configuration",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 6,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0019",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "repository",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 79,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0774",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 65,
+    "conditions": "user.clearance_level >= 3 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0413",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "log",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 51,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0522",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 51,
+    "conditions": "user.department in [\"hr\", \"sales\", \"devops\", \"support\"]"
+  },
+  {
+    "policy_id": "pol_0696",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 74,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0763",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 6,
+    "conditions": "user.clearance_level >= 2"
+  },
+  {
+    "policy_id": "pol_0553",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "report",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 87,
+    "conditions": "user.years_experience >= 4"
+  },
+  {
+    "policy_id": "pol_0681",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 88,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0242",
+    "type": "RBAC",
+    "role": "api_consumer",
+    "resource_type": "billing",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 51,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0088",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "log",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 6,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0251",
+    "type": "RBAC",
+    "role": "devops_viewer",
+    "resource_type": "environment",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 11,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0465",
+    "type": "RBAC",
+    "role": "legal_viewer",
+    "resource_type": "document",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 84,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0785",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "secret",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 6,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0031",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "database",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 51,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0058",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "audit_log",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 18,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0792",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 81,
+    "conditions": "user.clearance_level >= 1 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0525",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 68,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0044",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "repository",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 92,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0407",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "user_profile",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 15,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0490",
+    "type": "RBAC",
+    "role": "devops_engineer",
+    "resource_type": "server",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 1,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0656",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 32,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0034",
+    "type": "RBAC",
+    "role": "api_consumer",
+    "resource_type": "configuration",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 38,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0279",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "certificate",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 21,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0694",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 61,
+    "conditions": "user.clearance_level >= 1 and user.location in [\"ap-southeast\", \"ap-northeast\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0514",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 74,
+    "conditions": "user.department == \"legal\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0259",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "metric",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 48,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0377",
+    "type": "RBAC",
+    "role": "team_lead",
+    "resource_type": "pipeline",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 98,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0734",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 67,
+    "conditions": "user.years_experience >= 8 and user.department == \"marketing\""
+  },
+  {
+    "policy_id": "pol_0336",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "certificate",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 14,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0317",
+    "type": "RBAC",
+    "role": "tech_writer",
+    "resource_type": "secret",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 20,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0639",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 99,
+    "conditions": "user.mfa_enabled == True and user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0199",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "container",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 61,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0369",
+    "type": "RBAC",
+    "role": "product_manager",
+    "resource_type": "log",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 46,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0552",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 34,
+    "conditions": "user.active == True"
+  },
+  {
+    "policy_id": "pol_0200",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "database",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 17,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0646",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 84,
+    "conditions": "user.location in [\"eu-west\", \"us-west\", \"eu-central\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0643",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 92,
+    "conditions": "user.department == \"qa\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0383",
+    "type": "RBAC",
+    "role": "org_manager",
+    "resource_type": "deployment",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 45,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0770",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 31,
+    "conditions": "user.department == \"legal\""
+  },
+  {
+    "policy_id": "pol_0195",
+    "type": "RBAC",
+    "role": "admin",
+    "resource_type": "database",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 93,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0218",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "pipeline",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 13,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0685",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 28,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0354",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "container",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 7,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0477",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "database",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 87,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0374",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "billing",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 90,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0758",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 94,
+    "conditions": "user.mfa_enabled == True and user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0803",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "*",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 80,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0356",
+    "type": "RBAC",
+    "role": "legal_viewer",
+    "resource_type": "secret",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 80,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0672",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 84,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0123",
+    "type": "RBAC",
+    "role": "qa_engineer",
+    "resource_type": "metric",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 75,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0256",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "audit_log",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 95,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0740",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 54,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0452",
+    "type": "RBAC",
+    "role": "hr_viewer",
+    "resource_type": "alert",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 7,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0447",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "api_endpoint",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 56,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0584",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 64,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0284",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "secret",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 6,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0690",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 74,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0219",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "certificate",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 81,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0080",
+    "type": "RBAC",
+    "role": "data_admin",
+    "resource_type": "environment",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 97,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0543",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "secret",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 8,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0324",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "dashboard",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 17,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0597",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 65,
+    "conditions": "user.team_size <= 32"
+  },
+  {
+    "policy_id": "pol_0638",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 63,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0363",
+    "type": "RBAC",
+    "role": "qa_engineer",
+    "resource_type": "log",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 73,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0647",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 54,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0394",
+    "type": "RBAC",
+    "role": "ux_researcher",
+    "resource_type": "dashboard",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 4,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0386",
+    "type": "RBAC",
+    "role": "finance_viewer",
+    "resource_type": "alert",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 81,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0402",
+    "type": "RBAC",
+    "role": "senior_engineer",
+    "resource_type": "billing",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 12,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0246",
+    "type": "RBAC",
+    "role": "admin",
+    "resource_type": "user_profile",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 59,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0673",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 43,
+    "conditions": "user.department in [\"product\", \"data\"]"
+  },
+  {
+    "policy_id": "pol_0512",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 70,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0793",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 49,
+    "conditions": "user.years_experience >= 2 and user.department == \"support\""
+  },
+  {
+    "policy_id": "pol_0334",
+    "type": "RBAC",
+    "role": "data_engineer",
+    "resource_type": "configuration",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 69,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0654",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 27,
+    "conditions": "user.years_experience >= 7"
+  },
+  {
+    "policy_id": "pol_0698",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 81,
+    "conditions": "user.department in [\"devops\"]"
+  },
+  {
+    "policy_id": "pol_0450",
+    "type": "RBAC",
+    "role": "devops_engineer",
+    "resource_type": "environment",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 56,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0523",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "configuration",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 11,
+    "conditions": "user.years_experience >= 2 and user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0140",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "container",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 11,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0053",
+    "type": "RBAC",
+    "role": "sales_lead",
+    "resource_type": "deployment",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 12,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0659",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 6,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0798",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 41,
+    "conditions": "user.clearance_level >= 4 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0000",
+    "type": "RBAC",
+    "role": "admin",
+    "resource_type": "configuration",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 49,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0486",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "repository",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 6,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0649",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 50,
+    "conditions": "user.department == \"marketing\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0146",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "configuration",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 61,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0150",
+    "type": "RBAC",
+    "role": "devops_engineer",
+    "resource_type": "container",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 33,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0093",
+    "type": "RBAC",
+    "role": "senior_engineer",
+    "resource_type": "report",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 15,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0604",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 74,
+    "conditions": "user.clearance_level >= 4 and user.location in [\"ap-southeast\", \"us-east\", \"eu-west\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0756",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 38,
+    "conditions": "user.team_size <= 17"
+  },
+  {
+    "policy_id": "pol_0002",
+    "type": "RBAC",
+    "role": "hr_manager",
+    "resource_type": "api_endpoint",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 59,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0172",
+    "type": "RBAC",
+    "role": "ux_designer",
+    "resource_type": "deployment",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 90,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0713",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 54,
+    "conditions": "user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0733",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "report",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 75,
+    "conditions": "user.mfa_enabled == True and user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0283",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "configuration",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 94,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0589",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "environment",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 62,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0632",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 47,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0392",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "pipeline",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 37,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0534",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 86,
+    "conditions": "user.years_experience >= 9"
+  },
+  {
+    "policy_id": "pol_0129",
+    "type": "RBAC",
+    "role": "sales_lead",
+    "resource_type": "repository",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 72,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0104",
+    "type": "RBAC",
+    "role": "external_auditor",
+    "resource_type": "alert",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 29,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0665",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 75,
+    "conditions": "user.team_size <= 27"
+  },
+  {
+    "policy_id": "pol_0269",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "billing",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 44,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0182",
+    "type": "RBAC",
+    "role": "finance_analyst",
+    "resource_type": "container",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 86,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0286",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "dashboard",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 42,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0221",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "user_profile",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 86,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0105",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "environment",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 51,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0156",
+    "type": "RBAC",
+    "role": "sales_lead",
+    "resource_type": "alert",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 94,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0606",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 82,
+    "conditions": "user.location in [\"us-east\", \"us-west\", \"eu-west\"]"
+  },
+  {
+    "policy_id": "pol_0697",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 23,
+    "conditions": "user.team_size <= 23"
+  },
+  {
+    "policy_id": "pol_0790",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 4,
+    "conditions": "user.clearance_level >= 1 and user.location in [\"eu-west\", \"us-west\", \"us-east\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0808",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "*",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 87,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0743",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 87,
+    "conditions": "user.active == True and user.years_experience >= 10 and user.department in [\"qa\"]"
+  },
+  {
+    "policy_id": "pol_0260",
+    "type": "RBAC",
+    "role": "product_owner",
+    "resource_type": "alert",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 16,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0735",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 16,
+    "conditions": "user.department == \"product\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0376",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "log",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 63,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0313",
+    "type": "RBAC",
+    "role": "service_account",
+    "resource_type": "server",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 41,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0598",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 53,
+    "conditions": "user.active == True"
+  },
+  {
+    "policy_id": "pol_0436",
+    "type": "RBAC",
+    "role": "data_analyst",
+    "resource_type": "configuration",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 53,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0775",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 10,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0281",
+    "type": "RBAC",
+    "role": "finance_analyst",
+    "resource_type": "container",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 20,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0197",
+    "type": "RBAC",
+    "role": "sales_lead",
+    "resource_type": "billing",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 69,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0014",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "deployment",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 72,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0353",
+    "type": "RBAC",
+    "role": "team_lead",
+    "resource_type": "server",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 30,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0231",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "repository",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 59,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0572",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 13,
+    "conditions": "user.department == \"marketing\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0358",
+    "type": "RBAC",
+    "role": "qa_lead",
+    "resource_type": "user_profile",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 70,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0640",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 94,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0160",
+    "type": "RBAC",
+    "role": "ux_designer",
+    "resource_type": "user_profile",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 56,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0608",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 15,
+    "conditions": "user.team_size <= 20"
+  },
+  {
+    "policy_id": "pol_0479",
+    "type": "RBAC",
+    "role": "hr_admin",
+    "resource_type": "api_endpoint",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 11,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0062",
+    "type": "RBAC",
+    "role": "legal_viewer",
+    "resource_type": "configuration",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 41,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0635",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 11,
+    "conditions": "user.clearance_level >= 4 and user.location in [\"eu-west\", \"us-east\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0651",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 82,
+    "conditions": "user.years_experience >= 5 and user.department == \"product\""
+  },
+  {
+    "policy_id": "pol_0791",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 18,
+    "conditions": "user.location in [\"eu-central\", \"ap-northeast\", \"us-west\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0550",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 1,
+    "conditions": "user.active == True and user.years_experience >= 3 and user.department in [\"hr\"]"
+  },
+  {
+    "policy_id": "pol_0096",
+    "type": "RBAC",
+    "role": "qa_lead",
+    "resource_type": "deployment",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 40,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0204",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "api_endpoint",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 95,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0192",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "pipeline",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 4,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0799",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 29,
+    "conditions": "user.team_size <= 30"
+  },
+  {
+    "policy_id": "pol_0716",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 39,
+    "conditions": "user.team_size <= 18"
+  },
+  {
+    "policy_id": "pol_0068",
+    "type": "RBAC",
+    "role": "product_owner",
+    "resource_type": "audit_log",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 26,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0481",
+    "type": "RBAC",
+    "role": "qa_engineer",
+    "resource_type": "dashboard",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 7,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0153",
+    "type": "RBAC",
+    "role": "sales_viewer",
+    "resource_type": "dashboard",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 68,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0183",
+    "type": "RBAC",
+    "role": "ux_designer",
+    "resource_type": "report",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 51,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0426",
+    "type": "RBAC",
+    "role": "legal_analyst",
+    "resource_type": "secret",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 54,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0325",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "metric",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 100,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0010",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "dashboard",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 20,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0485",
+    "type": "RBAC",
+    "role": "api_consumer",
+    "resource_type": "billing",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 85,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0536",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 91,
+    "conditions": "user.clearance_level >= 3"
+  },
+  {
+    "policy_id": "pol_0168",
+    "type": "RBAC",
+    "role": "team_lead",
+    "resource_type": "alert",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 37,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0138",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 73,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0338",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "metric",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 41,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0215",
+    "type": "RBAC",
+    "role": "hr_admin",
+    "resource_type": "alert",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 23,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0473",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "configuration",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 13,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0483",
+    "type": "RBAC",
+    "role": "support_lead",
+    "resource_type": "metric",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 93,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0257",
+    "type": "RBAC",
+    "role": "service_account",
+    "resource_type": "deployment",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 98,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0807",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "*",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 85,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0531",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 73,
+    "conditions": "user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0666",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 8,
+    "conditions": "user.team_size <= 27"
+  },
+  {
+    "policy_id": "pol_0628",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 19,
+    "conditions": "user.years_experience >= 9 and user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0209",
+    "type": "RBAC",
+    "role": "hr_viewer",
+    "resource_type": "repository",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 75,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0669",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 93,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0297",
+    "type": "RBAC",
+    "role": "product_manager",
+    "resource_type": "api_endpoint",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 53,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0736",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 65,
+    "conditions": "user.department == \"product\""
+  },
+  {
+    "policy_id": "pol_0169",
+    "type": "RBAC",
+    "role": "devops_engineer",
+    "resource_type": "pipeline",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 12,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0577",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 69,
+    "conditions": "user.mfa_enabled == True and user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0380",
+    "type": "RBAC",
+    "role": "hr_manager",
+    "resource_type": "pipeline",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 39,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0629",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "alert",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 55,
+    "conditions": "user.department in [\"hr\", \"devops\", \"sales\", \"support\"]"
+  },
+  {
+    "policy_id": "pol_0330",
+    "type": "RBAC",
+    "role": "data_admin",
+    "resource_type": "certificate",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 96,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0732",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 81,
+    "conditions": "user.location in [\"ap-southeast\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0277",
+    "type": "RBAC",
+    "role": "qa_tester",
+    "resource_type": "deployment",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 48,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0301",
+    "type": "RBAC",
+    "role": "legal_analyst",
+    "resource_type": "configuration",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 60,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0445",
+    "type": "RBAC",
+    "role": "scrum_master",
+    "resource_type": "container",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 34,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0120",
+    "type": "RBAC",
+    "role": "service_account",
+    "resource_type": "document",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 58,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0303",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "user_profile",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 37,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0009",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "api_endpoint",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 87,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0408",
+    "type": "RBAC",
+    "role": "qa_tester",
+    "resource_type": "audit_log",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 32,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0428",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "document",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0560",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "dashboard",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 46,
+    "conditions": "user.team_size <= 24"
+  },
+  {
+    "policy_id": "pol_0143",
+    "type": "RBAC",
+    "role": "hr_manager",
+    "resource_type": "document",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 61,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0498",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "metric",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 20,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0537",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 25,
+    "conditions": "user.clearance_level >= 2 and user.location in [\"ap-northeast\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0641",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 17,
+    "conditions": "user.years_experience >= 4 and user.department == \"qa\""
+  },
+  {
+    "policy_id": "pol_0174",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "alert",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 89,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0507",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 16,
+    "conditions": "user.active == True"
+  },
+  {
+    "policy_id": "pol_0434",
+    "type": "RBAC",
+    "role": "data_analyst",
+    "resource_type": "pipeline",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 64,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0039",
+    "type": "RBAC",
+    "role": "data_engineer",
+    "resource_type": "alert",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 89,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0116",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "secret",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 23,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0448",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "report",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 17,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0202",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "environment",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 9,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0170",
+    "type": "RBAC",
+    "role": "audit_admin",
+    "resource_type": "environment",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 82,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0124",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "environment",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 38,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0532",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "secret",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 97,
+    "conditions": "user.location in [\"ap-northeast\", \"us-east\"]"
+  },
+  {
+    "policy_id": "pol_0165",
+    "type": "RBAC",
+    "role": "guest",
+    "resource_type": "dashboard",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 87,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0013",
+    "type": "RBAC",
+    "role": "sales_viewer",
+    "resource_type": "billing",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 99,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0130",
+    "type": "RBAC",
+    "role": "ux_designer",
+    "resource_type": "certificate",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 86,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0384",
+    "type": "RBAC",
+    "role": "org_manager",
+    "resource_type": "configuration",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 70,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0079",
+    "type": "RBAC",
+    "role": "ux_designer",
+    "resource_type": "audit_log",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 50,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0797",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 62,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0107",
+    "type": "RBAC",
+    "role": "org_manager",
+    "resource_type": "user_profile",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 60,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0083",
+    "type": "RBAC",
+    "role": "data_analyst",
+    "resource_type": "billing",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 48,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0568",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "secret",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 15,
+    "conditions": "user.department == \"qa\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0526",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "report",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 53,
+    "conditions": "user.years_experience >= 2 and user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0776",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 42,
+    "conditions": "user.years_experience >= 6 and user.department == \"data\""
+  },
+  {
+    "policy_id": "pol_0472",
+    "type": "RBAC",
+    "role": "marketing_viewer",
+    "resource_type": "container",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 56,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0721",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 55,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0241",
+    "type": "RBAC",
+    "role": "tech_writer",
+    "resource_type": "database",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 94,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0667",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 91,
+    "conditions": "user.location in [\"eu-central\", \"us-west\"] and user.active == True"
+  },
+  {
+    "policy_id": "pol_0320",
+    "type": "RBAC",
+    "role": "senior_engineer",
+    "resource_type": "container",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 40,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0511",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 58,
+    "conditions": "user.years_experience >= 5 and user.department == \"finance\""
+  },
+  {
+    "policy_id": "pol_0558",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 48,
+    "conditions": "user.active == True and user.years_experience >= 8 and user.department in [\"finance\", \"qa\"]"
+  },
+  {
+    "policy_id": "pol_0500",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 52,
+    "conditions": "user.active == True and user.years_experience >= 1 and user.department in [\"engineering\", \"data\", \"finance\"]"
+  },
+  {
+    "policy_id": "pol_0575",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 60,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0214",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "container",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 35,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0706",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 99,
+    "conditions": "user.department == \"hr\" and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0274",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "certificate",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 22,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0005",
+    "type": "RBAC",
+    "role": "admin",
+    "resource_type": "certificate",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 39,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0779",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 67,
+    "conditions": "user.location in [\"ap-southeast\", \"ap-northeast\", \"eu-central\"]"
+  },
+  {
+    "policy_id": "pol_0613",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "configuration",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 74,
+    "conditions": "user.department in [\"data\", \"devops\", \"support\", \"engineering\"]"
+  },
+  {
+    "policy_id": "pol_0578",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 48,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0705",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 71,
+    "conditions": "user.active == True"
+  },
+  {
+    "policy_id": "pol_0329",
+    "type": "RBAC",
+    "role": "team_lead",
+    "resource_type": "server",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 26,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0037",
+    "type": "RBAC",
+    "role": "sales_viewer",
+    "resource_type": "audit_log",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 42,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0154",
+    "type": "RBAC",
+    "role": "security_admin",
+    "resource_type": "secret",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 77,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0345",
+    "type": "RBAC",
+    "role": "data_admin",
+    "resource_type": "document",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 51,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0749",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 93,
+    "conditions": "user.clearance_level >= 1 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0421",
+    "type": "RBAC",
+    "role": "service_account",
+    "resource_type": "database",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 83,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0258",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "secret",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 65,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0505",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 46,
+    "conditions": "user.years_experience >= 10"
+  },
+  {
+    "policy_id": "pol_0060",
+    "type": "RBAC",
+    "role": "data_analyst",
+    "resource_type": "pipeline",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 94,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0238",
+    "type": "RBAC",
+    "role": "data_analyst",
+    "resource_type": "deployment",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 36,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0580",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "audit_log",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 16,
+    "conditions": "user.years_experience >= 6"
+  },
+  {
+    "policy_id": "pol_0535",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 29,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0484",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "report",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 11,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0631",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 79,
+    "conditions": "user.active == True and user.years_experience >= 1 and user.department in [\"sales\", \"legal\", \"devops\", \"hr\"]"
+  },
+  {
+    "policy_id": "pol_0412",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "certificate",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 31,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0144",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "secret",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 38,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0767",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "deployment",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 11,
+    "conditions": "user.department == \"hr\""
+  },
+  {
+    "policy_id": "pol_0255",
+    "type": "RBAC",
+    "role": "hr_viewer",
+    "resource_type": "api_endpoint",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 43,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0607",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 72,
+    "conditions": "user.clearance_level >= 1 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0501",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 80,
+    "conditions": "user.clearance_level >= 4 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0212",
+    "type": "RBAC",
+    "role": "dept_manager",
+    "resource_type": "document",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 12,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0173",
+    "type": "RBAC",
+    "role": "data_admin",
+    "resource_type": "report",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 10,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0778",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "container",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 84,
+    "conditions": "user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0805",
+    "type": "RBAC",
+    "role": "admin",
+    "resource_type": "*",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 100,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0085",
+    "type": "RBAC",
+    "role": "finance_admin",
+    "resource_type": "billing",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 62,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0645",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 95,
+    "conditions": "user.clearance_level >= 1 and user.location in [\"eu-west\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0147",
+    "type": "RBAC",
+    "role": "legal_analyst",
+    "resource_type": "repository",
+    "action": "read",
+    "effect": "DENY",
+    "priority": 38,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0340",
+    "type": "RBAC",
+    "role": "service_account",
+    "resource_type": "certificate",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 6,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0318",
+    "type": "RBAC",
+    "role": "finance_viewer",
+    "resource_type": "dashboard",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 72,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0658",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "server",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 11,
+    "conditions": "user.department == \"qa\""
+  },
+  {
+    "policy_id": "pol_0111",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "log",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 32,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0576",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "document",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 16,
+    "conditions": "user.clearance_level >= 4 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0488",
+    "type": "RBAC",
+    "role": "support_viewer",
+    "resource_type": "alert",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 24,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0378",
+    "type": "RBAC",
+    "role": "sales_lead",
+    "resource_type": "secret",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 47,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0457",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "server",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 37,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0237",
+    "type": "RBAC",
+    "role": "data_viewer",
+    "resource_type": "api_endpoint",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 63,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0406",
+    "type": "RBAC",
+    "role": "data_analyst",
+    "resource_type": "report",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 76,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0025",
+    "type": "RBAC",
+    "role": "devops_viewer",
+    "resource_type": "metric",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 26,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0591",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 54,
+    "conditions": "user.department in [\"qa\", \"engineering\"]"
+  },
+  {
+    "policy_id": "pol_0229",
+    "type": "RBAC",
+    "role": "ux_designer",
+    "resource_type": "dashboard",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 63,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0463",
+    "type": "RBAC",
+    "role": "qa_tester",
+    "resource_type": "container",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 91,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0110",
+    "type": "RBAC",
+    "role": "qa_tester",
+    "resource_type": "audit_log",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 69,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0731",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 19,
+    "conditions": "user.clearance_level >= 3"
+  },
+  {
+    "policy_id": "pol_0559",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 60,
+    "conditions": "user.clearance_level >= 1 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0381",
+    "type": "RBAC",
+    "role": "legal_admin",
+    "resource_type": "log",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 12,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0403",
+    "type": "RBAC",
+    "role": "devops_admin",
+    "resource_type": "environment",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 41,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0745",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 70,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0508",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "report",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 54,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0017",
+    "type": "RBAC",
+    "role": "tech_writer",
+    "resource_type": "configuration",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 82,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0391",
+    "type": "RBAC",
+    "role": "service_account",
+    "resource_type": "configuration",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 9,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0250",
+    "type": "RBAC",
+    "role": "ux_designer",
+    "resource_type": "secret",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 97,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0518",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 59,
+    "conditions": "user.clearance_level >= 4 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0546",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "billing",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 62,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0719",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 8,
+    "conditions": "user.clearance_level >= 2 and user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0291",
+    "type": "RBAC",
+    "role": "ux_researcher",
+    "resource_type": "container",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 48,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0494",
+    "type": "RBAC",
+    "role": "super_admin",
+    "resource_type": "pipeline",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 90,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0285",
+    "type": "RBAC",
+    "role": "engineer",
+    "resource_type": "audit_log",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 52,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0574",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "database",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 82,
+    "conditions": "user.active == True"
+  },
+  {
+    "policy_id": "pol_0416",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "secret",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 36,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0227",
+    "type": "RBAC",
+    "role": "sales_rep",
+    "resource_type": "secret",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 42,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0095",
+    "type": "RBAC",
+    "role": "hr_viewer",
+    "resource_type": "secret",
+    "action": "execute",
+    "effect": "ALLOW",
+    "priority": 91,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0439",
+    "type": "RBAC",
+    "role": "marketing_viewer",
+    "resource_type": "alert",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 18,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0298",
+    "type": "RBAC",
+    "role": "marketing_analyst",
+    "resource_type": "report",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 60,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0385",
+    "type": "RBAC",
+    "role": "qa_tester",
+    "resource_type": "pipeline",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 80,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0482",
+    "type": "RBAC",
+    "role": "hr_viewer",
+    "resource_type": "api_endpoint",
+    "action": "read",
+    "effect": "ALLOW",
+    "priority": 66,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0590",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 37,
+    "conditions": "user.clearance_level >= 4"
+  },
+  {
+    "policy_id": "pol_0671",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "api_endpoint",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 17,
+    "conditions": "user.department in [\"qa\", \"finance\", \"devops\"]"
+  },
+  {
+    "policy_id": "pol_0270",
+    "type": "RBAC",
+    "role": "marketing_viewer",
+    "resource_type": "secret",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 90,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0102",
+    "type": "RBAC",
+    "role": "service_account",
+    "resource_type": "alert",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 90,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0207",
+    "type": "RBAC",
+    "role": "service_account",
+    "resource_type": "database",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 16,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0469",
+    "type": "RBAC",
+    "role": "legal_viewer",
+    "resource_type": "log",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 23,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0280",
+    "type": "RBAC",
+    "role": "hr_manager",
+    "resource_type": "configuration",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 52,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0309",
+    "type": "RBAC",
+    "role": "legal_analyst",
+    "resource_type": "database",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 89,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0023",
+    "type": "RBAC",
+    "role": "data_admin",
+    "resource_type": "log",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 21,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0761",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 56,
+    "conditions": "user.clearance_level >= 1"
+  },
+  {
+    "policy_id": "pol_0524",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 75,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0435",
+    "type": "RBAC",
+    "role": "ux_designer",
+    "resource_type": "container",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 77,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0331",
+    "type": "RBAC",
+    "role": "devops_viewer",
+    "resource_type": "deployment",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 65,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0319",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "billing",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 10,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0620",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "repository",
+    "action": "write",
+    "effect": "DENY",
+    "priority": 97,
+    "conditions": "user.years_experience >= 1"
+  },
+  {
+    "policy_id": "pol_0198",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "deployment",
+    "action": "create",
+    "effect": "DENY",
+    "priority": 5,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0400",
+    "type": "RBAC",
+    "role": "scrum_master",
+    "resource_type": "api_endpoint",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 93,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0602",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "dashboard",
+    "action": "approve",
+    "effect": "ALLOW",
+    "priority": 88,
+    "conditions": "user.clearance_level >= 1 and user.location in [\"us-east\", \"ap-northeast\"] and user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0753",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "report",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 37,
+    "conditions": "user.clearance_level >= 2"
+  },
+  {
+    "policy_id": "pol_0097",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "secret",
+    "action": "admin",
+    "effect": "ALLOW",
+    "priority": 4,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0155",
+    "type": "RBAC",
+    "role": "junior_engineer",
+    "resource_type": "user_profile",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 31,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0619",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "write",
+    "effect": "ALLOW",
+    "priority": 77,
+    "conditions": "user.years_experience >= 9"
+  },
+  {
+    "policy_id": "pol_0554",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "delete",
+    "effect": "DENY",
+    "priority": 80,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0760",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "user_profile",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 30,
+    "conditions": "user.mfa_enabled == True"
+  },
+  {
+    "policy_id": "pol_0015",
+    "type": "RBAC",
+    "role": "hr_manager",
+    "resource_type": "server",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 19,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0020",
+    "type": "RBAC",
+    "role": "marketing_lead",
+    "resource_type": "report",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 30,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0425",
+    "type": "RBAC",
+    "role": "support_agent",
+    "resource_type": "user_profile",
+    "action": "delete",
+    "effect": "ALLOW",
+    "priority": 88,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0750",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "admin",
+    "effect": "DENY",
+    "priority": 24,
+    "conditions": "user.active == True and user.years_experience >= 7 and user.department in [\"sales\"]"
+  },
+  {
+    "policy_id": "pol_0780",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "certificate",
+    "action": "create",
+    "effect": "ALLOW",
+    "priority": 96,
+    "conditions": "user.employee_type in [\"full_time\", \"part_time\"]"
+  },
+  {
+    "policy_id": "pol_0720",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "pipeline",
+    "action": "approve",
+    "effect": "DENY",
+    "priority": 40,
+    "conditions": "user.employee_type == \"full_time\""
+  },
+  {
+    "policy_id": "pol_0739",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "log",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 68,
+    "conditions": "user.clearance_level >= 2 and user.active == True"
+  },
+  {
+    "policy_id": "pol_0516",
+    "type": "ABAC",
+    "role": null,
+    "resource_type": "metric",
+    "action": "export",
+    "effect": "ALLOW",
+    "priority": 8,
+    "conditions": "user.employee_type != \"contractor\""
+  },
+  {
+    "policy_id": "pol_0075",
+    "type": "RBAC",
+    "role": "product_manager",
+    "resource_type": "alert",
+    "action": "export",
+    "effect": "DENY",
+    "priority": 8,
+    "conditions": null
+  },
+  {
+    "policy_id": "pol_0078",
+    "type": "RBAC",
+    "role": "org_manager",
+    "resource_type": "container",
+    "action": "execute",
+    "effect": "DENY",
+    "priority": 44,
+    "conditions": null
+  }
+]

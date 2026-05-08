@@ -1,0 +1,13 @@
+{
+  "id": "doc024",
+  "title": "Monitoring and Observability",
+  "body": "Observability encompasses metrics, logging, and tracing. Prometheus collects time-series metrics. Grafana visualizes dashboards. ELK stack (Elasticsearch, Logstash, Kibana) centralizes logs. Distributed tracing with Jaeger tracks requests across microservices. Alerting rules notify teams of anomalies. SLOs and error budgets guide reliability decisions.",
+  "author": "Henry Zhang",
+  "tags": [
+    "devops",
+    "monitoring",
+    "observability"
+  ],
+  "year": 2024,
+  "category": "devops"
+}

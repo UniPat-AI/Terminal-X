@@ -1,0 +1,20 @@
+[pipeline]
+name = "customer_transactions_daily"
+run_id = "run-20250115-234500"
+start_time = "2025-01-15T23:45:00Z"
+status = "crashed"
+
+[sources]
+pos = 312
+ecommerce = 298
+mobile = 237
+total = 847
+
+[expected_counts]
+extract = 847
+dedup_unique = 797
+dedup_duplicate = 47
+dedup_conflict = 3
+transform = 807
+validate = 769
+load = 763

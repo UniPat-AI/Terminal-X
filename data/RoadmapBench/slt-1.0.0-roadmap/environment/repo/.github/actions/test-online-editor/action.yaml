@@ -1,0 +1,77 @@
+# Copyright © SixtyFPS GmbH <info@slint-ui.com>
+# SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-Slint-commercial
+
+# cSpell: ignore vite
+
+# This is heavily inspired by the cypress example configuration found here:
+# https://github.com/cypress-io/cypress-realworld-app/blob/develop/.github/workflows/main.yml
+
+---
+name: Test online editor (cypress)
+description: Test the online editor using cypress
+
+inputs:
+  browser:
+    description: "The browser to test with"
+    required: false
+    default: "chrome"
+  wasm-binaries:
+    description: "The WASM binaries to download and use"
+    required: true
+    default: wasm
+  online-editor-artifact:
+    description: "The online editor artifacts"
+    required: true
+    default: online_editor
+
+runs:
+  using: composite
+  steps:
+    - name: Download the WASM binaries
+      uses: actions/download-artifact@v3
+      with:
+        name: ${{ inputs.wasm-binaries }}
+    - name: Download the online-editor artifacts
+      uses: actions/download-artifact@v3
+      with:
+        name: ${{ inputs.online-editor-artifact }}
+        path: tools/online-editor/dist
+    - name: online editor setup actions
+      run: mv ../../../api/wasm-interpreter/pkg wasm-interpreter
+      shell: bash
+      working-directory: tools/online-editor/dist
+    - name: work around assets problem
+      run: ln -s . assets
+      shell: bash
+      working-directory: tools/online-editor/dist/assets
+
+    # Debug filesystem layout
+    - name: work around assets problem
+      run: |
+        ls -alF tools/online-editor/dist
+        ls -alF tools/online-editor/dist/assets
+        ls -alF tools/online-editor/dist/wasm-interpreter
+      shell: bash
+
+    - name: Install NPM dependencies
+      run: npm install
+      shell: bash
+      working-directory: tools/online_editor
+
+    - name: "UI Tests - Chrome"
+      uses: cypress-io/github-action@v4
+      with:
+        browser: ${{ inputs.browser }}
+        working-directory: tools/online_editor
+        start: npm run start:vite_cypress-preview
+        wait-on: 'http://localhost:3001'
+        wait-on-timeout: 20
+        config-file: cypress.config.ts
+      env:
+        DEBUG: "cypress:server:args"
+
+    - uses: actions/upload-artifact@v3
+      if: failure()
+      with:
+        name: cypress-screenshots-chrome
+        path: tools/online_editor/cypress/screenshots

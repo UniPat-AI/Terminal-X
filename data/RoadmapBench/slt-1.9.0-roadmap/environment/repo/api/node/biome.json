@@ -1,0 +1,29 @@
+{
+    "$schema": "https://biomejs.dev/schemas/1.8.3/schema.json",
+    "extends": ["../../biome.json"],
+    "formatter": {
+        "ignore": ["*/rust-module.d.ts"]
+    },
+    "linter": {
+        "ignore": ["rust-module.d.ts", "rust-module.cjs"],
+        "rules": {
+            "complexity": {
+                "useArrowFunction": "off",
+                "noForEach": "off"
+            },
+            "style": {
+                "noNonNullAssertion": "off",
+                "noUnusedTemplateLiteral": "off",
+                "useTemplate": "off",
+                "noArguments": "off",
+                "noVar": "off",
+                "noInferrableTypes": "off",
+                "noParameterAssign": "off"
+            },
+            "suspicious": {
+                "noExplicitAny": "off",
+                "noAssignInExpressions": "off"
+            }
+        }
+    }
+}

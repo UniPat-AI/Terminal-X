@@ -1,0 +1,30 @@
+[
+  {
+    "request_id": "exp_001",
+    "requester": "alice",
+    "description": "Conference travel expenses",
+    "amount": 5000,
+    "metadata": {"department": "engineering", "category": "travel"}
+  },
+  {
+    "request_id": "exp_002",
+    "requester": "bob",
+    "description": "Office equipment purchase",
+    "amount": 12000,
+    "metadata": {"department": "operations", "category": "equipment"}
+  },
+  {
+    "request_id": "exp_003",
+    "requester": "charlie",
+    "description": "Software license renewal",
+    "amount": 3000,
+    "metadata": {"department": "engineering", "category": "software"}
+  },
+  {
+    "request_id": "exp_004",
+    "requester": "diana",
+    "description": "Marketing campaign budget",
+    "amount": 25000,
+    "metadata": {"department": "marketing", "category": "campaign"}
+  }
+]

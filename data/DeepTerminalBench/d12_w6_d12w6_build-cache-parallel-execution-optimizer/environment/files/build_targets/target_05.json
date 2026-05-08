@@ -1,0 +1,10 @@
+{
+  "name": "target_05",
+  "type": "library",
+  "sources": [
+    "source_files/module_3/util.py",
+    "source_files/module_3/helper_1.py",
+    "source_files/module_3/helper_2.py"
+  ],
+  "dependencies": []
+}

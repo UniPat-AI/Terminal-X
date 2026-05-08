@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "rat-0.24.0-roadmap"
+description = "Extend TUI framework with custom block borders, canvas half-block marker, rect utilities, line constructor, and frame buffer access"
+category    = "software_engineering"
+difficulty  = "medium"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__rat-0.24.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

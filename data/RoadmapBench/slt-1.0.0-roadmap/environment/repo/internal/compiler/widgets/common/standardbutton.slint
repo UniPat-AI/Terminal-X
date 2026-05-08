@@ -1,0 +1,20 @@
+// Copyright © SixtyFPS GmbH <info@slint-ui.com>
+// SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-Slint-commercial
+
+import { StyleMetrics, Button } from "std-widgets-impl.slint";
+
+export component StandardButton inherits Button {
+    in property <StandardButtonKind> kind;
+    text:
+        root.kind == StandardButtonKind.ok ? "OK" :
+        root.kind == StandardButtonKind.cancel ? "Cancel" :
+        root.kind == StandardButtonKind.apply ? "Apply" :
+        root.kind == StandardButtonKind.close ? "Close" :
+        root.kind == StandardButtonKind.reset ? "Reset" :
+        root.kind == StandardButtonKind.help ? "Help" :
+        root.kind == StandardButtonKind.yes ? "Yes" :
+        root.kind == StandardButtonKind.no ? "No" :
+        root.kind == StandardButtonKind.abort ? "Abort" :
+        root.kind == StandardButtonKind.retry ? "Retry" :
+        root.kind == StandardButtonKind.ignore ? "Ignore" : "";
+}

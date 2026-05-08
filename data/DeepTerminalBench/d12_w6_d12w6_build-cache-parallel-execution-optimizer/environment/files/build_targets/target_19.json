@@ -1,0 +1,9 @@
+{
+  "name": "target_19",
+  "type": "test",
+  "sources": [
+    "source_files/module_4/service_9.py",
+    "source_files/module_4/service_10.py"
+  ],
+  "dependencies": ["target_14", "target_16"]
+}

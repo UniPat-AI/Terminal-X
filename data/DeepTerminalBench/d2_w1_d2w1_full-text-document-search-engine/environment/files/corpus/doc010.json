@@ -1,0 +1,13 @@
+{
+  "id": "doc010",
+  "title": "Kubernetes Orchestration Guide",
+  "body": "Kubernetes automates deployment, scaling, and management of containerized applications. Pods are the smallest deployable units. Deployments manage pod replicas and rolling updates. Services provide stable network endpoints. ConfigMaps and Secrets manage configuration. Helm charts package Kubernetes manifests for reusable deployments.",
+  "author": "Jack Brown",
+  "tags": [
+    "devops",
+    "kubernetes",
+    "orchestration"
+  ],
+  "year": 2024,
+  "category": "devops"
+}

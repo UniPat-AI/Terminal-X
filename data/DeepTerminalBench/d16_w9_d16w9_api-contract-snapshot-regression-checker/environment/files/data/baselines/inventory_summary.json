@@ -1,0 +1,11 @@
+{
+  "average_price": 75.62,
+  "in_stock_count": 13,
+  "out_of_stock_count": 2,
+  "price_range": {
+    "max": 299.0,
+    "min": 12.5
+  },
+  "total_inventory_value": 1134.36,
+  "total_products": 15
+}

@@ -1,0 +1,24 @@
+# Backup schedule - all times in UTC
+# db-primary: daily full on Fridays, daily incremental other days at 00:00
+0 0 * * 5 /usr/local/bin/backup.sh --service db-primary --type full
+0 0 * * 0-4,6 /usr/local/bin/backup.sh --service db-primary --type incremental
+
+# db-replica: full every Wednesday, incremental daily at 00:00
+0 0 * * 3 /usr/local/bin/backup.sh --service db-replica --type full
+0 0 * * 0-2,4-6 /usr/local/bin/backup.sh --service db-replica --type incremental
+
+# app-data: full every Thursday, incremental daily at 00:00
+0 0 * * 4 /usr/local/bin/backup.sh --service app-data --type full
+0 0 * * 0-3,5-6 /usr/local/bin/backup.sh --service app-data --type incremental
+
+# config-store: full every Friday at 12:00, incremental daily at 12:00
+0 12 * * 5 /usr/local/bin/backup.sh --service config-store --type full
+0 12 * * 0-4,6 /usr/local/bin/backup.sh --service config-store --type incremental
+
+# media-assets: full every other Thursday, incremental weekly on Thursdays
+0 0 1,15 * * /usr/local/bin/backup.sh --service media-assets --type full
+0 0 * * 4 /usr/local/bin/backup.sh --service media-assets --type incremental
+
+# audit-logs: full every Wednesday at 06:00, incremental daily at 06:00
+0 6 * * 3 /usr/local/bin/backup.sh --service audit-logs --type full
+0 6 * * 0-2,4-6 /usr/local/bin/backup.sh --service audit-logs --type incremental

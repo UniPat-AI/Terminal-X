@@ -1,0 +1,45 @@
+# Log Analysis & Alert Pipeline Configuration
+
+log_dir: logs/
+output_dir: output/
+
+services:
+  app_server:
+    criticality: critical
+  api_gateway:
+    criticality: high
+  batch_processor:
+    criticality: medium
+
+detection:
+  rate_spike:
+    window_minutes: 5
+    history_windows: 6
+  error_burst:
+    threshold: 5
+    window_minutes: 10
+  repeated_message:
+    min_count: 5
+    window_minutes: 60
+  patterns:
+    - name: database_connection
+      pattern: "(?i)connection.*(timeout|refused|reset|failed)"
+      severity: high
+    - name: out_of_memory
+      pattern: "(?i)(out of memory|oom|memory.*(exhaust|limit))"
+      severity: critical
+    - name: authentication_failure
+      pattern: "(?i)(auth.*(fail|denied|invalid)|unauthorized|forbidden)"
+      severity: medium
+    - name: disk_space
+      pattern: "(?i)(disk.*(full|space|quota)|no space left)"
+      severity: high
+
+alerts:
+  cooldown_minutes: 30
+  escalation_minutes: 15
+  state_file: alert_state.json
+
+reporting:
+  top_errors_count: 10
+  trend_periods: 2

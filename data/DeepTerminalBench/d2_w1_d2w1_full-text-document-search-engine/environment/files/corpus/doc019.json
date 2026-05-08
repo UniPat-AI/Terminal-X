@@ -1,0 +1,13 @@
+{
+  "id": "doc019",
+  "title": "Infrastructure as Code with Terraform",
+  "body": "Terraform enables declarative infrastructure management through HashiCorp Configuration Language (HCL). State files track resource mappings. Modules encapsulate reusable infrastructure patterns. Providers connect to cloud platforms like AWS, Azure, and GCP. Plan and apply workflows preview changes before execution. Remote state backends enable team collaboration.",
+  "author": "Iris Wang",
+  "tags": [
+    "devops",
+    "terraform",
+    "infrastructure"
+  ],
+  "year": 2024,
+  "category": "devops"
+}

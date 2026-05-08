@@ -1,0 +1,4 @@
+# Core Python deps for evaluation scripts
+# (Harbor itself is a separate repo with its own deps; install those via uv)
+pyyaml
+tomli; python_version < '3.11'

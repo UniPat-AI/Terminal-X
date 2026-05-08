@@ -1,0 +1,1216 @@
+{"op": "compare", "i": 0, "j": 1, "result": "gt"}
+{"op": "swap", "i": 0, "j": 1}
+{"op": "compare", "i": 1, "j": 2, "result": "gt"}
+{"op": "swap", "i": 1, "j": 2}
+{"op": "compare", "i": 0, "j": 1, "result": "gt"}
+{"op": "swap", "i": 0, "j": 1}
+{"op": "compare", "i": 2, "j": 3, "result": "lt"}
+{"op": "compare", "i": 3, "j": 4, "result": "gt"}
+{"op": "swap", "i": 3, "j": 4}
+{"op": "compare", "i": 2, "j": 3, "result": "gt"}
+{"op": "swap", "i": 2, "j": 3}
+{"op": "compare", "i": 1, "j": 2, "result": "gt"}
+{"op": "swap", "i": 1, "j": 2}
+{"op": "compare", "i": 0, "j": 1, "result": "lt"}
+{"op": "compare", "i": 4, "j": 5, "result": "gt"}
+{"op": "swap", "i": 4, "j": 5}
+{"op": "compare", "i": 3, "j": 4, "result": "lt"}
+{"op": "compare", "i": 5, "j": 6, "result": "lt"}
+{"op": "compare", "i": 6, "j": 7, "result": "gt"}
+{"op": "swap", "i": 6, "j": 7}
+{"op": "compare", "i": 5, "j": 6, "result": "gt"}
+{"op": "swap", "i": 5, "j": 6}
+{"op": "compare", "i": 4, "j": 5, "result": "gt"}
+{"op": "swap", "i": 4, "j": 5}
+{"op": "compare", "i": 3, "j": 4, "result": "lt"}
+{"op": "compare", "i": 7, "j": 8, "result": "gt"}
+{"op": "swap", "i": 7, "j": 8}
+{"op": "compare", "i": 6, "j": 7, "result": "lt"}
+{"op": "compare", "i": 8, "j": 9, "result": "gt"}
+{"op": "swap", "i": 8, "j": 9}
+{"op": "compare", "i": 7, "j": 8, "result": "gt"}
+{"op": "swap", "i": 7, "j": 8}
+{"op": "compare", "i": 6, "j": 7, "result": "gt"}
+{"op": "swap", "i": 6, "j": 7}
+{"op": "compare", "i": 5, "j": 6, "result": "gt"}
+{"op": "swap", "i": 5, "j": 6}
+{"op": "compare", "i": 4, "j": 5, "result": "gt"}
+{"op": "swap", "i": 4, "j": 5}
+{"op": "compare", "i": 3, "j": 4, "result": "gt"}
+{"op": "swap", "i": 3, "j": 4}
+{"op": "compare", "i": 2, "j": 3, "result": "lt"}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "lt"}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "gt"}
+{"op": "swap", "i": 8, "j": 9}
+{"op": "compare", "i": 7, "j": 8, "result": "gt"}
+{"op": "swap", "i": 7, "j": 8}
+{"op": "compare", "i": 6, "j": 7, "result": "gt"}
+{"op": "swap", "i": 6, "j": 7}
+{"op": "compare", "i": 5, "j": 6, "result": "gt"}
+{"op": "swap", "i": 5, "j": 6}
+{"op": "compare", "i": 4, "j": 5, "result": "gt"}
+{"op": "swap", "i": 4, "j": 5}
+{"op": "compare", "i": 3, "j": 4, "result": "gt"}
+{"op": "swap", "i": 3, "j": 4}
+{"op": "compare", "i": 2, "j": 3, "result": "gt"}
+{"op": "swap", "i": 2, "j": 3}
+{"op": "compare", "i": 1, "j": 2, "result": "gt"}
+{"op": "swap", "i": 1, "j": 2}
+{"op": "compare", "i": 0, "j": 1, "result": "gt"}
+{"op": "swap", "i": 0, "j": 1}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "lt"}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "lt"}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "lt"}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "gt"}
+{"op": "swap", "i": 8, "j": 9}
+{"op": "compare", "i": 7, "j": 8, "result": "gt"}
+{"op": "swap", "i": 7, "j": 8}
+{"op": "compare", "i": 6, "j": 7, "result": "gt"}
+{"op": "swap", "i": 6, "j": 7}
+{"op": "compare", "i": 5, "j": 6, "result": "gt"}
+{"op": "swap", "i": 5, "j": 6}
+{"op": "compare", "i": 4, "j": 5, "result": "gt"}
+{"op": "swap", "i": 4, "j": 5}
+{"op": "compare", "i": 3, "j": 4, "result": "lt"}
+{"op": "compare", "i": 15, "j": 16, "result": "lt"}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "lt"}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "lt"}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "gt"}
+{"op": "swap", "i": 8, "j": 9}
+{"op": "compare", "i": 7, "j": 8, "result": "gt"}
+{"op": "swap", "i": 7, "j": 8}
+{"op": "compare", "i": 6, "j": 7, "result": "gt"}
+{"op": "swap", "i": 6, "j": 7}
+{"op": "compare", "i": 5, "j": 6, "result": "gt"}
+{"op": "swap", "i": 5, "j": 6}
+{"op": "compare", "i": 4, "j": 5, "result": "gt"}
+{"op": "swap", "i": 4, "j": 5}
+{"op": "compare", "i": 3, "j": 4, "result": "gt"}
+{"op": "swap", "i": 3, "j": 4}
+{"op": "compare", "i": 2, "j": 3, "result": "gt"}
+{"op": "swap", "i": 2, "j": 3}
+{"op": "compare", "i": 1, "j": 2, "result": "gt"}
+{"op": "swap", "i": 1, "j": 2}
+{"op": "compare", "i": 0, "j": 1, "result": "lt"}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "lt"}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "gt"}
+{"op": "swap", "i": 8, "j": 9}
+{"op": "compare", "i": 7, "j": 8, "result": "gt"}
+{"op": "swap", "i": 7, "j": 8}
+{"op": "compare", "i": 6, "j": 7, "result": "lt"}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "lt"}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "lt"}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "lt"}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "lt"}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "lt"}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "lt"}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "lt"}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "gt"}
+{"op": "swap", "i": 8, "j": 9}
+{"op": "compare", "i": 7, "j": 8, "result": "gt"}
+{"op": "swap", "i": 7, "j": 8}
+{"op": "compare", "i": 6, "j": 7, "result": "gt"}
+{"op": "swap", "i": 6, "j": 7}
+{"op": "compare", "i": 5, "j": 6, "result": "lt"}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "lt"}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "gt"}
+{"op": "swap", "i": 8, "j": 9}
+{"op": "compare", "i": 7, "j": 8, "result": "gt"}
+{"op": "swap", "i": 7, "j": 8}
+{"op": "compare", "i": 6, "j": 7, "result": "gt"}
+{"op": "swap", "i": 6, "j": 7}
+{"op": "compare", "i": 5, "j": 6, "result": "gt"}
+{"op": "swap", "i": 5, "j": 6}
+{"op": "compare", "i": 4, "j": 5, "result": "gt"}
+{"op": "swap", "i": 4, "j": 5}
+{"op": "compare", "i": 3, "j": 4, "result": "gt"}
+{"op": "swap", "i": 3, "j": 4}
+{"op": "compare", "i": 2, "j": 3, "result": "gt"}
+{"op": "swap", "i": 2, "j": 3}
+{"op": "compare", "i": 1, "j": 2, "result": "gt"}
+{"op": "swap", "i": 1, "j": 2}
+{"op": "compare", "i": 0, "j": 1, "result": "lt"}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "gt"}
+{"op": "swap", "i": 8, "j": 9}
+{"op": "compare", "i": 7, "j": 8, "result": "gt"}
+{"op": "swap", "i": 7, "j": 8}
+{"op": "compare", "i": 6, "j": 7, "result": "gt"}
+{"op": "swap", "i": 6, "j": 7}
+{"op": "compare", "i": 5, "j": 6, "result": "gt"}
+{"op": "swap", "i": 5, "j": 6}
+{"op": "compare", "i": 4, "j": 5, "result": "gt"}
+{"op": "swap", "i": 4, "j": 5}
+{"op": "compare", "i": 3, "j": 4, "result": "gt"}
+{"op": "swap", "i": 3, "j": 4}
+{"op": "compare", "i": 2, "j": 3, "result": "gt"}
+{"op": "swap", "i": 2, "j": 3}
+{"op": "compare", "i": 1, "j": 2, "result": "gt"}
+{"op": "swap", "i": 1, "j": 2}
+{"op": "compare", "i": 0, "j": 1, "result": "lt"}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "lt"}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "lt"}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "lt"}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "lt"}
+{"op": "compare", "i": 36, "j": 37, "result": "gt"}
+{"op": "swap", "i": 36, "j": 37}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "gt"}
+{"op": "swap", "i": 8, "j": 9}
+{"op": "compare", "i": 7, "j": 8, "result": "gt"}
+{"op": "swap", "i": 7, "j": 8}
+{"op": "compare", "i": 6, "j": 7, "result": "gt"}
+{"op": "swap", "i": 6, "j": 7}
+{"op": "compare", "i": 5, "j": 6, "result": "gt"}
+{"op": "swap", "i": 5, "j": 6}
+{"op": "compare", "i": 4, "j": 5, "result": "gt"}
+{"op": "swap", "i": 4, "j": 5}
+{"op": "compare", "i": 3, "j": 4, "result": "lt"}
+{"op": "compare", "i": 37, "j": 38, "result": "gt"}
+{"op": "swap", "i": 37, "j": 38}
+{"op": "compare", "i": 36, "j": 37, "result": "gt"}
+{"op": "swap", "i": 36, "j": 37}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "lt"}
+{"op": "compare", "i": 38, "j": 39, "result": "gt"}
+{"op": "swap", "i": 38, "j": 39}
+{"op": "compare", "i": 37, "j": 38, "result": "gt"}
+{"op": "swap", "i": 37, "j": 38}
+{"op": "compare", "i": 36, "j": 37, "result": "gt"}
+{"op": "swap", "i": 36, "j": 37}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "lt"}
+{"op": "compare", "i": 39, "j": 40, "result": "gt"}
+{"op": "swap", "i": 39, "j": 40}
+{"op": "compare", "i": 38, "j": 39, "result": "gt"}
+{"op": "swap", "i": 38, "j": 39}
+{"op": "compare", "i": 37, "j": 38, "result": "gt"}
+{"op": "swap", "i": 37, "j": 38}
+{"op": "compare", "i": 36, "j": 37, "result": "lt"}
+{"op": "compare", "i": 40, "j": 41, "result": "gt"}
+{"op": "swap", "i": 40, "j": 41}
+{"op": "compare", "i": 39, "j": 40, "result": "gt"}
+{"op": "swap", "i": 39, "j": 40}
+{"op": "compare", "i": 38, "j": 39, "result": "gt"}
+{"op": "swap", "i": 38, "j": 39}
+{"op": "compare", "i": 37, "j": 38, "result": "gt"}
+{"op": "swap", "i": 37, "j": 38}
+{"op": "compare", "i": 36, "j": 37, "result": "gt"}
+{"op": "swap", "i": 36, "j": 37}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "gt"}
+{"op": "swap", "i": 9, "j": 10}
+{"op": "compare", "i": 8, "j": 9, "result": "gt"}
+{"op": "swap", "i": 8, "j": 9}
+{"op": "compare", "i": 7, "j": 8, "result": "gt"}
+{"op": "swap", "i": 7, "j": 8}
+{"op": "compare", "i": 6, "j": 7, "result": "lt"}
+{"op": "compare", "i": 41, "j": 42, "result": "gt"}
+{"op": "swap", "i": 41, "j": 42}
+{"op": "compare", "i": 40, "j": 41, "result": "gt"}
+{"op": "swap", "i": 40, "j": 41}
+{"op": "compare", "i": 39, "j": 40, "result": "gt"}
+{"op": "swap", "i": 39, "j": 40}
+{"op": "compare", "i": 38, "j": 39, "result": "gt"}
+{"op": "swap", "i": 38, "j": 39}
+{"op": "compare", "i": 37, "j": 38, "result": "gt"}
+{"op": "swap", "i": 37, "j": 38}
+{"op": "compare", "i": 36, "j": 37, "result": "gt"}
+{"op": "swap", "i": 36, "j": 37}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "eq"}
+{"op": "compare", "i": 42, "j": 43, "result": "gt"}
+{"op": "swap", "i": 42, "j": 43}
+{"op": "compare", "i": 41, "j": 42, "result": "gt"}
+{"op": "swap", "i": 41, "j": 42}
+{"op": "compare", "i": 40, "j": 41, "result": "gt"}
+{"op": "swap", "i": 40, "j": 41}
+{"op": "compare", "i": 39, "j": 40, "result": "gt"}
+{"op": "swap", "i": 39, "j": 40}
+{"op": "compare", "i": 38, "j": 39, "result": "gt"}
+{"op": "swap", "i": 38, "j": 39}
+{"op": "compare", "i": 37, "j": 38, "result": "gt"}
+{"op": "swap", "i": 37, "j": 38}
+{"op": "compare", "i": 36, "j": 37, "result": "gt"}
+{"op": "swap", "i": 36, "j": 37}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "lt"}
+{"op": "compare", "i": 43, "j": 44, "result": "gt"}
+{"op": "swap", "i": 43, "j": 44}
+{"op": "compare", "i": 42, "j": 43, "result": "gt"}
+{"op": "swap", "i": 42, "j": 43}
+{"op": "compare", "i": 41, "j": 42, "result": "gt"}
+{"op": "swap", "i": 41, "j": 42}
+{"op": "compare", "i": 40, "j": 41, "result": "gt"}
+{"op": "swap", "i": 40, "j": 41}
+{"op": "compare", "i": 39, "j": 40, "result": "gt"}
+{"op": "swap", "i": 39, "j": 40}
+{"op": "compare", "i": 38, "j": 39, "result": "gt"}
+{"op": "swap", "i": 38, "j": 39}
+{"op": "compare", "i": 37, "j": 38, "result": "gt"}
+{"op": "swap", "i": 37, "j": 38}
+{"op": "compare", "i": 36, "j": 37, "result": "gt"}
+{"op": "swap", "i": 36, "j": 37}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "lt"}
+{"op": "compare", "i": 44, "j": 45, "result": "gt"}
+{"op": "swap", "i": 44, "j": 45}
+{"op": "compare", "i": 43, "j": 44, "result": "gt"}
+{"op": "swap", "i": 43, "j": 44}
+{"op": "compare", "i": 42, "j": 43, "result": "gt"}
+{"op": "swap", "i": 42, "j": 43}
+{"op": "compare", "i": 41, "j": 42, "result": "gt"}
+{"op": "swap", "i": 41, "j": 42}
+{"op": "compare", "i": 40, "j": 41, "result": "gt"}
+{"op": "swap", "i": 40, "j": 41}
+{"op": "compare", "i": 39, "j": 40, "result": "gt"}
+{"op": "swap", "i": 39, "j": 40}
+{"op": "compare", "i": 38, "j": 39, "result": "gt"}
+{"op": "swap", "i": 38, "j": 39}
+{"op": "compare", "i": 37, "j": 38, "result": "gt"}
+{"op": "swap", "i": 37, "j": 38}
+{"op": "compare", "i": 36, "j": 37, "result": "gt"}
+{"op": "swap", "i": 36, "j": 37}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "lt"}
+{"op": "compare", "i": 45, "j": 46, "result": "gt"}
+{"op": "swap", "i": 45, "j": 46}
+{"op": "compare", "i": 44, "j": 45, "result": "gt"}
+{"op": "swap", "i": 44, "j": 45}
+{"op": "compare", "i": 43, "j": 44, "result": "gt"}
+{"op": "swap", "i": 43, "j": 44}
+{"op": "compare", "i": 42, "j": 43, "result": "gt"}
+{"op": "swap", "i": 42, "j": 43}
+{"op": "compare", "i": 41, "j": 42, "result": "gt"}
+{"op": "swap", "i": 41, "j": 42}
+{"op": "compare", "i": 40, "j": 41, "result": "gt"}
+{"op": "swap", "i": 40, "j": 41}
+{"op": "compare", "i": 39, "j": 40, "result": "gt"}
+{"op": "swap", "i": 39, "j": 40}
+{"op": "compare", "i": 38, "j": 39, "result": "lt"}
+{"op": "compare", "i": 46, "j": 47, "result": "gt"}
+{"op": "swap", "i": 46, "j": 47}
+{"op": "compare", "i": 45, "j": 46, "result": "gt"}
+{"op": "swap", "i": 45, "j": 46}
+{"op": "compare", "i": 44, "j": 45, "result": "gt"}
+{"op": "swap", "i": 44, "j": 45}
+{"op": "compare", "i": 43, "j": 44, "result": "gt"}
+{"op": "swap", "i": 43, "j": 44}
+{"op": "compare", "i": 42, "j": 43, "result": "gt"}
+{"op": "swap", "i": 42, "j": 43}
+{"op": "compare", "i": 41, "j": 42, "result": "gt"}
+{"op": "swap", "i": 41, "j": 42}
+{"op": "compare", "i": 40, "j": 41, "result": "gt"}
+{"op": "swap", "i": 40, "j": 41}
+{"op": "compare", "i": 39, "j": 40, "result": "gt"}
+{"op": "swap", "i": 39, "j": 40}
+{"op": "compare", "i": 38, "j": 39, "result": "gt"}
+{"op": "swap", "i": 38, "j": 39}
+{"op": "compare", "i": 37, "j": 38, "result": "gt"}
+{"op": "swap", "i": 37, "j": 38}
+{"op": "compare", "i": 36, "j": 37, "result": "gt"}
+{"op": "swap", "i": 36, "j": 37}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "lt"}
+{"op": "compare", "i": 47, "j": 48, "result": "gt"}
+{"op": "swap", "i": 47, "j": 48}
+{"op": "compare", "i": 46, "j": 47, "result": "gt"}
+{"op": "swap", "i": 46, "j": 47}
+{"op": "compare", "i": 45, "j": 46, "result": "gt"}
+{"op": "swap", "i": 45, "j": 46}
+{"op": "compare", "i": 44, "j": 45, "result": "gt"}
+{"op": "swap", "i": 44, "j": 45}
+{"op": "compare", "i": 43, "j": 44, "result": "gt"}
+{"op": "swap", "i": 43, "j": 44}
+{"op": "compare", "i": 42, "j": 43, "result": "gt"}
+{"op": "swap", "i": 42, "j": 43}
+{"op": "compare", "i": 41, "j": 42, "result": "gt"}
+{"op": "swap", "i": 41, "j": 42}
+{"op": "compare", "i": 40, "j": 41, "result": "gt"}
+{"op": "swap", "i": 40, "j": 41}
+{"op": "compare", "i": 39, "j": 40, "result": "gt"}
+{"op": "swap", "i": 39, "j": 40}
+{"op": "compare", "i": 38, "j": 39, "result": "gt"}
+{"op": "swap", "i": 38, "j": 39}
+{"op": "compare", "i": 37, "j": 38, "result": "gt"}
+{"op": "swap", "i": 37, "j": 38}
+{"op": "compare", "i": 36, "j": 37, "result": "gt"}
+{"op": "swap", "i": 36, "j": 37}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "gt"}
+{"op": "swap", "i": 22, "j": 23}
+{"op": "compare", "i": 21, "j": 22, "result": "gt"}
+{"op": "swap", "i": 21, "j": 22}
+{"op": "compare", "i": 20, "j": 21, "result": "gt"}
+{"op": "swap", "i": 20, "j": 21}
+{"op": "compare", "i": 19, "j": 20, "result": "gt"}
+{"op": "swap", "i": 19, "j": 20}
+{"op": "compare", "i": 18, "j": 19, "result": "gt"}
+{"op": "swap", "i": 18, "j": 19}
+{"op": "compare", "i": 17, "j": 18, "result": "gt"}
+{"op": "swap", "i": 17, "j": 18}
+{"op": "compare", "i": 16, "j": 17, "result": "gt"}
+{"op": "swap", "i": 16, "j": 17}
+{"op": "compare", "i": 15, "j": 16, "result": "gt"}
+{"op": "swap", "i": 15, "j": 16}
+{"op": "compare", "i": 14, "j": 15, "result": "gt"}
+{"op": "swap", "i": 14, "j": 15}
+{"op": "compare", "i": 13, "j": 14, "result": "gt"}
+{"op": "swap", "i": 13, "j": 14}
+{"op": "compare", "i": 12, "j": 13, "result": "gt"}
+{"op": "swap", "i": 12, "j": 13}
+{"op": "compare", "i": 11, "j": 12, "result": "gt"}
+{"op": "swap", "i": 11, "j": 12}
+{"op": "compare", "i": 10, "j": 11, "result": "gt"}
+{"op": "swap", "i": 10, "j": 11}
+{"op": "compare", "i": 9, "j": 10, "result": "lt"}
+{"op": "compare", "i": 48, "j": 49, "result": "gt"}
+{"op": "swap", "i": 48, "j": 49}
+{"op": "compare", "i": 47, "j": 48, "result": "gt"}
+{"op": "swap", "i": 47, "j": 48}
+{"op": "compare", "i": 46, "j": 47, "result": "gt"}
+{"op": "swap", "i": 46, "j": 47}
+{"op": "compare", "i": 45, "j": 46, "result": "gt"}
+{"op": "swap", "i": 45, "j": 46}
+{"op": "compare", "i": 44, "j": 45, "result": "gt"}
+{"op": "swap", "i": 44, "j": 45}
+{"op": "compare", "i": 43, "j": 44, "result": "gt"}
+{"op": "swap", "i": 43, "j": 44}
+{"op": "compare", "i": 42, "j": 43, "result": "gt"}
+{"op": "swap", "i": 42, "j": 43}
+{"op": "compare", "i": 41, "j": 42, "result": "gt"}
+{"op": "swap", "i": 41, "j": 42}
+{"op": "compare", "i": 40, "j": 41, "result": "gt"}
+{"op": "swap", "i": 40, "j": 41}
+{"op": "compare", "i": 39, "j": 40, "result": "gt"}
+{"op": "swap", "i": 39, "j": 40}
+{"op": "compare", "i": 38, "j": 39, "result": "gt"}
+{"op": "swap", "i": 38, "j": 39}
+{"op": "compare", "i": 37, "j": 38, "result": "gt"}
+{"op": "swap", "i": 37, "j": 38}
+{"op": "compare", "i": 36, "j": 37, "result": "gt"}
+{"op": "swap", "i": 36, "j": 37}
+{"op": "compare", "i": 35, "j": 36, "result": "gt"}
+{"op": "swap", "i": 35, "j": 36}
+{"op": "compare", "i": 34, "j": 35, "result": "gt"}
+{"op": "swap", "i": 34, "j": 35}
+{"op": "compare", "i": 33, "j": 34, "result": "gt"}
+{"op": "swap", "i": 33, "j": 34}
+{"op": "compare", "i": 32, "j": 33, "result": "gt"}
+{"op": "swap", "i": 32, "j": 33}
+{"op": "compare", "i": 31, "j": 32, "result": "gt"}
+{"op": "swap", "i": 31, "j": 32}
+{"op": "compare", "i": 30, "j": 31, "result": "gt"}
+{"op": "swap", "i": 30, "j": 31}
+{"op": "compare", "i": 29, "j": 30, "result": "gt"}
+{"op": "swap", "i": 29, "j": 30}
+{"op": "compare", "i": 28, "j": 29, "result": "gt"}
+{"op": "swap", "i": 28, "j": 29}
+{"op": "compare", "i": 27, "j": 28, "result": "gt"}
+{"op": "swap", "i": 27, "j": 28}
+{"op": "compare", "i": 26, "j": 27, "result": "gt"}
+{"op": "swap", "i": 26, "j": 27}
+{"op": "compare", "i": 25, "j": 26, "result": "gt"}
+{"op": "swap", "i": 25, "j": 26}
+{"op": "compare", "i": 24, "j": 25, "result": "gt"}
+{"op": "swap", "i": 24, "j": 25}
+{"op": "compare", "i": 23, "j": 24, "result": "gt"}
+{"op": "swap", "i": 23, "j": 24}
+{"op": "compare", "i": 22, "j": 23, "result": "lt"}

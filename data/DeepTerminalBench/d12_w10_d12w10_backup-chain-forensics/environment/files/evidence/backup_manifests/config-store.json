@@ -1,0 +1,52 @@
+{
+  "service": "config-store",
+  "backup_type": "incremental",
+  "base_backup": "full_20260220_120000",
+  "chain": [
+    {
+      "backup_id": "full_20260220_120000",
+      "type": "full",
+      "timestamp": "2026-02-20T12:00:00Z",
+      "size_bytes": 536870912,
+      "checksum_sha256": "aabb1122ccdd3344eeff5566aabb7788ccdd9900eeff1122aabb3344ccdd5566",
+      "parent_id": null,
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260221_120000",
+      "type": "incremental",
+      "timestamp": "2026-02-21T12:00:00Z",
+      "size_bytes": 10485760,
+      "checksum_sha256": "bbcc2233ddee4455ffaa6677bbcc8899ddee0011ffaa2233bbcc4455ddee6677",
+      "parent_id": "full_20260220_120000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260222_120000",
+      "type": "incremental",
+      "timestamp": "2026-02-22T12:00:00Z",
+      "size_bytes": 15728640,
+      "checksum_sha256": "ccdd3344eeff5566aabb7788ccdd9900eeff1122aabb3344ccdd5566eeff7788",
+      "parent_id": "incr_20260221_120000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260224_120000",
+      "type": "incremental",
+      "timestamp": "2026-02-24T12:00:00Z",
+      "size_bytes": 12582912,
+      "checksum_sha256": "ddee4455ffaa6677bbcc8899ddee0011ffaa2233bbcc4455ddee6677ffaa8899",
+      "parent_id": "incr_20260222_120000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260315_000000",
+      "type": "incremental",
+      "timestamp": "2026-03-15T00:00:00Z",
+      "size_bytes": 8388608,
+      "checksum_sha256": "eeff5566aabb7788ccdd9900eeff1122aabb3344ccdd5566eeff7788aabb9900",
+      "parent_id": "incr_20260224_120000",
+      "status": "valid"
+    }
+  ]
+}

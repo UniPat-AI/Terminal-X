@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "mko-3.0.0-roadmap"
+description = "Upgrade from v2.7.9 to v3.0.0: implement custom type mapping system, naming strategy architecture, logger namespaces, utility methods, simplified entity interfaces, and new decorators"
+category    = "software_engineering"
+difficulty  = "medium"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__mko-3.0.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

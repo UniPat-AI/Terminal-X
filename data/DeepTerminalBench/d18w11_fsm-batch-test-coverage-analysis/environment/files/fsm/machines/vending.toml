@@ -1,0 +1,55 @@
+states = ["idle", "accepting", "dispensing", "returning_change", "error"]
+initial_state = "idle"
+terminal_states = ["error"]
+
+[[transitions]]
+from = "idle"
+event = "insert_coin"
+to = "accepting"
+action = "add_credit"
+
+[[transitions]]
+from = "accepting"
+event = "insert_coin"
+to = "accepting"
+action = "add_credit"
+
+[[transitions]]
+from = "accepting"
+event = "select_item"
+to = "dispensing"
+action = "check_stock"
+guard = "has_stock"
+priority = 1
+
+[[transitions]]
+from = "accepting"
+event = "select_item"
+to = "accepting"
+action = "show_out_of_stock"
+guard = "!has_stock"
+priority = 0
+
+[[transitions]]
+from = "accepting"
+event = "cancel"
+to = "returning_change"
+action = "return_coins"
+
+[[transitions]]
+from = "dispensing"
+event = "item_dispensed"
+to = "returning_change"
+action = "calculate_change"
+
+[[transitions]]
+from = "returning_change"
+event = "change_returned"
+to = "idle"
+action = "reset"
+
+[[transitions]]
+from = "dispensing"
+event = "dispense_failed"
+to = "error"
+action = "log_error"

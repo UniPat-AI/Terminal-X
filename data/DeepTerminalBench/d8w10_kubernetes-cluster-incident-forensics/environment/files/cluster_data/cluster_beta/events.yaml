@@ -1,0 +1,289 @@
+apiVersion: v1
+kind: EventList
+items:
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: order-service-4a5b6c7d8-ord01.started
+    namespace: order-service
+    creationTimestamp: "2024-03-15T09:50:25Z"
+    uid: evt-beta-001
+  involvedObject:
+    kind: Pod
+    name: order-service-4a5b6c7d8-ord01
+    namespace: order-service
+    uid: pod-ord01
+    apiVersion: v1
+  reason: Started
+  message: Started container order-service
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T09:50:25Z"
+  lastTimestamp: "2024-03-15T09:50:25Z"
+  source:
+    component: kubelet
+    host: node-beta-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: order-service-4a5b6c7d8-ord02.started
+    namespace: order-service
+    creationTimestamp: "2024-03-15T09:50:30Z"
+    uid: evt-beta-002
+  involvedObject:
+    kind: Pod
+    name: order-service-4a5b6c7d8-ord02
+    namespace: order-service
+    uid: pod-ord02
+    apiVersion: v1
+  reason: Started
+  message: Started container order-service
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T09:50:30Z"
+  lastTimestamp: "2024-03-15T09:50:30Z"
+  source:
+    component: kubelet
+    host: node-beta-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: inventory-svc-3e4f5g6h7-inv01.started
+    namespace: inventory
+    creationTimestamp: "2024-03-15T09:51:25Z"
+    uid: evt-beta-003
+  involvedObject:
+    kind: Pod
+    name: inventory-svc-3e4f5g6h7-inv01
+    namespace: inventory
+    uid: pod-inv01
+    apiVersion: v1
+  reason: Started
+  message: Started container inventory-svc
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T09:51:25Z"
+  lastTimestamp: "2024-03-15T09:51:25Z"
+  source:
+    component: kubelet
+    host: node-beta-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: analytics-worker-2d3e4f5g6-aw01.started
+    namespace: analytics
+    creationTimestamp: "2024-03-15T09:52:25Z"
+    uid: evt-beta-004
+  involvedObject:
+    kind: Pod
+    name: analytics-worker-2d3e4f5g6-aw01
+    namespace: analytics
+    uid: pod-aw01
+    apiVersion: v1
+  reason: Started
+  message: Started container analytics-worker
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T09:52:25Z"
+  lastTimestamp: "2024-03-15T09:52:25Z"
+  source:
+    component: kubelet
+    host: node-beta-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: order-service-4a5b6c7d8-ord01.timeout
+    namespace: order-service
+    creationTimestamp: "2024-03-15T10:12:25Z"
+    uid: evt-beta-005
+  involvedObject:
+    kind: Pod
+    name: order-service-4a5b6c7d8-ord01
+    namespace: order-service
+    uid: pod-ord01
+    apiVersion: v1
+  reason: Unhealthy
+  message: "Readiness probe failed: upstream payment-service.payment.svc.cluster.local:50051 connection timeout after 30s"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:12:25Z"
+  lastTimestamp: "2024-03-15T10:12:25Z"
+  source:
+    component: kubelet
+    host: node-beta-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: order-service-4a5b6c7d8-ord02.timeout
+    namespace: order-service
+    creationTimestamp: "2024-03-15T10:12:55Z"
+    uid: evt-beta-006
+  involvedObject:
+    kind: Pod
+    name: order-service-4a5b6c7d8-ord02
+    namespace: order-service
+    uid: pod-ord02
+    apiVersion: v1
+  reason: Unhealthy
+  message: "Readiness probe failed: upstream payment-service.payment.svc.cluster.local:50051 connection timeout after 30s"
+  type: Warning
+  count: 2
+  firstTimestamp: "2024-03-15T10:12:30Z"
+  lastTimestamp: "2024-03-15T10:12:55Z"
+  source:
+    component: kubelet
+    host: node-beta-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: order-service-4a5b6c7d8-ord01.backoff
+    namespace: order-service
+    creationTimestamp: "2024-03-15T10:15:25Z"
+    uid: evt-beta-007
+  involvedObject:
+    kind: Pod
+    name: order-service-4a5b6c7d8-ord01
+    namespace: order-service
+    uid: pod-ord01
+    apiVersion: v1
+  reason: BackOff
+  message: "Back-off restarting failed container order-service in pod order-service-4a5b6c7d8-ord01"
+  type: Warning
+  count: 3
+  firstTimestamp: "2024-03-15T10:13:25Z"
+  lastTimestamp: "2024-03-15T10:15:25Z"
+  source:
+    component: kubelet
+    host: node-beta-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: order-service-4a5b6c7d8-ord02.backoff
+    namespace: order-service
+    creationTimestamp: "2024-03-15T10:15:55Z"
+    uid: evt-beta-008
+  involvedObject:
+    kind: Pod
+    name: order-service-4a5b6c7d8-ord02
+    namespace: order-service
+    uid: pod-ord02
+    apiVersion: v1
+  reason: BackOff
+  message: "Back-off restarting failed container order-service in pod order-service-4a5b6c7d8-ord02"
+  type: Warning
+  count: 2
+  firstTimestamp: "2024-03-15T10:14:25Z"
+  lastTimestamp: "2024-03-15T10:15:55Z"
+  source:
+    component: kubelet
+    host: node-beta-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: inventory-svc-3e4f5g6h7-inv01.timeout
+    namespace: inventory
+    creationTimestamp: "2024-03-15T10:14:25Z"
+    uid: evt-beta-009
+  involvedObject:
+    kind: Pod
+    name: inventory-svc-3e4f5g6h7-inv01
+    namespace: inventory
+    uid: pod-inv01
+    apiVersion: v1
+  reason: Unhealthy
+  message: "Readiness probe failed: gRPC health check to payment-service.payment.svc.cluster.local:50051 timed out"
+  type: Warning
+  count: 2
+  firstTimestamp: "2024-03-15T10:13:25Z"
+  lastTimestamp: "2024-03-15T10:14:25Z"
+  source:
+    component: kubelet
+    host: node-beta-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: order-service-hpa.scaleup
+    namespace: order-service
+    creationTimestamp: "2024-03-15T10:15:26Z"
+    uid: evt-beta-010
+  involvedObject:
+    kind: HorizontalPodAutoscaler
+    name: order-service-hpa
+    namespace: order-service
+    uid: hpa-order-001
+    apiVersion: autoscaling/v2
+  reason: SuccessfulRescale
+  message: "New size: 4; reason: pods not ready"
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T10:15:26Z"
+  lastTimestamp: "2024-03-15T10:15:26Z"
+  source:
+    component: horizontal-pod-autoscaler
+    host: ""
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: order-service-4a5b6c7d8-ord03.started
+    namespace: order-service
+    creationTimestamp: "2024-03-15T10:16:25Z"
+    uid: evt-beta-011
+  involvedObject:
+    kind: Pod
+    name: order-service-4a5b6c7d8-ord03
+    namespace: order-service
+    uid: pod-ord03
+    apiVersion: v1
+  reason: Started
+  message: Started container order-service
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T10:16:25Z"
+  lastTimestamp: "2024-03-15T10:16:25Z"
+  source:
+    component: kubelet
+    host: node-beta-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: order-service-4a5b6c7d8-ord03.timeout
+    namespace: order-service
+    creationTimestamp: "2024-03-15T10:18:25Z"
+    uid: evt-beta-012
+  involvedObject:
+    kind: Pod
+    name: order-service-4a5b6c7d8-ord03
+    namespace: order-service
+    uid: pod-ord03
+    apiVersion: v1
+  reason: Unhealthy
+  message: "Readiness probe failed: upstream payment-service connection timeout"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:18:25Z"
+  lastTimestamp: "2024-03-15T10:18:25Z"
+  source:
+    component: kubelet
+    host: node-beta-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: analytics-worker-2d3e4f5g6-aw01.warning
+    namespace: analytics
+    creationTimestamp: "2024-03-15T10:20:25Z"
+    uid: evt-beta-013
+  involvedObject:
+    kind: Pod
+    name: analytics-worker-2d3e4f5g6-aw01
+    namespace: analytics
+    uid: pod-aw01
+    apiVersion: v1
+  reason: Unhealthy
+  message: "Readiness probe failed: data pipeline upstream dependency order-service unavailable"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:20:25Z"
+  lastTimestamp: "2024-03-15T10:20:25Z"
+  source:
+    component: kubelet
+    host: node-beta-2

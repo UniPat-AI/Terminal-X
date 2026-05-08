@@ -1,0 +1,95 @@
+2026-02-10 10:00:29.747 [SLOW_QUERY] duration=3607ms query=INSERT INTO audit_log (user_id, action, timestamp) VALUES (4061, 'export_data', '2026-02-10 12:14:57') params=[482, 'active', 55]
+2026-02-10 10:00:38.793 [SLOW_QUERY] duration=4467ms query=SELECT s.id, s.session_data,
+       u.name, u.role
+FROM sessions s
+JOIN users u ON s.user_id = u.id
+WHERE s.expires_at > '2026-02-10 10:50:42'
+  AND s.ip_address = '192.168.121.31' params=[309, 'active']
+2026-02-10 10:00:50.411 [SLOW_QUERY] duration=1905ms query=SELECT * FROM payments WHERE transaction_id = 'txn-46428' AND amount >= 98.66 params=[86, 'suspended', 87]
+2026-02-10 10:00:54.810 [SLOW_QUERY] duration=120ms query=UPDATE users SET last_login = '2026-02-10 10:41:42' WHERE id = 4304 params=[123, 'pending', 64]
+2026-02-10 10:01:48.198 [SLOW_QUERY] duration=1023ms query=UPDATE users SET last_login = '2026-02-10 10:42:59' WHERE id = 7773 params=[343, 'suspended', 6]
+2026-02-10 10:02:16.613 [SLOW_QUERY] duration=3063ms query=SELECT * FROM payments WHERE transaction_id = 'txn-44018' AND amount >= 82.26 params=[60, 'inactive', 41]
+2026-02-10 10:03:33.758 [SLOW_QUERY] duration=529ms query=UPDATE users SET last_login = '2026-02-10 12:07:04' WHERE id = 2590 params=[920, 'pending', 30]
+2026-02-10 10:03:47.392 [SLOW_QUERY] duration=3094ms query=SELECT * FROM payments WHERE transaction_id = 'txn-53899' AND amount >= 120.08 params=[117, 'suspended', 95]
+2026-02-10 10:04:07.999 [SLOW_QUERY] duration=4818ms query=UPDATE users SET last_login = '2026-02-10 12:11:21' WHERE id = 5269 params=[379, 'inactive', 57]
+2026-02-10 10:05:02.381 [SLOW_QUERY] duration=3773ms query=UPDATE users SET last_login = '2026-02-10 10:25:59' WHERE id = 8744 params=[757, 'pending', 83]
+2026-02-10 10:05:50.778 [SLOW_QUERY] duration=2914ms query=INSERT INTO audit_log (user_id, action, timestamp) VALUES (4836, 'purchase', '2026-02-10 10:36:35') params=[858, 'suspended', 36]
+2026-02-10 10:05:58.569 [SLOW_QUERY] duration=3885ms query=UPDATE users SET last_login = '2026-02-10 11:35:31' WHERE id = 3265 params=[573, 'suspended', 29]
+2026-02-10 10:06:27.064 [SLOW_QUERY] duration=280ms query=INSERT INTO audit_log (user_id, action, timestamp) VALUES (8514, 'update_profile', '2026-02-10 12:21:41') params=[920, 'pending', 22]
+2026-02-10 10:08:18.947 [SLOW_QUERY] duration=4867ms query=SELECT * FROM users WHERE id = 2186 AND status = 'active' params=[92, 'pending', 54]
+2026-02-10 10:09:25.114 [SLOW_QUERY] duration=1312ms query=SELECT * FROM payments WHERE transaction_id = 'txn-55442' AND amount >= 210.64 params=[756, 'active', 38]
+2026-02-10 10:12:43.012 [SLOW_QUERY] duration=2431ms query=SELECT COUNT(*) FROM sessions WHERE expires_at < '2026-02-10 12:05:13' AND active = 1 params=[826, 'suspended', 94]
+2026-02-10 10:12:43.797 [SLOW_QUERY] duration=4472ms query=SELECT s.id, s.session_data,
+       u.name, u.role
+FROM sessions s
+JOIN users u ON s.user_id = u.id
+WHERE s.expires_at > '2026-02-10 10:09:32'
+  AND s.ip_address = '192.168.158.177' params=[545, 'active']
+2026-02-10 10:13:13.382 [SLOW_QUERY] duration=1217ms query=SELECT * FROM payments WHERE transaction_id = 'txn-27891' AND amount >= 56.44 params=[477, 'suspended', 54]
+2026-02-10 10:14:08.142 [SLOW_QUERY] duration=4910ms query=SELECT u.name, o.total FROM users u JOIN orders o ON u.id = o.user_id WHERE o.created_at > '2026-02-05' params=[937, 'pending', 54]
+2026-02-10 10:14:14.471 [SLOW_QUERY] duration=1125ms query=SELECT u.id, u.name, u.email,
+       o.id as order_id, o.total,
+       p.name as product_name
+FROM users u
+JOIN orders o ON u.id = o.user_id
+JOIN products p ON o.product_id = p.id
+WHERE u.status = 'active'
+  AND o.created_at > '2026-02-08' params=[351, 'inactive']
+2026-02-10 10:15:34.625 [SLOW_QUERY] duration=1498ms query=SELECT u.name, o.total FROM users u JOIN orders o ON u.id = o.user_id WHERE o.created_at > '2026-02-08' params=[756, 'suspended', 42]
+2026-02-10 10:15:44.899 [SLOW_QUERY] duration=1609ms query=INSERT INTO reports
+  (user_id, report_type, generated_at,
+   data_json)
+VALUES (2676, 'weekly', '2026-02-10 11:26:40',
+  '{"key": "value"}') params=[199, 'inactive']
+2026-02-10 10:16:22.685 [SLOW_QUERY] duration=2597ms query=UPDATE users SET last_login = '2026-02-10 11:49:08' WHERE id = 7525 params=[2, 'active', 50]
+2026-02-10 10:17:14.583 [SLOW_QUERY] duration=1059ms query=SELECT u.id, u.name, u.email,
+       o.id as order_id, o.total,
+       p.name as product_name
+FROM users u
+JOIN orders o ON u.id = o.user_id
+JOIN products p ON o.product_id = p.id
+WHERE u.status = 'active'
+  AND o.created_at > '2026-02-09' params=[943, 'suspended']
+2026-02-10 10:18:07.403 [SLOW_QUERY] duration=4026ms query=SELECT u.name, o.total FROM users u JOIN orders o ON u.id = o.user_id WHERE o.created_at > '2026-02-04' params=[245, 'active', 3]
+2026-02-10 10:19:46.238 [SLOW_QUERY] duration=690ms query=SELECT * FROM users WHERE id = 2320 AND status = 'suspended' params=[927, 'pending', 13]
+2026-02-10 10:22:55.980 [SLOW_QUERY] duration=815ms query=UPDATE orders SET status = 'suspended' WHERE id = 3186 AND merchant_id = 507 params=[438, 'pending', 50]
+2026-02-10 10:23:34.340 [SLOW_QUERY] duration=4449ms query=SELECT * FROM users WHERE id = 4860 AND status = 'suspended' params=[57, 'pending', 7]
+2026-02-10 10:23:38.926 [SLOW_QUERY] duration=1357ms query=UPDATE users SET last_login = '2026-02-10 11:36:08' WHERE id = 3898 params=[682, 'pending', 45]
+2026-02-10 10:23:40.826 [SLOW_QUERY] duration=3999ms query=UPDATE users SET last_login = '2026-02-10 12:28:26' WHERE id = 3378 params=[627, 'active', 81]
+2026-02-10 10:24:04.302 [SLOW_QUERY] duration=3982ms query=SELECT p.name, p.price FROM products p WHERE p.category_id = 9400 AND p.price > 345.29 params=[143, 'active', 40]
+2026-02-10 10:24:13.311 [SLOW_QUERY] duration=735ms query=SELECT u.id, u.name, u.email,
+       o.id as order_id, o.total,
+       p.name as product_name
+FROM users u
+JOIN orders o ON u.id = o.user_id
+JOIN products p ON o.product_id = p.id
+WHERE u.status = 'inactive'
+  AND o.created_at > '2026-02-03' params=[115, 'active']
+2026-02-10 10:24:13.544 [SLOW_QUERY] duration=4465ms query=SELECT p.name, p.price FROM products p WHERE p.category_id = 7406 AND p.price > 96.43 params=[79, 'active', 22]
+2026-02-10 10:25:40.594 [SLOW_QUERY] duration=1818ms query=INSERT INTO audit_log (user_id, action, timestamp) VALUES (5251, 'update_profile', '2026-02-10 12:43:27') params=[540, 'active', 61]
+2026-02-10 10:25:45.098 [SLOW_QUERY] duration=1514ms query=SELECT p.id, p.name,
+       c.name as category,
+       r.avg_rating
+FROM products p
+LEFT JOIN categories c ON p.category_id = c.id
+LEFT JOIN (
+  SELECT product_id, AVG(rating) as avg_rating
+  FROM reviews
+  GROUP BY product_id
+) r ON p.id = r.product_id
+WHERE p.price BETWEEN 95.39 AND 413.05 params=[165, 'inactive']
+2026-02-10 10:26:06.096 [SLOW_QUERY] duration=1869ms query=SELECT p.id, p.name,
+       c.name as category,
+       r.avg_rating
+FROM products p
+LEFT JOIN categories c ON p.category_id = c.id
+LEFT JOIN (
+  SELECT product_id, AVG(rating) as avg_rating
+  FROM reviews
+  GROUP BY product_id
+) r ON p.id = r.product_id
+WHERE p.price BETWEEN 41.65 AND 229.35 params=[141, 'pending']
+2026-02-10 10:26:35.112 [SLOW_QUERY] duration=2771ms query=INSERT INTO audit_log (user_id, action, timestamp) VALUES (1607, 'purchase', '2026-02-10 10:24:57') params=[951, 'suspended', 23]
+2026-02-10 10:26:56.266 [SLOW_QUERY] duration=1957ms query=SELECT * FROM payments WHERE transaction_id = 'txn-80165' AND amount >= 143.34 params=[997, 'inactive', 91]
+2026-02-10 10:28:12.801 [SLOW_QUERY] duration=2567ms query=SELECT COUNT(*) FROM sessions WHERE expires_at < '2026-02-10 10:12:07' AND active = 1 params=[476, 'inactive', 36]
+2026-02-10 10:28:28.831 [SLOW_QUERY] duration=3780ms query=SELECT * FROM users WHERE id = 607 AND status = 'pending' params=[470, 'inactive', 95]

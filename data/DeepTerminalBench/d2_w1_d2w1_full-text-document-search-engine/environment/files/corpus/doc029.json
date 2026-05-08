@@ -1,0 +1,13 @@
+{
+  "id": "doc029",
+  "title": "Microservices Architecture Patterns",
+  "body": "Microservices decompose applications into small, independently deployable services. API gateways route requests and handle cross-cutting concerns. Service mesh provides observability, security, and traffic management. Event-driven architecture uses message queues for loose coupling. Circuit breakers prevent cascade failures. Database per service maintains data ownership boundaries.",
+  "author": "Iris Wang",
+  "tags": [
+    "devops",
+    "microservices",
+    "architecture"
+  ],
+  "year": 2023,
+  "category": "devops"
+}

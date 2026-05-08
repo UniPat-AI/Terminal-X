@@ -1,0 +1,6 @@
+{
+  "description": "Normal heating cycle",
+  "events": ["power_on", "set_heat", "target_reached", "power_off"],
+  "context": {"temp_below_target": true, "temp_above_target": false},
+  "expected_final_state": "off"
+}

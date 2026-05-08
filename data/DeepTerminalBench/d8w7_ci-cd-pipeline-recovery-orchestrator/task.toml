@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+task_id = "task_d8_w7"
+title = "CI/CD Pipeline Recovery Orchestrator"
+difficulty = "hard"
+topics = [ "devops", "reliability", "recovery", "concurrency", "graph-algorithms", "python",]
+estimated_time_minutes = 90
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0

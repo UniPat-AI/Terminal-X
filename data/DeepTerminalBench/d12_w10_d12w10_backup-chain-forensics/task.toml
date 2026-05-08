@@ -1,0 +1,19 @@
+version = "1.0"
+
+[metadata]
+name = "Automated Backup Chain Integrity Forensics"
+version = "1.0.0"
+category = "automation_forensics"
+difficulty = "hard"
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory = "4G"
+storage = "10G"

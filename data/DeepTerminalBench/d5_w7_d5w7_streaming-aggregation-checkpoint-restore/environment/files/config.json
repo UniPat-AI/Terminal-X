@@ -1,0 +1,33 @@
+{
+  "processor": {
+    "id": "stream-proc-01",
+    "version": "2.1"
+  },
+  "windows": {
+    "type": "tumbling",
+    "size_seconds": 300
+  },
+  "streams": [
+    "web_clicks",
+    "api_calls",
+    "payments",
+    "user_signups",
+    "error_logs"
+  ],
+  "checkpoints": {
+    "directory": "/app/checkpoints",
+    "interval_seconds": 300,
+    "validation": {
+      "verify_checksums": true,
+      "verify_event_counts": true
+    }
+  },
+  "recovery": {
+    "strategy": "latest_valid_checkpoint",
+    "dedup_method": "event_id",
+    "late_event_policy": "route_to_csv"
+  },
+  "output": {
+    "directory": "/app/output"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0083",
+  "event_type": "user_action",
+  "event_timestamp": "2025-01-15T08:26:44Z",
+  "priority": 4,
+  "source_system": "alerting_engine",
+  "data": {
+    "key": "value_83",
+    "host": "srv-13"
+  }
+}

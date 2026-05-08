@@ -1,0 +1,13 @@
+{
+  "id": "doc003",
+  "title": "Database Fundamentals with SQL",
+  "body": "Relational databases store data in tables with rows and columns. SQL (Structured Query Language) is used to query, insert, update, and delete data. Key concepts include primary keys, foreign keys, indexes, and joins. Popular database systems include PostgreSQL, MySQL, and SQLite. Understanding normalization helps design efficient schemas.",
+  "author": "Carol Williams",
+  "tags": [
+    "database",
+    "sql",
+    "relational"
+  ],
+  "year": 2022,
+  "category": "databases"
+}

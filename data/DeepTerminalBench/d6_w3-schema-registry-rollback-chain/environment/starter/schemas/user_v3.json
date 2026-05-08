@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "name": "user_profile",
+  "fields": {
+    "id": {
+      "type": "string",
+      "required": true
+    },
+    "full_name": {
+      "type": "string",
+      "required": true
+    },
+    "timezone": {
+      "type": "string",
+      "required": false,
+      "default": "UTC"
+    }
+  }
+}

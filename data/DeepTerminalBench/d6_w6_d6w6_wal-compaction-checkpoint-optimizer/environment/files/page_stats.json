@@ -1,0 +1,1962 @@
+{
+  "page_0001": {
+    "reads": 3,
+    "writes": 7,
+    "last_access_ts": 1709282196,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0002": {
+    "reads": 6,
+    "writes": 5,
+    "last_access_ts": 1709283583,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0003": {
+    "reads": 18,
+    "writes": 8,
+    "last_access_ts": 1709283092,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0004": {
+    "reads": 1,
+    "writes": 1,
+    "last_access_ts": 1709283283,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0005": {
+    "reads": 3,
+    "writes": 7,
+    "last_access_ts": 1709282431,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0006": {
+    "reads": 7,
+    "writes": 7,
+    "last_access_ts": 1709283403,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0007": {
+    "reads": 14,
+    "writes": 7,
+    "last_access_ts": 1709282212,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0008": {
+    "reads": 7,
+    "writes": 7,
+    "last_access_ts": 1709283101,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0009": {
+    "reads": 14,
+    "writes": 5,
+    "last_access_ts": 1709283324,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0010": {
+    "reads": 3,
+    "writes": 7,
+    "last_access_ts": 1709283529,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0011": {
+    "reads": 5,
+    "writes": 5,
+    "last_access_ts": 1709282048,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0012": {
+    "reads": 15,
+    "writes": 3,
+    "last_access_ts": 1709283468,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0013": {
+    "reads": 11,
+    "writes": 9,
+    "last_access_ts": 1709282077,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0014": {
+    "reads": 3,
+    "writes": 6,
+    "last_access_ts": 1709282150,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0015": {
+    "reads": 2,
+    "writes": 6,
+    "last_access_ts": 1709282364,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0016": {
+    "reads": 9,
+    "writes": 5,
+    "last_access_ts": 1709283142,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0018": {
+    "reads": 3,
+    "writes": 1,
+    "last_access_ts": 1709283177,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0020": {
+    "reads": 8,
+    "writes": 1,
+    "last_access_ts": 1709282529,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0021": {
+    "reads": 14,
+    "writes": 2,
+    "last_access_ts": 1709282794,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0024": {
+    "reads": 15,
+    "writes": 1,
+    "last_access_ts": 1709283290,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0026": {
+    "reads": 13,
+    "writes": 2,
+    "last_access_ts": 1709282886,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0030": {
+    "reads": 11,
+    "writes": 2,
+    "last_access_ts": 1709282034,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0032": {
+    "reads": 13,
+    "writes": 1,
+    "last_access_ts": 1709283378,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0034": {
+    "reads": 4,
+    "writes": 2,
+    "last_access_ts": 1709283095,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0035": {
+    "reads": 1,
+    "writes": 1,
+    "last_access_ts": 1709283313,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0036": {
+    "reads": 20,
+    "writes": 2,
+    "last_access_ts": 1709282129,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0037": {
+    "reads": 19,
+    "writes": 1,
+    "last_access_ts": 1709282093,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0041": {
+    "reads": 3,
+    "writes": 2,
+    "last_access_ts": 1709282732,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0042": {
+    "reads": 17,
+    "writes": 2,
+    "last_access_ts": 1709282217,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0045": {
+    "reads": 10,
+    "writes": 1,
+    "last_access_ts": 1709283404,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0047": {
+    "reads": 10,
+    "writes": 1,
+    "last_access_ts": 1709283242,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0048": {
+    "reads": 3,
+    "writes": 1,
+    "last_access_ts": 1709282576,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0050": {
+    "reads": 15,
+    "writes": 1,
+    "last_access_ts": 1709282781,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0052": {
+    "reads": 13,
+    "writes": 2,
+    "last_access_ts": 1709283353,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0054": {
+    "reads": 1,
+    "writes": 2,
+    "last_access_ts": 1709282970,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0055": {
+    "reads": 6,
+    "writes": 5,
+    "last_access_ts": 1709283092,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0058": {
+    "reads": 8,
+    "writes": 1,
+    "last_access_ts": 1709282279,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0059": {
+    "reads": 13,
+    "writes": 2,
+    "last_access_ts": 1709283117,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0061": {
+    "reads": 10,
+    "writes": 1,
+    "last_access_ts": 1709283298,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0064": {
+    "reads": 5,
+    "writes": 4,
+    "last_access_ts": 1709282610,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0067": {
+    "reads": 12,
+    "writes": 1,
+    "last_access_ts": 1709282022,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0070": {
+    "reads": 18,
+    "writes": 2,
+    "last_access_ts": 1709283136,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0071": {
+    "reads": 5,
+    "writes": 1,
+    "last_access_ts": 1709282252,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0073": {
+    "reads": 2,
+    "writes": 2,
+    "last_access_ts": 1709282010,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0074": {
+    "reads": 19,
+    "writes": 1,
+    "last_access_ts": 1709283221,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0075": {
+    "reads": 13,
+    "writes": 1,
+    "last_access_ts": 1709283100,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0076": {
+    "reads": 18,
+    "writes": 1,
+    "last_access_ts": 1709282174,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0077": {
+    "reads": 10,
+    "writes": 3,
+    "last_access_ts": 1709282430,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0078": {
+    "reads": 12,
+    "writes": 1,
+    "last_access_ts": 1709282433,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0081": {
+    "reads": 14,
+    "writes": 3,
+    "last_access_ts": 1709283322,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0082": {
+    "reads": 17,
+    "writes": 8,
+    "last_access_ts": 1709282291,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0083": {
+    "reads": 6,
+    "writes": 9,
+    "last_access_ts": 1709282376,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0084": {
+    "reads": 8,
+    "writes": 6,
+    "last_access_ts": 1709283263,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0085": {
+    "reads": 9,
+    "writes": 10,
+    "last_access_ts": 1709282397,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0086": {
+    "reads": 4,
+    "writes": 5,
+    "last_access_ts": 1709282371,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0087": {
+    "reads": 96,
+    "writes": 12,
+    "last_access_ts": 1709283161,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0088": {
+    "reads": 2,
+    "writes": 4,
+    "last_access_ts": 1709283538,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0089": {
+    "reads": 77,
+    "writes": 11,
+    "last_access_ts": 1709282944,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0090": {
+    "reads": 18,
+    "writes": 5,
+    "last_access_ts": 1709282149,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0091": {
+    "reads": 10,
+    "writes": 9,
+    "last_access_ts": 1709283375,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0092": {
+    "reads": 3,
+    "writes": 6,
+    "last_access_ts": 1709282513,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0093": {
+    "reads": 4,
+    "writes": 1,
+    "last_access_ts": 1709282404,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0094": {
+    "reads": 19,
+    "writes": 2,
+    "last_access_ts": 1709282997,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0095": {
+    "reads": 11,
+    "writes": 2,
+    "last_access_ts": 1709282731,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0096": {
+    "reads": 5,
+    "writes": 1,
+    "last_access_ts": 1709283374,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0097": {
+    "reads": 8,
+    "writes": 1,
+    "last_access_ts": 1709282204,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0098": {
+    "reads": 10,
+    "writes": 2,
+    "last_access_ts": 1709283268,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0099": {
+    "reads": 3,
+    "writes": 5,
+    "last_access_ts": 1709282396,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0100": {
+    "reads": 11,
+    "writes": 1,
+    "last_access_ts": 1709282995,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0101": {
+    "reads": 15,
+    "writes": 3,
+    "last_access_ts": 1709282672,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0102": {
+    "reads": 20,
+    "writes": 1,
+    "last_access_ts": 1709283350,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0103": {
+    "reads": 10,
+    "writes": 2,
+    "last_access_ts": 1709283420,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0104": {
+    "reads": 19,
+    "writes": 1,
+    "last_access_ts": 1709282312,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0105": {
+    "reads": 19,
+    "writes": 1,
+    "last_access_ts": 1709283160,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0107": {
+    "reads": 12,
+    "writes": 2,
+    "last_access_ts": 1709282647,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0108": {
+    "reads": 14,
+    "writes": 2,
+    "last_access_ts": 1709282345,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0109": {
+    "reads": 1,
+    "writes": 1,
+    "last_access_ts": 1709282641,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0110": {
+    "reads": 8,
+    "writes": 2,
+    "last_access_ts": 1709282453,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0111": {
+    "reads": 14,
+    "writes": 6,
+    "last_access_ts": 1709282566,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0113": {
+    "reads": 12,
+    "writes": 1,
+    "last_access_ts": 1709282275,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0114": {
+    "reads": 11,
+    "writes": 1,
+    "last_access_ts": 1709282982,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0115": {
+    "reads": 15,
+    "writes": 2,
+    "last_access_ts": 1709282912,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0116": {
+    "reads": 12,
+    "writes": 1,
+    "last_access_ts": 1709283586,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0119": {
+    "reads": 10,
+    "writes": 3,
+    "last_access_ts": 1709282997,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0120": {
+    "reads": 18,
+    "writes": 2,
+    "last_access_ts": 1709282222,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0121": {
+    "reads": 6,
+    "writes": 5,
+    "last_access_ts": 1709283322,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0122": {
+    "reads": 20,
+    "writes": 1,
+    "last_access_ts": 1709282167,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0123": {
+    "reads": 9,
+    "writes": 4,
+    "last_access_ts": 1709282286,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0124": {
+    "reads": 18,
+    "writes": 2,
+    "last_access_ts": 1709282402,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0125": {
+    "reads": 9,
+    "writes": 3,
+    "last_access_ts": 1709283502,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0128": {
+    "reads": 3,
+    "writes": 1,
+    "last_access_ts": 1709283489,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0129": {
+    "reads": 3,
+    "writes": 1,
+    "last_access_ts": 1709282038,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0130": {
+    "reads": 17,
+    "writes": 1,
+    "last_access_ts": 1709283293,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0131": {
+    "reads": 1,
+    "writes": 1,
+    "last_access_ts": 1709283191,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0132": {
+    "reads": 19,
+    "writes": 4,
+    "last_access_ts": 1709282829,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0134": {
+    "reads": 19,
+    "writes": 2,
+    "last_access_ts": 1709282435,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0135": {
+    "reads": 2,
+    "writes": 6,
+    "last_access_ts": 1709283129,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0136": {
+    "reads": 9,
+    "writes": 2,
+    "last_access_ts": 1709283113,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0137": {
+    "reads": 18,
+    "writes": 2,
+    "last_access_ts": 1709282966,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0138": {
+    "reads": 5,
+    "writes": 2,
+    "last_access_ts": 1709282749,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0139": {
+    "reads": 13,
+    "writes": 5,
+    "last_access_ts": 1709282457,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0140": {
+    "reads": 19,
+    "writes": 2,
+    "last_access_ts": 1709283501,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0141": {
+    "reads": 10,
+    "writes": 5,
+    "last_access_ts": 1709282274,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0142": {
+    "reads": 102,
+    "writes": 17,
+    "last_access_ts": 1709283026,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0143": {
+    "reads": 147,
+    "writes": 21,
+    "last_access_ts": 1709282185,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0144": {
+    "reads": 13,
+    "writes": 9,
+    "last_access_ts": 1709282745,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0145": {
+    "reads": 17,
+    "writes": 10,
+    "last_access_ts": 1709282021,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0146": {
+    "reads": 104,
+    "writes": 13,
+    "last_access_ts": 1709282489,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0147": {
+    "reads": 105,
+    "writes": 15,
+    "last_access_ts": 1709283401,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0148": {
+    "reads": 48,
+    "writes": 12,
+    "last_access_ts": 1709283550,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0149": {
+    "reads": 17,
+    "writes": 7,
+    "last_access_ts": 1709282287,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0150": {
+    "reads": 15,
+    "writes": 7,
+    "last_access_ts": 1709282326,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0151": {
+    "reads": 6,
+    "writes": 3,
+    "last_access_ts": 1709283159,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0152": {
+    "reads": 19,
+    "writes": 2,
+    "last_access_ts": 1709283350,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0153": {
+    "reads": 5,
+    "writes": 3,
+    "last_access_ts": 1709283507,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0154": {
+    "reads": 16,
+    "writes": 2,
+    "last_access_ts": 1709282734,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0155": {
+    "reads": 2,
+    "writes": 2,
+    "last_access_ts": 1709282448,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0156": {
+    "reads": 16,
+    "writes": 2,
+    "last_access_ts": 1709282474,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0157": {
+    "reads": 3,
+    "writes": 1,
+    "last_access_ts": 1709282541,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0159": {
+    "reads": 12,
+    "writes": 5,
+    "last_access_ts": 1709282479,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0160": {
+    "reads": 2,
+    "writes": 3,
+    "last_access_ts": 1709283369,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0161": {
+    "reads": 7,
+    "writes": 3,
+    "last_access_ts": 1709283060,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0162": {
+    "reads": 12,
+    "writes": 2,
+    "last_access_ts": 1709282794,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0163": {
+    "reads": 16,
+    "writes": 2,
+    "last_access_ts": 1709282931,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0164": {
+    "reads": 2,
+    "writes": 1,
+    "last_access_ts": 1709282081,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0165": {
+    "reads": 11,
+    "writes": 2,
+    "last_access_ts": 1709282211,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0166": {
+    "reads": 17,
+    "writes": 2,
+    "last_access_ts": 1709283297,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0167": {
+    "reads": 9,
+    "writes": 2,
+    "last_access_ts": 1709283519,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0168": {
+    "reads": 9,
+    "writes": 3,
+    "last_access_ts": 1709283185,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0169": {
+    "reads": 18,
+    "writes": 3,
+    "last_access_ts": 1709283167,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0170": {
+    "reads": 6,
+    "writes": 1,
+    "last_access_ts": 1709282771,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0171": {
+    "reads": 13,
+    "writes": 3,
+    "last_access_ts": 1709282748,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0172": {
+    "reads": 19,
+    "writes": 1,
+    "last_access_ts": 1709283338,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0173": {
+    "reads": 3,
+    "writes": 5,
+    "last_access_ts": 1709283058,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0174": {
+    "reads": 9,
+    "writes": 4,
+    "last_access_ts": 1709282770,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0175": {
+    "reads": 8,
+    "writes": 2,
+    "last_access_ts": 1709283057,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0176": {
+    "reads": 13,
+    "writes": 2,
+    "last_access_ts": 1709282722,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0177": {
+    "reads": 12,
+    "writes": 1,
+    "last_access_ts": 1709282997,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0178": {
+    "reads": 16,
+    "writes": 1,
+    "last_access_ts": 1709283237,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0179": {
+    "reads": 1,
+    "writes": 1,
+    "last_access_ts": 1709283027,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0180": {
+    "reads": 5,
+    "writes": 4,
+    "last_access_ts": 1709282900,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0181": {
+    "reads": 6,
+    "writes": 2,
+    "last_access_ts": 1709282471,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0183": {
+    "reads": 3,
+    "writes": 1,
+    "last_access_ts": 1709283053,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0184": {
+    "reads": 9,
+    "writes": 3,
+    "last_access_ts": 1709282433,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0185": {
+    "reads": 5,
+    "writes": 1,
+    "last_access_ts": 1709282382,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0186": {
+    "reads": 6,
+    "writes": 2,
+    "last_access_ts": 1709282741,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0187": {
+    "reads": 20,
+    "writes": 1,
+    "last_access_ts": 1709283469,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0188": {
+    "reads": 4,
+    "writes": 1,
+    "last_access_ts": 1709283353,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0189": {
+    "reads": 8,
+    "writes": 5,
+    "last_access_ts": 1709282849,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0190": {
+    "reads": 11,
+    "writes": 2,
+    "last_access_ts": 1709283475,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0191": {
+    "reads": 42,
+    "writes": 14,
+    "last_access_ts": 1709282986,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0192": {
+    "reads": 104,
+    "writes": 13,
+    "last_access_ts": 1709282980,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0193": {
+    "reads": 96,
+    "writes": 16,
+    "last_access_ts": 1709282431,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0194": {
+    "reads": 19,
+    "writes": 5,
+    "last_access_ts": 1709282330,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0195": {
+    "reads": 88,
+    "writes": 11,
+    "last_access_ts": 1709282841,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0196": {
+    "reads": 1,
+    "writes": 8,
+    "last_access_ts": 1709282499,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0197": {
+    "reads": 39,
+    "writes": 13,
+    "last_access_ts": 1709282261,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0198": {
+    "reads": 119,
+    "writes": 17,
+    "last_access_ts": 1709283213,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0199": {
+    "reads": 6,
+    "writes": 1,
+    "last_access_ts": 1709282275,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0200": {
+    "reads": 17,
+    "writes": 1,
+    "last_access_ts": 1709282080,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0201": {
+    "reads": 19,
+    "writes": 2,
+    "last_access_ts": 1709282300,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0202": {
+    "reads": 2,
+    "writes": 3,
+    "last_access_ts": 1709282340,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0203": {
+    "reads": 9,
+    "writes": 2,
+    "last_access_ts": 1709282368,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0204": {
+    "reads": 17,
+    "writes": 6,
+    "last_access_ts": 1709282830,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0205": {
+    "reads": 20,
+    "writes": 4,
+    "last_access_ts": 1709283154,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0206": {
+    "reads": 1,
+    "writes": 2,
+    "last_access_ts": 1709283473,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0207": {
+    "reads": 10,
+    "writes": 1,
+    "last_access_ts": 1709282175,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0208": {
+    "reads": 7,
+    "writes": 1,
+    "last_access_ts": 1709282919,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0209": {
+    "reads": 20,
+    "writes": 3,
+    "last_access_ts": 1709282965,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0210": {
+    "reads": 16,
+    "writes": 4,
+    "last_access_ts": 1709282349,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0211": {
+    "reads": 8,
+    "writes": 2,
+    "last_access_ts": 1709282841,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0212": {
+    "reads": 20,
+    "writes": 1,
+    "last_access_ts": 1709282292,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0214": {
+    "reads": 19,
+    "writes": 2,
+    "last_access_ts": 1709283571,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0215": {
+    "reads": 6,
+    "writes": 3,
+    "last_access_ts": 1709283276,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0216": {
+    "reads": 17,
+    "writes": 2,
+    "last_access_ts": 1709282541,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0217": {
+    "reads": 6,
+    "writes": 2,
+    "last_access_ts": 1709283483,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0218": {
+    "reads": 11,
+    "writes": 4,
+    "last_access_ts": 1709282928,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0219": {
+    "reads": 20,
+    "writes": 1,
+    "last_access_ts": 1709283209,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0220": {
+    "reads": 3,
+    "writes": 5,
+    "last_access_ts": 1709282470,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0221": {
+    "reads": 13,
+    "writes": 4,
+    "last_access_ts": 1709282789,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0222": {
+    "reads": 5,
+    "writes": 2,
+    "last_access_ts": 1709282222,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0223": {
+    "reads": 1,
+    "writes": 4,
+    "last_access_ts": 1709282414,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0224": {
+    "reads": 17,
+    "writes": 3,
+    "last_access_ts": 1709283032,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0225": {
+    "reads": 14,
+    "writes": 4,
+    "last_access_ts": 1709282306,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0226": {
+    "reads": 20,
+    "writes": 3,
+    "last_access_ts": 1709282197,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0227": {
+    "reads": 6,
+    "writes": 4,
+    "last_access_ts": 1709282974,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0228": {
+    "reads": 20,
+    "writes": 2,
+    "last_access_ts": 1709283228,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0229": {
+    "reads": 2,
+    "writes": 1,
+    "last_access_ts": 1709283088,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0230": {
+    "reads": 17,
+    "writes": 3,
+    "last_access_ts": 1709283540,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0231": {
+    "reads": 42,
+    "writes": 14,
+    "last_access_ts": 1709282190,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0232": {
+    "reads": 96,
+    "writes": 16,
+    "last_access_ts": 1709283350,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0233": {
+    "reads": 52,
+    "writes": 13,
+    "last_access_ts": 1709283235,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0234": {
+    "reads": 77,
+    "writes": 11,
+    "last_access_ts": 1709282002,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0235": {
+    "reads": 14,
+    "writes": 8,
+    "last_access_ts": 1709283069,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0236": {
+    "reads": 72,
+    "writes": 12,
+    "last_access_ts": 1709282758,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0237": {
+    "reads": 2,
+    "writes": 7,
+    "last_access_ts": 1709283428,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0238": {
+    "reads": 98,
+    "writes": 14,
+    "last_access_ts": 1709282878,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0239": {
+    "reads": 8,
+    "writes": 5,
+    "last_access_ts": 1709282987,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0240": {
+    "reads": 72,
+    "writes": 12,
+    "last_access_ts": 1709282717,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0241": {
+    "reads": 19,
+    "writes": 2,
+    "last_access_ts": 1709283518,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0242": {
+    "reads": 19,
+    "writes": 1,
+    "last_access_ts": 1709282200,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0243": {
+    "reads": 14,
+    "writes": 2,
+    "last_access_ts": 1709282274,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0244": {
+    "reads": 9,
+    "writes": 3,
+    "last_access_ts": 1709282977,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0245": {
+    "reads": 8,
+    "writes": 2,
+    "last_access_ts": 1709282171,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0246": {
+    "reads": 10,
+    "writes": 5,
+    "last_access_ts": 1709283225,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0248": {
+    "reads": 18,
+    "writes": 2,
+    "last_access_ts": 1709282836,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0250": {
+    "reads": 9,
+    "writes": 2,
+    "last_access_ts": 1709282387,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0251": {
+    "reads": 1,
+    "writes": 1,
+    "last_access_ts": 1709283452,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0253": {
+    "reads": 1,
+    "writes": 3,
+    "last_access_ts": 1709283183,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0254": {
+    "reads": 17,
+    "writes": 1,
+    "last_access_ts": 1709282241,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0255": {
+    "reads": 17,
+    "writes": 5,
+    "last_access_ts": 1709282014,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0256": {
+    "reads": 13,
+    "writes": 2,
+    "last_access_ts": 1709283340,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0258": {
+    "reads": 7,
+    "writes": 1,
+    "last_access_ts": 1709283408,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0261": {
+    "reads": 11,
+    "writes": 3,
+    "last_access_ts": 1709282837,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0262": {
+    "reads": 12,
+    "writes": 2,
+    "last_access_ts": 1709282218,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0263": {
+    "reads": 5,
+    "writes": 3,
+    "last_access_ts": 1709282872,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0264": {
+    "reads": 19,
+    "writes": 4,
+    "last_access_ts": 1709282519,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0265": {
+    "reads": 9,
+    "writes": 1,
+    "last_access_ts": 1709283097,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0266": {
+    "reads": 14,
+    "writes": 2,
+    "last_access_ts": 1709283156,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0267": {
+    "reads": 12,
+    "writes": 1,
+    "last_access_ts": 1709283253,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0268": {
+    "reads": 9,
+    "writes": 3,
+    "last_access_ts": 1709283393,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0269": {
+    "reads": 13,
+    "writes": 1,
+    "last_access_ts": 1709283546,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0270": {
+    "reads": 7,
+    "writes": 2,
+    "last_access_ts": 1709282846,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0271": {
+    "reads": 18,
+    "writes": 2,
+    "last_access_ts": 1709283141,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0272": {
+    "reads": 16,
+    "writes": 3,
+    "last_access_ts": 1709282366,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0273": {
+    "reads": 12,
+    "writes": 3,
+    "last_access_ts": 1709283145,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0274": {
+    "reads": 18,
+    "writes": 3,
+    "last_access_ts": 1709282990,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0275": {
+    "reads": 9,
+    "writes": 1,
+    "last_access_ts": 1709282628,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0276": {
+    "reads": 19,
+    "writes": 3,
+    "last_access_ts": 1709282705,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0277": {
+    "reads": 13,
+    "writes": 3,
+    "last_access_ts": 1709283506,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0279": {
+    "reads": 5,
+    "writes": 1,
+    "last_access_ts": 1709283350,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0280": {
+    "reads": 4,
+    "writes": 2,
+    "last_access_ts": 1709283531,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0017": {
+    "reads": 15,
+    "writes": 0,
+    "last_access_ts": 1709282829,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0019": {
+    "reads": 45,
+    "writes": 0,
+    "last_access_ts": 1709281662,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0022": {
+    "reads": 7,
+    "writes": 0,
+    "last_access_ts": 1709281878,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0023": {
+    "reads": 33,
+    "writes": 0,
+    "last_access_ts": 1709282640,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0025": {
+    "reads": 22,
+    "writes": 0,
+    "last_access_ts": 1709283255,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0027": {
+    "reads": 40,
+    "writes": 0,
+    "last_access_ts": 1709281213,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0028": {
+    "reads": 11,
+    "writes": 0,
+    "last_access_ts": 1709282593,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0029": {
+    "reads": 41,
+    "writes": 0,
+    "last_access_ts": 1709281021,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0031": {
+    "reads": 6,
+    "writes": 0,
+    "last_access_ts": 1709281595,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0033": {
+    "reads": 31,
+    "writes": 0,
+    "last_access_ts": 1709283458,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0038": {
+    "reads": 28,
+    "writes": 0,
+    "last_access_ts": 1709281361,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0039": {
+    "reads": 5,
+    "writes": 0,
+    "last_access_ts": 1709282077,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0040": {
+    "reads": 15,
+    "writes": 0,
+    "last_access_ts": 1709282518,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0043": {
+    "reads": 6,
+    "writes": 0,
+    "last_access_ts": 1709283494,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0044": {
+    "reads": 3,
+    "writes": 0,
+    "last_access_ts": 1709282574,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0046": {
+    "reads": 26,
+    "writes": 0,
+    "last_access_ts": 1709283514,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0049": {
+    "reads": 42,
+    "writes": 0,
+    "last_access_ts": 1709283134,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0051": {
+    "reads": 19,
+    "writes": 0,
+    "last_access_ts": 1709283447,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0053": {
+    "reads": 4,
+    "writes": 0,
+    "last_access_ts": 1709281717,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0056": {
+    "reads": 41,
+    "writes": 0,
+    "last_access_ts": 1709283024,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0057": {
+    "reads": 29,
+    "writes": 0,
+    "last_access_ts": 1709281043,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0060": {
+    "reads": 13,
+    "writes": 0,
+    "last_access_ts": 1709283122,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0062": {
+    "reads": 19,
+    "writes": 0,
+    "last_access_ts": 1709281797,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0063": {
+    "reads": 3,
+    "writes": 0,
+    "last_access_ts": 1709283455,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0065": {
+    "reads": 33,
+    "writes": 0,
+    "last_access_ts": 1709283112,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0066": {
+    "reads": 45,
+    "writes": 0,
+    "last_access_ts": 1709281948,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0068": {
+    "reads": 40,
+    "writes": 0,
+    "last_access_ts": 1709281694,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0069": {
+    "reads": 44,
+    "writes": 0,
+    "last_access_ts": 1709281147,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0072": {
+    "reads": 24,
+    "writes": 0,
+    "last_access_ts": 1709281979,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0079": {
+    "reads": 42,
+    "writes": 0,
+    "last_access_ts": 1709281001,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0080": {
+    "reads": 11,
+    "writes": 0,
+    "last_access_ts": 1709281355,
+    "size_bytes": 4096,
+    "table": "orders"
+  },
+  "page_0106": {
+    "reads": 18,
+    "writes": 0,
+    "last_access_ts": 1709282636,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0112": {
+    "reads": 23,
+    "writes": 0,
+    "last_access_ts": 1709282618,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0117": {
+    "reads": 26,
+    "writes": 0,
+    "last_access_ts": 1709283400,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0118": {
+    "reads": 13,
+    "writes": 0,
+    "last_access_ts": 1709283120,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0126": {
+    "reads": 1,
+    "writes": 0,
+    "last_access_ts": 1709281281,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0127": {
+    "reads": 6,
+    "writes": 0,
+    "last_access_ts": 1709283251,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0133": {
+    "reads": 19,
+    "writes": 0,
+    "last_access_ts": 1709283290,
+    "size_bytes": 4096,
+    "table": "customers"
+  },
+  "page_0158": {
+    "reads": 38,
+    "writes": 0,
+    "last_access_ts": 1709282425,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0182": {
+    "reads": 23,
+    "writes": 0,
+    "last_access_ts": 1709282132,
+    "size_bytes": 4096,
+    "table": "products"
+  },
+  "page_0213": {
+    "reads": 15,
+    "writes": 0,
+    "last_access_ts": 1709283483,
+    "size_bytes": 4096,
+    "table": "inventory"
+  },
+  "page_0247": {
+    "reads": 13,
+    "writes": 0,
+    "last_access_ts": 1709282862,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0249": {
+    "reads": 26,
+    "writes": 0,
+    "last_access_ts": 1709283354,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0252": {
+    "reads": 1,
+    "writes": 0,
+    "last_access_ts": 1709282069,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0257": {
+    "reads": 12,
+    "writes": 0,
+    "last_access_ts": 1709282667,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0259": {
+    "reads": 33,
+    "writes": 0,
+    "last_access_ts": 1709281436,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0260": {
+    "reads": 36,
+    "writes": 0,
+    "last_access_ts": 1709281296,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  },
+  "page_0278": {
+    "reads": 33,
+    "writes": 0,
+    "last_access_ts": 1709282205,
+    "size_bytes": 4096,
+    "table": "audit_log"
+  }
+}

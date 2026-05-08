@@ -1,0 +1,15 @@
+[metadata]
+task_id = "d6w8_schema-migration-ddl-deserialization-fix"
+name = "Schema Migration & DDL Security Remediation"
+difficulty = 7
+primary_language = "Python"
+tags = ["security", "database", "migration", "ddl", "deserialization"]
+
+[verifier]
+timeout_sec = 300
+
+[agent]
+model = "oracle"
+
+[environment]
+dockerfile = "environment/Dockerfile"

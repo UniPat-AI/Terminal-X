@@ -1,0 +1,618 @@
+apiVersion: v1
+kind: EventList
+items:
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-6d4f7b8c9-abc12.normal-start
+    namespace: payment
+    creationTimestamp: "2024-03-15T09:50:00Z"
+    uid: evt-alpha-001
+  involvedObject:
+    kind: Pod
+    name: payment-service-6d4f7b8c9-abc12
+    namespace: payment
+    uid: pod-abc12
+    apiVersion: v1
+  reason: Started
+  message: Started container payment-service
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T09:50:00Z"
+  lastTimestamp: "2024-03-15T09:50:00Z"
+  source:
+    component: kubelet
+    host: node-alpha-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-6d4f7b8c9-def34.normal-start
+    namespace: payment
+    creationTimestamp: "2024-03-15T09:50:05Z"
+    uid: evt-alpha-002
+  involvedObject:
+    kind: Pod
+    name: payment-service-6d4f7b8c9-def34
+    namespace: payment
+    uid: pod-def34
+    apiVersion: v1
+  reason: Started
+  message: Started container payment-service
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T09:50:05Z"
+  lastTimestamp: "2024-03-15T09:50:05Z"
+  source:
+    component: kubelet
+    host: node-alpha-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-6d4f7b8c9-ghi56.normal-start
+    namespace: payment
+    creationTimestamp: "2024-03-15T09:50:10Z"
+    uid: evt-alpha-003
+  involvedObject:
+    kind: Pod
+    name: payment-service-6d4f7b8c9-ghi56
+    namespace: payment
+    uid: pod-ghi56
+    apiVersion: v1
+  reason: Started
+  message: Started container payment-service
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T09:50:10Z"
+  lastTimestamp: "2024-03-15T09:50:10Z"
+  source:
+    component: kubelet
+    host: node-alpha-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: gateway-controller-5a6b7c8d9-gw01.pulled
+    namespace: gateway
+    creationTimestamp: "2024-03-15T09:51:00Z"
+    uid: evt-alpha-004
+  involvedObject:
+    kind: Pod
+    name: gateway-controller-5a6b7c8d9-gw01
+    namespace: gateway
+    uid: pod-gw01
+    apiVersion: v1
+  reason: Pulled
+  message: Successfully pulled image "registry.internal/gateway:v2.4.1"
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T09:51:00Z"
+  lastTimestamp: "2024-03-15T09:51:00Z"
+  source:
+    component: kubelet
+    host: node-alpha-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: frontend-7c5d6e8f9-web01.started
+    namespace: frontend
+    creationTimestamp: "2024-03-15T09:52:00Z"
+    uid: evt-alpha-005
+  involvedObject:
+    kind: Pod
+    name: frontend-7c5d6e8f9-web01
+    namespace: frontend
+    uid: pod-web01
+    apiVersion: v1
+  reason: Started
+  message: Started container frontend
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T09:52:00Z"
+  lastTimestamp: "2024-03-15T09:52:00Z"
+  source:
+    component: kubelet
+    host: node-alpha-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-6d4f7b8c9-abc12.crashloop1
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:11:00Z"
+    uid: evt-alpha-006
+  involvedObject:
+    kind: Pod
+    name: payment-service-6d4f7b8c9-abc12
+    namespace: payment
+    uid: pod-abc12
+    apiVersion: v1
+  reason: BackOff
+  message: "Back-off restarting failed container payment-service in pod payment-service-6d4f7b8c9-abc12"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:11:00Z"
+  lastTimestamp: "2024-03-15T10:11:00Z"
+  source:
+    component: kubelet
+    host: node-alpha-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-6d4f7b8c9-def34.crashloop1
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:11:15Z"
+    uid: evt-alpha-007
+  involvedObject:
+    kind: Pod
+    name: payment-service-6d4f7b8c9-def34
+    namespace: payment
+    uid: pod-def34
+    apiVersion: v1
+  reason: BackOff
+  message: "Back-off restarting failed container payment-service in pod payment-service-6d4f7b8c9-def34"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:11:15Z"
+  lastTimestamp: "2024-03-15T10:11:15Z"
+  source:
+    component: kubelet
+    host: node-alpha-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-6d4f7b8c9-ghi56.crashloop1
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:11:30Z"
+    uid: evt-alpha-008
+  involvedObject:
+    kind: Pod
+    name: payment-service-6d4f7b8c9-ghi56
+    namespace: payment
+    uid: pod-ghi56
+    apiVersion: v1
+  reason: BackOff
+  message: "Back-off restarting failed container payment-service in pod payment-service-6d4f7b8c9-ghi56"
+  type: Warning
+  count: 2
+  firstTimestamp: "2024-03-15T10:11:30Z"
+  lastTimestamp: "2024-03-15T10:12:00Z"
+  source:
+    component: kubelet
+    host: node-alpha-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-6d4f7b8c9-abc12.oomkilled
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:12:30Z"
+    uid: evt-alpha-009
+  involvedObject:
+    kind: Pod
+    name: payment-service-6d4f7b8c9-abc12
+    namespace: payment
+    uid: pod-abc12
+    apiVersion: v1
+  reason: OOMKilling
+  message: "Memory cgroup out of memory: Killed process 4521 (payment-service) total-vm:524288kB, anon-rss:262144kB"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:12:30Z"
+  lastTimestamp: "2024-03-15T10:12:30Z"
+  source:
+    component: kernel-monitor
+    host: node-alpha-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-7f8d9-scale1.failedscheduling
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:14:00Z"
+    uid: evt-alpha-010
+  involvedObject:
+    kind: Pod
+    name: payment-service-7f8d9-scale3
+    namespace: payment
+    uid: pod-scale3
+    apiVersion: v1
+  reason: FailedScheduling
+  message: "0/3 nodes are available: exceeded quota in namespace payment, 3 Insufficient cpu"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:14:00Z"
+  lastTimestamp: "2024-03-15T10:14:00Z"
+  source:
+    component: default-scheduler
+    host: ""
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-hpa.scaleup
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:13:00Z"
+    uid: evt-alpha-011
+  involvedObject:
+    kind: HorizontalPodAutoscaler
+    name: payment-service-hpa
+    namespace: payment
+    uid: hpa-payment-001
+    apiVersion: autoscaling/v2
+  reason: SuccessfulRescale
+  message: "New size: 6; reason: pods not ready"
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T10:13:00Z"
+  lastTimestamp: "2024-03-15T10:13:00Z"
+  source:
+    component: horizontal-pod-autoscaler
+    host: ""
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-7f8d9-scale4.failedscheduling
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:20:30Z"
+    uid: evt-alpha-012
+  involvedObject:
+    kind: Pod
+    name: payment-service-7f8d9-scale4
+    namespace: payment
+    uid: pod-scale4
+    apiVersion: v1
+  reason: FailedScheduling
+  message: "0/3 nodes are available: exceeded quota in namespace payment, pods limit reached"
+  type: Warning
+  count: 3
+  firstTimestamp: "2024-03-15T10:20:30Z"
+  lastTimestamp: "2024-03-15T10:22:00Z"
+  source:
+    component: default-scheduler
+    host: ""
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: ml-training-pod-2.imagepullbackoff
+    namespace: experimental
+    creationTimestamp: "2024-03-15T10:12:00Z"
+    uid: evt-alpha-013
+  involvedObject:
+    kind: Pod
+    name: ml-training-pod-2
+    namespace: experimental
+    uid: pod-mltrain2
+    apiVersion: v1
+  reason: Failed
+  message: "Failed to pull image \"registry.internal/ml-framework:nightly-20240315\": rpc error: code = NotFound desc = failed to pull and unpack image"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:12:00Z"
+  lastTimestamp: "2024-03-15T10:12:00Z"
+  source:
+    component: kubelet
+    host: node-alpha-3
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: ml-training-pod-2.imagepullbackoff2
+    namespace: experimental
+    creationTimestamp: "2024-03-15T10:15:00Z"
+    uid: evt-alpha-014
+  involvedObject:
+    kind: Pod
+    name: ml-training-pod-2
+    namespace: experimental
+    uid: pod-mltrain2
+    apiVersion: v1
+  reason: BackOff
+  message: "Back-off pulling image \"registry.internal/ml-framework:nightly-20240315\""
+  type: Warning
+  count: 3
+  firstTimestamp: "2024-03-15T10:13:00Z"
+  lastTimestamp: "2024-03-15T10:15:00Z"
+  source:
+    component: kubelet
+    host: node-alpha-3
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: log-rotate-28475.failed
+    namespace: monitoring
+    creationTimestamp: "2024-03-15T10:10:00Z"
+    uid: evt-alpha-015
+  involvedObject:
+    kind: Job
+    name: log-rotate-28475
+    namespace: monitoring
+    uid: job-logrotate-001
+    apiVersion: batch/v1
+  reason: BackoffLimitExceeded
+  message: "Job has reached the specified backoff limit"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:10:00Z"
+  lastTimestamp: "2024-03-15T10:10:00Z"
+  source:
+    component: job-controller
+    host: ""
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: cert-check-28475.completed
+    namespace: monitoring
+    creationTimestamp: "2024-03-15T10:19:00Z"
+    uid: evt-alpha-016
+  involvedObject:
+    kind: Job
+    name: cert-check-28475
+    namespace: monitoring
+    uid: job-certcheck-001
+    apiVersion: batch/v1
+  reason: Completed
+  message: "Job completed successfully"
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T10:19:00Z"
+  lastTimestamp: "2024-03-15T10:19:00Z"
+  source:
+    component: job-controller
+    host: ""
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: frontend-7c5d6e8f9-web01.unhealthy
+    namespace: frontend
+    creationTimestamp: "2024-03-15T10:18:00Z"
+    uid: evt-alpha-017
+  involvedObject:
+    kind: Pod
+    name: frontend-7c5d6e8f9-web01
+    namespace: frontend
+    uid: pod-web01
+    apiVersion: v1
+  reason: Unhealthy
+  message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+  type: Warning
+  count: 5
+  firstTimestamp: "2024-03-15T10:16:00Z"
+  lastTimestamp: "2024-03-15T10:18:00Z"
+  source:
+    component: kubelet
+    host: node-alpha-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: frontend-7c5d6e8f9-web02.unhealthy
+    namespace: frontend
+    creationTimestamp: "2024-03-15T10:18:30Z"
+    uid: evt-alpha-018
+  involvedObject:
+    kind: Pod
+    name: frontend-7c5d6e8f9-web02
+    namespace: frontend
+    uid: pod-web02
+    apiVersion: v1
+  reason: Unhealthy
+  message: "Readiness probe failed: HTTP probe failed with statuscode: 503"
+  type: Warning
+  count: 3
+  firstTimestamp: "2024-03-15T10:17:00Z"
+  lastTimestamp: "2024-03-15T10:18:30Z"
+  source:
+    component: kubelet
+    host: node-alpha-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: gateway-controller-5a6b7c8d9-gw01.error
+    namespace: gateway
+    creationTimestamp: "2024-03-15T10:16:00Z"
+    uid: evt-alpha-019
+  involvedObject:
+    kind: Pod
+    name: gateway-controller-5a6b7c8d9-gw01
+    namespace: gateway
+    uid: pod-gw01
+    apiVersion: v1
+  reason: Unhealthy
+  message: "Liveness probe failed: connection refused to payment-service.payment.svc.cluster.local:50051"
+  type: Warning
+  count: 4
+  firstTimestamp: "2024-03-15T10:14:00Z"
+  lastTimestamp: "2024-03-15T10:16:00Z"
+  source:
+    component: kubelet
+    host: node-alpha-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: node-alpha-3.memory-pressure
+    namespace: ""
+    creationTimestamp: "2024-03-15T10:22:00Z"
+    uid: evt-alpha-020
+  involvedObject:
+    kind: Node
+    name: node-alpha-3
+    uid: node-alpha-3-uid
+    apiVersion: v1
+  reason: NodeHasMemoryPressure
+  message: "Node node-alpha-3 status is now: NodeHasMemoryPressure"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:22:00Z"
+  lastTimestamp: "2024-03-15T10:22:00Z"
+  source:
+    component: node-controller
+    host: ""
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-6d4f7b8c9-def34.oomkilled
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:13:30Z"
+    uid: evt-alpha-021
+  involvedObject:
+    kind: Pod
+    name: payment-service-6d4f7b8c9-def34
+    namespace: payment
+    uid: pod-def34
+    apiVersion: v1
+  reason: OOMKilling
+  message: "Memory cgroup out of memory: Killed process 4602 (payment-service) total-vm:524288kB, anon-rss:262144kB"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:13:30Z"
+  lastTimestamp: "2024-03-15T10:13:30Z"
+  source:
+    component: kernel-monitor
+    host: node-alpha-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: prometheus-scrape.normal
+    namespace: monitoring
+    creationTimestamp: "2024-03-15T10:05:30Z"
+    uid: evt-alpha-022
+  involvedObject:
+    kind: Pod
+    name: prometheus-scrape-28475-xk9z2
+    namespace: monitoring
+    uid: pod-promscrape-001
+    apiVersion: v1
+  reason: Started
+  message: Started container prometheus-scraper
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T10:05:30Z"
+  lastTimestamp: "2024-03-15T10:05:30Z"
+  source:
+    component: kubelet
+    host: node-alpha-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: canary-test-abc123.pullbackoff
+    namespace: experimental
+    creationTimestamp: "2024-03-15T10:08:00Z"
+    uid: evt-alpha-023
+  involvedObject:
+    kind: Pod
+    name: canary-test-abc123
+    namespace: experimental
+    uid: pod-canary-001
+    apiVersion: v1
+  reason: BackOff
+  message: "Back-off pulling image \"registry.internal/canary-test:experimental-v0.0.1\""
+  type: Warning
+  count: 2
+  firstTimestamp: "2024-03-15T10:06:00Z"
+  lastTimestamp: "2024-03-15T10:08:00Z"
+  source:
+    component: kubelet
+    host: node-alpha-3
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-6d4f7b8c9-ghi56.terminated
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:15:00Z"
+    uid: evt-alpha-024
+  involvedObject:
+    kind: Pod
+    name: payment-service-6d4f7b8c9-ghi56
+    namespace: payment
+    uid: pod-ghi56
+    apiVersion: v1
+  reason: Killing
+  message: "Stopping container payment-service"
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T10:15:00Z"
+  lastTimestamp: "2024-03-15T10:15:00Z"
+  source:
+    component: kubelet
+    host: node-alpha-2
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: cert-rotation.warning
+    namespace: kube-system
+    creationTimestamp: "2024-03-15T10:11:00Z"
+    uid: evt-alpha-025
+  involvedObject:
+    kind: Certificate
+    name: apiserver-serving-cert
+    namespace: kube-system
+    uid: cert-001
+    apiVersion: certificates.k8s.io/v1
+  reason: CertificateExpiring
+  message: "Certificate apiserver-serving-cert expires in 29 days"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:11:00Z"
+  lastTimestamp: "2024-03-15T10:11:00Z"
+  source:
+    component: cert-manager
+    host: ""
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-7f8d9-scale1.started
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:13:45Z"
+    uid: evt-alpha-026
+  involvedObject:
+    kind: Pod
+    name: payment-service-7f8d9-scale1
+    namespace: payment
+    uid: pod-scale1
+    apiVersion: v1
+  reason: Started
+  message: Started container payment-service
+  type: Normal
+  count: 1
+  firstTimestamp: "2024-03-15T10:13:45Z"
+  lastTimestamp: "2024-03-15T10:13:45Z"
+  source:
+    component: kubelet
+    host: node-alpha-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-7f8d9-scale1.crashloop
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:14:30Z"
+    uid: evt-alpha-027
+  involvedObject:
+    kind: Pod
+    name: payment-service-7f8d9-scale1
+    namespace: payment
+    uid: pod-scale1
+    apiVersion: v1
+  reason: BackOff
+  message: "Back-off restarting failed container payment-service in pod payment-service-7f8d9-scale1"
+  type: Warning
+  count: 2
+  firstTimestamp: "2024-03-15T10:14:15Z"
+  lastTimestamp: "2024-03-15T10:14:30Z"
+  source:
+    component: kubelet
+    host: node-alpha-1
+- apiVersion: v1
+  kind: Event
+  metadata:
+    name: payment-service-7f8d9-scale2.crashloop
+    namespace: payment
+    creationTimestamp: "2024-03-15T10:14:45Z"
+    uid: evt-alpha-028
+  involvedObject:
+    kind: Pod
+    name: payment-service-7f8d9-scale2
+    namespace: payment
+    uid: pod-scale2
+    apiVersion: v1
+  reason: BackOff
+  message: "Back-off restarting failed container payment-service in pod payment-service-7f8d9-scale2"
+  type: Warning
+  count: 1
+  firstTimestamp: "2024-03-15T10:14:45Z"
+  lastTimestamp: "2024-03-15T10:14:45Z"
+  source:
+    component: kubelet
+    host: node-alpha-2

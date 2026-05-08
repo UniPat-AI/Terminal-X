@@ -1,0 +1,70 @@
+{
+  "count": 9,
+  "max_price": 100,
+  "min_price": 20,
+  "products": [
+    {
+      "category": "Electronics",
+      "id": 1,
+      "name": "Wireless Mouse",
+      "price": 30.29,
+      "sku": "WM-001"
+    },
+    {
+      "category": "Electronics",
+      "id": 2,
+      "name": "Mechanical Keyboard",
+      "price": 90.85,
+      "sku": "MK-002"
+    },
+    {
+      "category": "Electronics",
+      "id": 3,
+      "name": "USB-C Hub",
+      "price": 45.95,
+      "sku": "UH-003"
+    },
+    {
+      "category": "Furniture",
+      "id": 4,
+      "name": "Monitor Stand",
+      "price": 35.34,
+      "sku": "MS-004"
+    },
+    {
+      "category": "Electronics",
+      "id": 5,
+      "name": "Webcam HD",
+      "price": 60.59,
+      "sku": "WC-005"
+    },
+    {
+      "category": "Furniture",
+      "id": 6,
+      "name": "Desk Lamp LED",
+      "price": 42.42,
+      "sku": "DL-006"
+    },
+    {
+      "category": "Accessories",
+      "id": 7,
+      "name": "Laptop Sleeve 15in",
+      "price": 25.24,
+      "sku": "LS-007"
+    },
+    {
+      "category": "Electronics",
+      "id": 13,
+      "name": "USB Microphone",
+      "price": 80.3,
+      "sku": "UM-013"
+    },
+    {
+      "category": "Electronics",
+      "id": 15,
+      "name": "Bluetooth Speaker",
+      "price": 40.39,
+      "sku": "BS-015"
+    }
+  ]
+}

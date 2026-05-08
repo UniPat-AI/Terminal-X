@@ -1,0 +1,7 @@
+Sorting algorithms are fundamental data structures and algorithms concepts. Bubble sort compares adjacent elements and swaps them if they are in the wrong order. Merge sort uses divide and conquer to split arrays and merge sorted halves. Quick sort selects a pivot element and partitions the array around it.
+
+Graph traversal algorithms include breadth first search and depth first search. BFS uses a queue to explore nodes level by level while DFS uses a stack or recursion to explore as deep as possible. Graph algorithms are essential for solving shortest path problems using Dijkstra algorithm or Bellman Ford algorithm.
+
+Dynamic programming solves complex problems by breaking them into overlapping subproblems. Memoization stores previously computed results to avoid redundant calculations. Classic dynamic programming problems include fibonacci sequence knapsack problem and longest common subsequence. Greedy algorithms make locally optimal choices at each step hoping to find global optimum.
+
+Trees and binary search trees provide efficient lookup insertion and deletion operations. Balanced trees like AVL trees and red black trees maintain logarithmic height for guaranteed performance. Hash tables use hash functions to map keys to indices providing average constant time operations.

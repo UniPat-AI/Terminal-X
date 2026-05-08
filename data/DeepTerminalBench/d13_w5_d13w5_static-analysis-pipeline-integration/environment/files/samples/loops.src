@@ -1,0 +1,24 @@
+// loops.src - While loops with loop-invariant computations
+// Tests: available expressions, live variables
+
+fn sum_to_n(n: int) -> int {
+    let total = 0;
+    let i = 1;
+    while i <= n {
+        total = total + i;
+        i = i + 1;
+    }
+    return total;
+}
+
+fn compute(a: int, b: int) -> int {
+    let x = a + b;
+    let result = 0;
+    let i = 0;
+    while i < 10 {
+        let y = a + b;
+        result = result + y;
+        i = i + 1;
+    }
+    return result;
+}

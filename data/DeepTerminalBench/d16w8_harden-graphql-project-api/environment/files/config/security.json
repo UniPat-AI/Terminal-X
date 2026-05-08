@@ -1,0 +1,9 @@
+{
+  "introspectionEnabled": true,
+  "maxQueryDepth": 10,
+  "rateLimitWindow": 60,
+  "rateLimitMaxAttempts": 5,
+  "verboseErrors": true,
+  "allowedOrigins": ["http://localhost:3000"],
+  "sessionTimeout": 3600
+}

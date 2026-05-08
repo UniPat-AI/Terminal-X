@@ -1,0 +1,67 @@
+{
+  "rules": [
+    {
+      "id": "rule_error_rate",
+      "name": "High Error Rate",
+      "condition": {
+        "type": "error_rate",
+        "threshold_percent": 10
+      },
+      "severity": "warn",
+      "cooldown_seconds": 120,
+      "escalation_count": 3
+    },
+    {
+      "id": "rule_error_storm",
+      "name": "Error Storm",
+      "condition": {
+        "type": "error_storm",
+        "threshold_count": 10,
+        "window_seconds": 30
+      },
+      "severity": "critical",
+      "cooldown_seconds": 60,
+      "escalation_count": 2
+    },
+    {
+      "id": "rule_rate_spike",
+      "name": "Log Rate Spike",
+      "condition": {
+        "type": "rate_spike",
+        "multiplier": 3
+      },
+      "severity": "info",
+      "cooldown_seconds": 180,
+      "escalation_count": 5
+    },
+    {
+      "id": "rule_new_error",
+      "name": "New Error Pattern",
+      "condition": {
+        "type": "new_error_pattern"
+      },
+      "severity": "warn",
+      "cooldown_seconds": 300,
+      "escalation_count": 4
+    },
+    {
+      "id": "rule_degradation",
+      "name": "Service Degradation",
+      "condition": {
+        "type": "service_degradation",
+        "consecutive_windows": 3
+      },
+      "severity": "warn",
+      "cooldown_seconds": 240,
+      "escalation_count": 3
+    }
+  ],
+  "maintenance_windows": [
+    {
+      "start": "2025-01-25T04:00:00Z",
+      "end": "2025-01-25T04:30:00Z",
+      "description": "Scheduled database maintenance"
+    }
+  ],
+  "global_cooldown_seconds": 30
+}

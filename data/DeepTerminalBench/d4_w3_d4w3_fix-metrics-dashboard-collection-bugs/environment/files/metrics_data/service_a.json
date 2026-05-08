@@ -1,0 +1,65 @@
+{
+  "service": "api-gateway",
+  "metrics": [
+    {
+      "name": "http_requests_total",
+      "type": "counter",
+      "labels": {"method": "GET", "path": "/api/users"},
+      "samples": [
+        {"timestamp": 1700000100, "value": 150},
+        {"timestamp": 1700000200, "value": 310},
+        {"timestamp": 1700000300, "value": 475},
+        {"timestamp": 1700000400, "value": 620},
+        {"timestamp": 1700000500, "value": 800}
+      ]
+    },
+    {
+      "name": "http_requests_total",
+      "type": "counter",
+      "labels": {"method": "POST", "path": "/api/orders"},
+      "samples": [
+        {"timestamp": 1700000100, "value": 20},
+        {"timestamp": 1700000200, "value": 45},
+        {"timestamp": 1700000300, "value": 72},
+        {"timestamp": 1700000400, "value": 98},
+        {"timestamp": 1700000500, "value": 130}
+      ]
+    },
+    {
+      "name": "cpu_usage_percent",
+      "type": "gauge",
+      "labels": {},
+      "samples": [
+        {"timestamp": 1700000100, "value": 45.2},
+        {"timestamp": 1700000200, "value": 52.8},
+        {"timestamp": 1700000300, "value": 48.1},
+        {"timestamp": 1700000400, "value": 67.3},
+        {"timestamp": 1700000500, "value": 55.0}
+      ]
+    },
+    {
+      "name": "memory_usage_mb",
+      "type": "gauge",
+      "labels": {},
+      "samples": [
+        {"timestamp": 1700000100, "value": 512.0},
+        {"timestamp": 1700000200, "value": 515.3},
+        {"timestamp": 1700000300, "value": 518.7},
+        {"timestamp": 1700000400, "value": 520.1},
+        {"timestamp": 1700000500, "value": 522.4}
+      ]
+    },
+    {
+      "name": "request_duration_ms",
+      "type": "histogram",
+      "labels": {"endpoint": "/api/users"},
+      "samples": [
+        {"timestamp": 1700000100, "value": 5.2},
+        {"timestamp": 1700000200, "value": 15.8},
+        {"timestamp": 1700000300, "value": 42.1},
+        {"timestamp": 1700000400, "value": 8.3},
+        {"timestamp": 1700000500, "value": 120.5}
+      ]
+    }
+  ]
+}

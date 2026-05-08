@@ -1,0 +1,166 @@
+#!/bin/bash
+# ForgeKit - Legacy Build Automation System
+# Main CLI entry point
+
+FORGE_ROOT="$(cd "$(dirname "$0")" && pwd)"
+export FORGE_ROOT
+
+# Source library modules
+source "$FORGE_ROOT/lib/common.sh"
+source "$FORGE_ROOT/lib/manifest.sh"
+source "$FORGE_ROOT/lib/depgraph.sh"
+source "$FORGE_ROOT/lib/builder.sh"
+source "$FORGE_ROOT/lib/cache.sh"
+source "$FORGE_ROOT/lib/artifact.sh"
+source "$FORGE_ROOT/lib/reporter.sh"
+source "$FORGE_ROOT/lib/configgen.sh"
+
+# Load global config
+if [[ -f "$FORGE_ROOT/config/forge.conf" ]]; then
+    source "$FORGE_ROOT/config/forge.conf"
+fi
+
+usage() {
+    cat <<'EOF'
+Usage: forge <command> [options]
+
+Commands:
+  build [--all|--package NAME]  Build packages
+  test  [--all|--package NAME]  Run package tests
+  list                          List all packages
+  deps  NAME                    Show dependency tree for a package
+  report                        Generate build report
+  config generate ENV           Generate deployment configs from templates
+  artifact pack NAME            Package build artifact
+  clean [--all|--package NAME]  Clean build artifacts
+EOF
+    exit 1
+}
+
+cmd_build() {
+    if [[ $# -lt 1 ]]; then usage; fi
+    local target="$1"
+    if [[ "$target" == "--all" ]]; then
+        local order
+        order=$(resolve_build_order)
+        if [[ $? -ne 0 ]]; then
+            log_error "Failed to resolve build order"
+            return 1
+        fi
+        for pkg in $order; do
+            build_package "$pkg"
+            if [[ $? -ne 0 ]]; then
+                log_error "Build failed for $pkg"
+                return 1
+            fi
+        done
+        log_info "All packages built successfully"
+    elif [[ "$target" == "--package" ]]; then
+        if [[ $# -lt 2 ]]; then usage; fi
+        local name="$2"
+        local order
+        order=$(resolve_deps_for "$name")
+        if [[ $? -ne 0 ]]; then
+            log_error "Failed to resolve dependencies for $name"
+            return 1
+        fi
+        for pkg in $order; do
+            build_package "$pkg"
+            if [[ $? -ne 0 ]]; then
+                log_error "Build failed for $pkg"
+                return 1
+            fi
+        done
+    else
+        usage
+    fi
+}
+
+cmd_test() {
+    if [[ $# -lt 1 ]]; then usage; fi
+    local target="$1"
+    local failed=0
+    if [[ "$target" == "--all" ]]; then
+        local order
+        order=$(resolve_build_order)
+        for pkg in $order; do
+            if ! test_package "$pkg"; then
+                log_warn "Tests failed for $pkg"
+                ((failed++))
+            fi
+        done
+    elif [[ "$target" == "--package" ]]; then
+        if [[ $# -lt 2 ]]; then usage; fi
+        local name="$2"
+        if ! test_package "$name"; then
+            ((failed++))
+        fi
+    else
+        usage
+    fi
+    if [[ $failed -gt 0 ]]; then
+        log_error "$failed package(s) had test failures"
+        return 1
+    fi
+    log_info "All tests passed"
+}
+
+cmd_list() {
+    list_packages
+}
+
+cmd_deps() {
+    if [[ $# -lt 1 ]]; then usage; fi
+    show_dep_tree "$1" 0
+}
+
+cmd_report() {
+    generate_report
+}
+
+cmd_config() {
+    if [[ $# -lt 2 || "$1" != "generate" ]]; then usage; fi
+    generate_config "$2"
+}
+
+cmd_artifact() {
+    if [[ $# -lt 2 || "$1" != "pack" ]]; then usage; fi
+    pack_artifact "$2"
+}
+
+cmd_clean() {
+    if [[ $# -lt 1 ]]; then usage; fi
+    local target="$1"
+    if [[ "$target" == "--all" ]]; then
+        for pkg_name in $(list_package_names); do
+            clean_package "$pkg_name"
+        done
+        clean_cache
+        log_info "All packages cleaned"
+    elif [[ "$target" == "--package" ]]; then
+        if [[ $# -lt 2 ]]; then usage; fi
+        clean_package "$2"
+    else
+        usage
+    fi
+}
+
+# Main dispatch
+if [[ $# -lt 1 ]]; then
+    usage
+fi
+
+command="$1"
+shift
+
+case "$command" in
+    build)    cmd_build "$@" ;;
+    test)     cmd_test "$@" ;;
+    list)     cmd_list ;;
+    deps)     cmd_deps "$@" ;;
+    report)   cmd_report ;;
+    config)   cmd_config "$@" ;;
+    artifact) cmd_artifact "$@" ;;
+    clean)    cmd_clean "$@" ;;
+    *)        usage ;;
+esac

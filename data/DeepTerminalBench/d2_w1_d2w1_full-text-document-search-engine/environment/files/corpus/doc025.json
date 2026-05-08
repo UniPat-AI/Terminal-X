@@ -1,0 +1,13 @@
+{
+  "id": "doc025",
+  "title": "Graph Database Modeling",
+  "body": "Graph databases model data as nodes, edges, and properties. Neo4j uses the Cypher query language for pattern matching. Relationships are first-class citizens enabling efficient traversal. Use cases include social networks, recommendation engines, and fraud detection. Graph algorithms like PageRank, shortest path, and community detection extract insights from connected data.",
+  "author": "David Kim",
+  "tags": [
+    "database",
+    "graph",
+    "neo4j"
+  ],
+  "year": 2023,
+  "category": "databases"
+}

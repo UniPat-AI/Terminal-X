@@ -1,0 +1,88 @@
+[
+  {
+    "metadata": {
+      "name": "payment-ingress-policy",
+      "namespace": "payment",
+      "creationTimestamp": "2024-03-01T00:00:00Z",
+      "resourceVersion": "55200"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "payment-service"
+        }
+      },
+      "ingress": [
+        {
+          "from": [
+            {
+              "namespaceSelector": {
+                "matchLabels": {
+                  "name": "payment"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {"protocol": "TCP", "port": 50051},
+            {"protocol": "TCP", "port": 8443}
+          ]
+        }
+      ],
+      "policyTypes": ["Ingress"]
+    }
+  },
+  {
+    "metadata": {
+      "name": "gateway-egress-policy",
+      "namespace": "gateway",
+      "creationTimestamp": "2024-03-01T00:00:00Z",
+      "resourceVersion": "42100"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "gateway-controller"
+        }
+      },
+      "egress": [
+        {
+          "to": [
+            {
+              "namespaceSelector": {
+                "matchLabels": {
+                  "name": "payment"
+                }
+              }
+            },
+            {
+              "namespaceSelector": {
+                "matchLabels": {
+                  "name": "frontend"
+                }
+              }
+            }
+          ],
+          "ports": [
+            {"protocol": "TCP", "port": 50051},
+            {"protocol": "TCP", "port": 8080},
+            {"protocol": "TCP", "port": 8443}
+          ]
+        }
+      ],
+      "policyTypes": ["Egress"]
+    }
+  },
+  {
+    "metadata": {
+      "name": "default-deny-ingress",
+      "namespace": "payment",
+      "creationTimestamp": "2024-03-01T00:00:00Z",
+      "resourceVersion": "40000"
+    },
+    "spec": {
+      "podSelector": {},
+      "policyTypes": ["Ingress"]
+    }
+  }
+]

@@ -1,0 +1,7 @@
+Web development involves building websites and web applications using frontend and backend technologies. HTML provides the structure of web pages while CSS handles visual styling and layout. JavaScript adds interactivity and dynamic behavior to web pages running in the browser.
+
+Frontend frameworks like React Angular and Vue simplify building complex user interfaces with component based architecture. Single page applications load content dynamically without full page refreshes improving user experience. Responsive design ensures websites adapt to different screen sizes and devices.
+
+Backend development handles server side logic database interactions and API endpoints. Popular backend frameworks include Django Flask Express and Spring Boot. RESTful APIs follow architectural principles for building scalable web services that communicate using HTTP methods.
+
+Web security addresses threats like cross site scripting SQL injection and cross site request forgery. HTTPS encrypts communication between clients and servers. Authentication and authorization mechanisms control user access. Content delivery networks distribute static assets globally for faster page loading.

@@ -1,0 +1,14 @@
+{
+  "name": "taskflow-api",
+  "version": "2.1.0",
+  "description": "TaskFlow API - A task management backend service",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/basic.test.js"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

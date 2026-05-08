@@ -1,0 +1,26 @@
+{"timestamp": "2025-01-25T03:00:03+00:00", "service": "service_b", "level": "INFO", "request_id": "req-001", "trace_id": "trace-A1", "message": "Received order request", "response_time_ms": 45}
+{"timestamp": "2025-01-25T03:00:04+00:00", "service": "service_b", "level": "INFO", "request_id": "req-001", "trace_id": "trace-A1", "message": "Validating order items", "response_time_ms": 120}
+{"timestamp": "2025-01-25T03:00:08+00:00", "service": "service_b", "level": "INFO", "request_id": "req-001", "trace_id": "trace-A1", "message": "Forwarding to payment service", "response_time_ms": 200}
+{"timestamp": "2025-01-25T03:00:12+00:00", "service": "service_b", "level": "INFO", "request_id": "req-002", "trace_id": "trace-A2", "message": "Received order request", "response_time_ms": 50}
+{"timestamp": "2025-01-25T03:00:17+00:00", "service": "service_b", "level": "INFO", "request_id": "req-003", "trace_id": "trace-A3", "message": "Received order request", "response_time_ms": 55}
+{"timestamp": "2025-01-25T03:00:18+00:00", "service": "service_b", "level": "INFO", "request_id": "req-003", "trace_id": "trace-A3", "message": "Processing order items", "response_time_ms": 180}
+{"timestamp": "2025-01-25T03:00:25+00:00", "service": "service_b", "level": "INFO", "request_id": "req-003", "trace_id": "trace-A3", "message": "Order completed", "response_time_ms": 300}
+{"timestamp": "2025-01-25T03:01:02+00:00", "service": "service_b", "level": "INFO", "request_id": "req-004", "trace_id": "trace-A4", "message": "Received order request", "response_time_ms": 60}
+{"timestamp": "2025-01-25T03:01:05+00:00", "service": "service_b", "level": "INFO", "request_id": "req-004", "trace_id": "trace-A4", "message": "Processing order items", "response_time_ms": 250}
+{"timestamp": "2025-01-25T03:01:10+00:00", "service": "service_b", "level": "INFO", "request_id": "req-004", "trace_id": "trace-A4", "message": "Forwarding to payment service", "response_time_ms": 350}
+{"timestamp": "2025-01-25T03:01:32+00:00", "service": "service_b", "level": "INFO", "request_id": "req-005", "trace_id": "trace-A5", "message": "Received payment request", "response_time_ms": 70}
+{"timestamp": "2025-01-25T03:02:02+00:00", "service": "service_b", "level": "INFO", "request_id": "req-006", "trace_id": "trace-A6", "message": "Received order request", "response_time_ms": 80}
+{"timestamp": "2025-01-25T03:02:05+00:00", "service": "service_b", "level": "WARN", "request_id": "req-006", "trace_id": "trace-A6", "message": "Database connection slow, response_time elevated", "response_time_ms": 1500}
+{"timestamp": "2025-01-25T03:02:10+00:00", "service": "service_b", "level": "ERROR", "request_id": "req-006", "trace_id": "trace-A6", "message": "Database connection pool exhausted, cannot process request", "response_time_ms": 5000}
+{"timestamp": "2025-01-25T03:02:12+00:00", "service": "service_b", "level": "ERROR", "request_id": "req-007", "message": "Database connection pool exhausted", "response_time_ms": 5000}
+{"timestamp": "2025-01-25T03:02:14+00:00", "service": "service_b", "level": "ERROR", "request_id": "req-008", "message": "Failed to acquire database connection", "response_time_ms": 5000}
+{"timestamp": "2025-01-25T03:02:15+00:00", "service": "service_b", "level": "ERROR", "request_id": "req-010", "message": "Service shutting down due to resource exhaustion"}
+{"timestamp": "2025-01-25T03:02:16+00:00", "service": "service_b", "level": "ERROR", "request_id": "req-010", "message": "Service shutting down due to resource exhaustion"}
+{"timestamp": "2025-01-25T03:02:18+00:00", "service": "service_b", "level": "ERROR", "message": "Health check failed: database unreachable"}
+{"timestamp": "2025-01-25T03:02:20+00:00", "service": "service_b", "level": "ERROR", "message": "Attempting automatic restart"}
+{"timestamp": "2025-01-25T03:02:25+00:00", "service": "service_b", "level": "ERROR", "message": "Restart failed: port already in use"}
+{"timestamp": "2025-01-25T03:03:01+00:00", "service": "service_b", "level": "INFO", "request_id": "req-013", "trace_id": "trace-A7", "message": "Service restarted, accepting connections", "response_time_ms": 100}
+{"timestamp": "2025-01-25T03:03:10+00:00", "service": "service_b", "level": "INFO", "request_id": "req-014", "message": "Processing request normally", "response_time_ms": 120}
+BROKEN JSON {not valid
+{"timestamp": "2025-01-25T03:04:00+00:00", "service": "service_b", "level": "INFO", "message": "Maintenance mode starting", "session_id": "maint-001"}
+{"timestamp": "2025-01-25T03:04:02+00:00", "service": "service_b", "level": "INFO", "request_id": "req-015", "trace_id": "trace-A8", "message": "Order processed", "response_time_ms": 90}

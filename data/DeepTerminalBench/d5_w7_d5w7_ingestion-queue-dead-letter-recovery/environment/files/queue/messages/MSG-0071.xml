@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document>
+  <doc_id>doc-0071</doc_id>
+  <doc_type>audit_record</doc_type>
+  <content><audit action="access" resource="secrets/db_password" user="deploy-bot"/></content>
+  <metadata><compliance>SOC2</compliance><region>us-east-1</region></metadata>
+</document>

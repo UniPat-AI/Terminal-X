@@ -1,0 +1,8 @@
+{
+  "record_id": "TXN-001272",
+  "source": "pos",
+  "amount": 34685.22,
+  "stage": "validate",
+  "reason": "validation_failed",
+  "quarantined_at": "2025-01-15T23:50:00Z"
+}

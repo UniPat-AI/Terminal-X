@@ -1,0 +1,6 @@
+[2026-02-20 00:01:00] INFO: Starting backup job full_20260220_000000 for service db-primary
+[2026-02-20 00:01:00] INFO: Backup type: full
+[2026-02-20 00:15:30] INFO: Data transfer in progress... 2.5GB of 5.0GB
+[2026-02-20 00:28:45] INFO: Data transfer in progress... 4.8GB of 5.0GB
+[2026-02-20 00:30:00] INFO: Checksum verification: a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2
+[2026-02-20 00:30:05] INFO: Backup job full_20260220_000000 completed. Duration: 1745s. Size: 5120MB.

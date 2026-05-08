@@ -1,0 +1,13 @@
+{
+  "id": "doc016",
+  "title": "Network Security and Firewalls",
+  "body": "Network security protects infrastructure from unauthorized access and attacks. Firewalls filter traffic based on rules defining allowed and blocked connections. Intrusion detection systems (IDS) monitor for suspicious activity. VPNs create encrypted tunnels for secure remote access. Network segmentation limits lateral movement during breaches. Regular vulnerability scanning identifies weaknesses.",
+  "author": "Frank Lee",
+  "tags": [
+    "networking",
+    "security",
+    "firewall"
+  ],
+  "year": 2023,
+  "category": "security"
+}

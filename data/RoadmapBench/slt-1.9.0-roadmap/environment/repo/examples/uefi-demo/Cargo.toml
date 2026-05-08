@@ -1,0 +1,31 @@
+# Copyright © SixtyFPS GmbH <info@slint.dev>
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "uefi-demo"
+version = "1.8.0"
+edition = "2021"
+license = "MIT"
+build = "build.rs"
+publish = false
+
+[[bin]]
+path = "main.rs"
+name = "uefi-demo"
+
+[dependencies]
+uefi = "0.20.0"
+uefi-services = "0.17.0"
+minipng = "=0.1.1"
+
+slint = { path = "../../api/rs/slint", default-features = false, features = [
+    "compat-1-2",
+    "renderer-software",
+    "libm",
+    "log",
+    "unsafe-single-threaded",
+] }
+log = "0.4.21"
+
+[build-dependencies]
+slint-build = { path = "../../api/rs/build" }

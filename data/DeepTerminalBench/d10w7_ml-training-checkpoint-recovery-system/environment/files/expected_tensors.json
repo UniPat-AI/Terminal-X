@@ -1,0 +1,155 @@
+{
+  "encoder": [
+    {
+      "name": "encoder.layer1.weight",
+      "shape": [
+        64,
+        32
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "encoder.layer1.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "encoder.layer2.weight",
+      "shape": [
+        128,
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "encoder.layer2.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "decoder": [
+    {
+      "name": "decoder.layer1.weight",
+      "shape": [
+        64,
+        128
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "decoder.layer1.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "decoder.layer2.weight",
+      "shape": [
+        32,
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "decoder.layer2.bias",
+      "shape": [
+        32
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "decoder.attention.weight",
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "decoder.attention.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "classifier": [
+    {
+      "name": "classifier.fc.weight",
+      "shape": [
+        10,
+        32
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "classifier.fc.bias",
+      "shape": [
+        10
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "optimizer_states": [
+    {
+      "name": "encoder.layer1.weight.momentum",
+      "shape": [
+        64,
+        32
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "encoder.layer2.weight.momentum",
+      "shape": [
+        128,
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "decoder.layer1.weight.momentum",
+      "shape": [
+        64,
+        128
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "decoder.layer2.weight.momentum",
+      "shape": [
+        32,
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "decoder.layer2.bias.momentum",
+      "shape": [
+        32
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "decoder.attention.weight.momentum",
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "classifier.fc.weight.momentum",
+      "shape": [
+        10,
+        32
+      ],
+      "dtype": "float32"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "doc002",
+  "title": "Advanced Python Web Frameworks",
+  "body": "Django and Flask are the two most popular Python web frameworks. Django follows the batteries-included philosophy providing an ORM, admin interface, and authentication out of the box. Flask is a micro-framework that gives developers more control. Both frameworks support RESTful API development and template rendering. See https://djangoproject.com for more information.",
+  "author": "Bob Martinez",
+  "tags": [
+    "python",
+    "web",
+    "framework",
+    "django",
+    "flask"
+  ],
+  "year": 2023,
+  "category": "programming"
+}

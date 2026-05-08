@@ -1,0 +1,22 @@
+# MicroSchema PEG Grammar
+
+# A schema file defines one or more named types.
+# Each type has a list of field definitions.
+
+Schema      <- TypeDef+
+TypeDef     <- 'type' TypeName '{' FieldDef+ '}'
+TypeName    <- [A-Z][a-zA-Z0-9]*
+FieldDef    <- FieldName ':' TypeRef Constraints? Required? ';'
+FieldName   <- [a-z][a-zA-Z0-9_]*
+TypeRef     <- PrimitiveType / TypeName
+PrimitiveType <- 'string' / 'int' / 'float' / 'bool'
+Constraints <- '[' Constraint (',' Constraint)* ']'
+Constraint  <- ConstraintName '=' ConstraintValue
+ConstraintName <- 'min' / 'max' / 'minlen' / 'maxlen' / 'pattern'
+ConstraintValue <- Number / QuotedString
+Required    <- 'required'
+Number      <- '-'? [0-9]+ ('.' [0-9]+)?
+QuotedString <- '"' [^"]* '"'
+
+# Comments start with // and extend to end of line
+# Whitespace is ignored between tokens

@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0073",
+  "event_type": "user_action",
+  "event_timestamp": "2025-01-15T10:18:44Z",
+  "priority": 2,
+  "source_system": "data_collector",
+  "data": {
+    "key": "value_73",
+    "host": "srv-04"
+  }
+}

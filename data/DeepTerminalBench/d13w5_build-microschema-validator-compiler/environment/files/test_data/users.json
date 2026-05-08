@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Alice",
+    "age": 30,
+    "email": "alice@example.com",
+    "score": 95.5,
+    "active": true,
+    "address": {
+      "street": "123 Main St",
+      "city": "Springfield",
+      "zip": "12345"
+    }
+  },
+  {
+    "name": "Bob",
+    "age": 25,
+    "email": "bob@test.org",
+    "active": false,
+    "address": {
+      "street": "456 Oak Ave",
+      "city": "Shelbyville",
+      "zip": "67890"
+    }
+  },
+  {
+    "name": "",
+    "age": -5,
+    "email": "invalid-email",
+    "score": 150.0,
+    "address": {
+      "street": "789 Pine Rd",
+      "city": "",
+      "zip": "abc"
+    }
+  },
+  {
+    "age": 40,
+    "email": "missing@name.com",
+    "address": {
+      "street": "101 Elm St",
+      "city": "Ogdenville",
+      "zip": "11111"
+    }
+  },
+  {
+    "name": "Eve",
+    "age": 28,
+    "email": "eve@mail.com",
+    "address": {
+      "city": "Capital City",
+      "zip": "99999"
+    }
+  }
+]

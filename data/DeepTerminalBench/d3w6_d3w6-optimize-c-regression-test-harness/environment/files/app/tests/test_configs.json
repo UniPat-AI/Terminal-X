@@ -1,0 +1,3502 @@
+[
+  {
+    "test_id": "test_285",
+    "operation": "binary_search",
+    "array_size": 3245,
+    "seed": 64800,
+    "expected_checksum": 1725810052
+  },
+  {
+    "test_id": "test_472",
+    "operation": "sort_desc",
+    "array_size": 2377,
+    "seed": 59430,
+    "expected_checksum": 3269287471
+  },
+  {
+    "test_id": "test_445",
+    "operation": "rotate_left",
+    "array_size": 2669,
+    "seed": 7493,
+    "expected_checksum": 832301988
+  },
+  {
+    "test_id": "test_167",
+    "operation": "min",
+    "array_size": 771,
+    "seed": 54949,
+    "expected_checksum": 2769391073
+  },
+  {
+    "test_id": "test_055",
+    "operation": "min",
+    "array_size": 4698,
+    "seed": 70645,
+    "expected_checksum": 1068892925
+  },
+  {
+    "test_id": "test_349",
+    "operation": "binary_search",
+    "array_size": 3553,
+    "seed": 33066,
+    "expected_checksum": 2350949568
+  },
+  {
+    "test_id": "test_033",
+    "operation": "sort_asc",
+    "array_size": 927,
+    "seed": 49824,
+    "expected_checksum": 1429094480
+  },
+  {
+    "test_id": "test_367",
+    "operation": "deduplicate",
+    "array_size": 2655,
+    "seed": 75471,
+    "expected_checksum": 3163406786
+  },
+  {
+    "test_id": "test_200",
+    "operation": "count_even",
+    "array_size": 461,
+    "seed": 465,
+    "expected_checksum": 3891844234
+  },
+  {
+    "test_id": "test_390",
+    "operation": "max",
+    "array_size": 2740,
+    "seed": 32178,
+    "expected_checksum": 708318501
+  },
+  {
+    "test_id": "test_480",
+    "operation": "histogram",
+    "array_size": 4449,
+    "seed": 45057,
+    "expected_checksum": 2020691124
+  },
+  {
+    "test_id": "test_201",
+    "operation": "count_odd",
+    "array_size": 2832,
+    "seed": 17147,
+    "expected_checksum": 3533621384
+  },
+  {
+    "test_id": "test_088",
+    "operation": "count_even",
+    "array_size": 259,
+    "seed": 14663,
+    "expected_checksum": 1663488302
+  },
+  {
+    "test_id": "test_247",
+    "operation": "min",
+    "array_size": 463,
+    "seed": 92902,
+    "expected_checksum": 2799766294
+  },
+  {
+    "test_id": "test_411",
+    "operation": "rotate_left",
+    "array_size": 2510,
+    "seed": 29046,
+    "expected_checksum": 379841529
+  },
+  {
+    "test_id": "test_381",
+    "operation": "binary_search",
+    "array_size": 3067,
+    "seed": 83308,
+    "expected_checksum": 2555377104
+  },
+  {
+    "test_id": "test_230",
+    "operation": "max",
+    "array_size": 1926,
+    "seed": 3102,
+    "expected_checksum": 168826609
+  },
+  {
+    "test_id": "test_146",
+    "operation": "sort_desc",
+    "array_size": 117,
+    "seed": 51174,
+    "expected_checksum": 3707645690
+  },
+  {
+    "test_id": "test_126",
+    "operation": "merge_sorted",
+    "array_size": 3925,
+    "seed": 95562,
+    "expected_checksum": 1058169060
+  },
+  {
+    "test_id": "test_363",
+    "operation": "rotate_left",
+    "array_size": 1474,
+    "seed": 79416,
+    "expected_checksum": 1540080938
+  },
+  {
+    "test_id": "test_020",
+    "operation": "sum",
+    "array_size": 937,
+    "seed": 12157,
+    "expected_checksum": 2116531569
+  },
+  {
+    "test_id": "test_288",
+    "operation": "histogram",
+    "array_size": 145,
+    "seed": 98431,
+    "expected_checksum": 2057863995
+  },
+  {
+    "test_id": "test_205",
+    "operation": "binary_search",
+    "array_size": 179,
+    "seed": 14664,
+    "expected_checksum": 2507350448
+  },
+  {
+    "test_id": "test_067",
+    "operation": "reverse",
+    "array_size": 3226,
+    "seed": 78105,
+    "expected_checksum": 2265113001
+  },
+  {
+    "test_id": "test_022",
+    "operation": "max",
+    "array_size": 3040,
+    "seed": 45083,
+    "expected_checksum": 1195603948
+  },
+  {
+    "test_id": "test_131",
+    "operation": "reverse",
+    "array_size": 2136,
+    "seed": 25113,
+    "expected_checksum": 2424675073
+  },
+  {
+    "test_id": "test_100",
+    "operation": "sum",
+    "array_size": 4517,
+    "seed": 98995,
+    "expected_checksum": 2289406264
+  },
+  {
+    "test_id": "test_382",
+    "operation": "merge_sorted",
+    "array_size": 3866,
+    "seed": 92709,
+    "expected_checksum": 1684613763
+  },
+  {
+    "test_id": "test_272",
+    "operation": "histogram",
+    "array_size": 3976,
+    "seed": 96464,
+    "expected_checksum": 3831811193
+  },
+  {
+    "test_id": "test_133",
+    "operation": "prefix_sum",
+    "array_size": 3775,
+    "seed": 18374,
+    "expected_checksum": 3785345128
+  },
+  {
+    "test_id": "test_056",
+    "operation": "count_even",
+    "array_size": 2252,
+    "seed": 97913,
+    "expected_checksum": 1938011958
+  },
+  {
+    "test_id": "test_370",
+    "operation": "sort_desc",
+    "array_size": 4950,
+    "seed": 90521,
+    "expected_checksum": 2240274251
+  },
+  {
+    "test_id": "test_393",
+    "operation": "count_odd",
+    "array_size": 3906,
+    "seed": 74692,
+    "expected_checksum": 4224410413
+  },
+  {
+    "test_id": "test_442",
+    "operation": "prefix_sum",
+    "array_size": 4076,
+    "seed": 28081,
+    "expected_checksum": 3209603636
+  },
+  {
+    "test_id": "test_347",
+    "operation": "rotate_left",
+    "array_size": 2777,
+    "seed": 44237,
+    "expected_checksum": 389706010
+  },
+  {
+    "test_id": "test_058",
+    "operation": "dot_product",
+    "array_size": 4880,
+    "seed": 52351,
+    "expected_checksum": 4013092460
+  },
+  {
+    "test_id": "test_336",
+    "operation": "histogram",
+    "array_size": 1452,
+    "seed": 61262,
+    "expected_checksum": 4177327705
+  },
+  {
+    "test_id": "test_149",
+    "operation": "prefix_sum",
+    "array_size": 4652,
+    "seed": 86753,
+    "expected_checksum": 2114318840
+  },
+  {
+    "test_id": "test_122",
+    "operation": "dot_product",
+    "array_size": 1659,
+    "seed": 12364,
+    "expected_checksum": 162684311
+  },
+  {
+    "test_id": "test_172",
+    "operation": "rotate_right",
+    "array_size": 2275,
+    "seed": 51877,
+    "expected_checksum": 1029575338
+  },
+  {
+    "test_id": "test_108",
+    "operation": "rotate_right",
+    "array_size": 4919,
+    "seed": 72604,
+    "expected_checksum": 2538288848
+  },
+  {
+    "test_id": "test_405",
+    "operation": "prefix_sum",
+    "array_size": 3429,
+    "seed": 64039,
+    "expected_checksum": 3885611493
+  },
+  {
+    "test_id": "test_477",
+    "operation": "histogram",
+    "array_size": 4518,
+    "seed": 6827,
+    "expected_checksum": 2196752777
+  },
+  {
+    "test_id": "test_214",
+    "operation": "max",
+    "array_size": 1820,
+    "seed": 89400,
+    "expected_checksum": 2809334037
+  },
+  {
+    "test_id": "test_202",
+    "operation": "dot_product",
+    "array_size": 2245,
+    "seed": 21179,
+    "expected_checksum": 194510579
+  },
+  {
+    "test_id": "test_132",
+    "operation": "sum",
+    "array_size": 1658,
+    "seed": 70293,
+    "expected_checksum": 1055919899
+  },
+  {
+    "test_id": "test_135",
+    "operation": "min",
+    "array_size": 2381,
+    "seed": 60638,
+    "expected_checksum": 2741211006
+  },
+  {
+    "test_id": "test_040",
+    "operation": "count_even",
+    "array_size": 1501,
+    "seed": 70011,
+    "expected_checksum": 3937559462
+  },
+  {
+    "test_id": "test_032",
+    "operation": "histogram",
+    "array_size": 753,
+    "seed": 30513,
+    "expected_checksum": 1708912440
+  },
+  {
+    "test_id": "test_007",
+    "operation": "min",
+    "array_size": 360,
+    "seed": 3906,
+    "expected_checksum": 1515263555
+  },
+  {
+    "test_id": "test_152",
+    "operation": "count_even",
+    "array_size": 1883,
+    "seed": 7666,
+    "expected_checksum": 1201094796
+  },
+  {
+    "test_id": "test_180",
+    "operation": "sum",
+    "array_size": 1846,
+    "seed": 66308,
+    "expected_checksum": 1085482456
+  },
+  {
+    "test_id": "test_328",
+    "operation": "count_even",
+    "array_size": 4509,
+    "seed": 97979,
+    "expected_checksum": 846375882
+  },
+  {
+    "test_id": "test_429",
+    "operation": "deduplicate",
+    "array_size": 681,
+    "seed": 92779,
+    "expected_checksum": 2019713581
+  },
+  {
+    "test_id": "test_355",
+    "operation": "reverse",
+    "array_size": 429,
+    "seed": 98859,
+    "expected_checksum": 3527678884
+  },
+  {
+    "test_id": "test_343",
+    "operation": "min",
+    "array_size": 3882,
+    "seed": 23820,
+    "expected_checksum": 2593425640
+  },
+  {
+    "test_id": "test_350",
+    "operation": "merge_sorted",
+    "array_size": 770,
+    "seed": 61645,
+    "expected_checksum": 3652247117
+  },
+  {
+    "test_id": "test_035",
+    "operation": "reverse",
+    "array_size": 3088,
+    "seed": 21320,
+    "expected_checksum": 3858708728
+  },
+  {
+    "test_id": "test_456",
+    "operation": "min",
+    "array_size": 3294,
+    "seed": 54922,
+    "expected_checksum": 3357173251
+  },
+  {
+    "test_id": "test_400",
+    "operation": "histogram",
+    "array_size": 4983,
+    "seed": 91906,
+    "expected_checksum": 3831143646
+  },
+  {
+    "test_id": "test_086",
+    "operation": "max",
+    "array_size": 4444,
+    "seed": 75,
+    "expected_checksum": 828787150
+  },
+  {
+    "test_id": "test_368",
+    "operation": "histogram",
+    "array_size": 3174,
+    "seed": 51991,
+    "expected_checksum": 2702531536
+  },
+  {
+    "test_id": "test_185",
+    "operation": "count_odd",
+    "array_size": 3689,
+    "seed": 71201,
+    "expected_checksum": 1032552507
+  },
+  {
+    "test_id": "test_168",
+    "operation": "count_even",
+    "array_size": 4881,
+    "seed": 74086,
+    "expected_checksum": 2206648772
+  },
+  {
+    "test_id": "test_050",
+    "operation": "sort_desc",
+    "array_size": 2677,
+    "seed": 27870,
+    "expected_checksum": 3163564911
+  },
+  {
+    "test_id": "test_154",
+    "operation": "dot_product",
+    "array_size": 4541,
+    "seed": 7990,
+    "expected_checksum": 1459630432
+  },
+  {
+    "test_id": "test_443",
+    "operation": "count_odd",
+    "array_size": 3689,
+    "seed": 71201,
+    "expected_checksum": 1032552507
+  },
+  {
+    "test_id": "test_221",
+    "operation": "binary_search",
+    "array_size": 1569,
+    "seed": 96543,
+    "expected_checksum": 329505710
+  },
+  {
+    "test_id": "test_286",
+    "operation": "merge_sorted",
+    "array_size": 3373,
+    "seed": 31980,
+    "expected_checksum": 548200756
+  },
+  {
+    "test_id": "test_433",
+    "operation": "reverse",
+    "array_size": 2089,
+    "seed": 13357,
+    "expected_checksum": 1056402397
+  },
+  {
+    "test_id": "test_387",
+    "operation": "reverse",
+    "array_size": 4508,
+    "seed": 63373,
+    "expected_checksum": 3536383292
+  },
+  {
+    "test_id": "test_005",
+    "operation": "prefix_sum",
+    "array_size": 4567,
+    "seed": 11396,
+    "expected_checksum": 3706970815
+  },
+  {
+    "test_id": "test_354",
+    "operation": "sort_desc",
+    "array_size": 662,
+    "seed": 85427,
+    "expected_checksum": 2221669700
+  },
+  {
+    "test_id": "test_244",
+    "operation": "sum",
+    "array_size": 4289,
+    "seed": 15158,
+    "expected_checksum": 2071955868
+  },
+  {
+    "test_id": "test_188",
+    "operation": "rotate_right",
+    "array_size": 4643,
+    "seed": 39241,
+    "expected_checksum": 448518511
+  },
+  {
+    "test_id": "test_053",
+    "operation": "prefix_sum",
+    "array_size": 2269,
+    "seed": 18302,
+    "expected_checksum": 196164183
+  },
+  {
+    "test_id": "test_263",
+    "operation": "min",
+    "array_size": 1525,
+    "seed": 80677,
+    "expected_checksum": 4002160475
+  },
+  {
+    "test_id": "test_371",
+    "operation": "reverse",
+    "array_size": 2089,
+    "seed": 13357,
+    "expected_checksum": 1056402397
+  },
+  {
+    "test_id": "test_395",
+    "operation": "rotate_left",
+    "array_size": 335,
+    "seed": 64790,
+    "expected_checksum": 2032573375
+  },
+  {
+    "test_id": "test_115",
+    "operation": "reverse",
+    "array_size": 4311,
+    "seed": 31196,
+    "expected_checksum": 1256894937
+  },
+  {
+    "test_id": "test_402",
+    "operation": "sort_desc",
+    "array_size": 183,
+    "seed": 67716,
+    "expected_checksum": 49563127
+  },
+  {
+    "test_id": "test_273",
+    "operation": "sort_asc",
+    "array_size": 1490,
+    "seed": 86357,
+    "expected_checksum": 608002010
+  },
+  {
+    "test_id": "test_304",
+    "operation": "histogram",
+    "array_size": 2125,
+    "seed": 83580,
+    "expected_checksum": 311332175
+  },
+  {
+    "test_id": "test_440",
+    "operation": "sum",
+    "array_size": 4517,
+    "seed": 98995,
+    "expected_checksum": 2289406264
+  },
+  {
+    "test_id": "test_004",
+    "operation": "sum",
+    "array_size": 939,
+    "seed": 88697,
+    "expected_checksum": 598094051
+  },
+  {
+    "test_id": "test_426",
+    "operation": "sort_desc",
+    "array_size": 662,
+    "seed": 85427,
+    "expected_checksum": 2221669700
+  },
+  {
+    "test_id": "test_030",
+    "operation": "merge_sorted",
+    "array_size": 669,
+    "seed": 6007,
+    "expected_checksum": 1669566633
+  },
+  {
+    "test_id": "test_095",
+    "operation": "deduplicate",
+    "array_size": 1151,
+    "seed": 86475,
+    "expected_checksum": 618420324
+  },
+  {
+    "test_id": "test_414",
+    "operation": "merge_sorted",
+    "array_size": 4864,
+    "seed": 48369,
+    "expected_checksum": 4240098530
+  },
+  {
+    "test_id": "test_330",
+    "operation": "dot_product",
+    "array_size": 1906,
+    "seed": 63994,
+    "expected_checksum": 2685659375
+  },
+  {
+    "test_id": "test_460",
+    "operation": "min",
+    "array_size": 360,
+    "seed": 3906,
+    "expected_checksum": 1515263555
+  },
+  {
+    "test_id": "test_361",
+    "operation": "count_odd",
+    "array_size": 1885,
+    "seed": 60953,
+    "expected_checksum": 762121936
+  },
+  {
+    "test_id": "test_315",
+    "operation": "rotate_left",
+    "array_size": 1351,
+    "seed": 92592,
+    "expected_checksum": 2155814874
+  },
+  {
+    "test_id": "test_101",
+    "operation": "prefix_sum",
+    "array_size": 1747,
+    "seed": 93448,
+    "expected_checksum": 763351126
+  },
+  {
+    "test_id": "test_127",
+    "operation": "deduplicate",
+    "array_size": 543,
+    "seed": 88260,
+    "expected_checksum": 1759614170
+  },
+  {
+    "test_id": "test_182",
+    "operation": "max",
+    "array_size": 2959,
+    "seed": 9017,
+    "expected_checksum": 1582054161
+  },
+  {
+    "test_id": "test_331",
+    "operation": "rotate_left",
+    "array_size": 1897,
+    "seed": 35775,
+    "expected_checksum": 3870350567
+  },
+  {
+    "test_id": "test_409",
+    "operation": "count_odd",
+    "array_size": 4120,
+    "seed": 58744,
+    "expected_checksum": 3376750505
+  },
+  {
+    "test_id": "test_016",
+    "operation": "histogram",
+    "array_size": 1407,
+    "seed": 91507,
+    "expected_checksum": 3612318768
+  },
+  {
+    "test_id": "test_069",
+    "operation": "prefix_sum",
+    "array_size": 2159,
+    "seed": 72513,
+    "expected_checksum": 702860168
+  },
+  {
+    "test_id": "test_134",
+    "operation": "max",
+    "array_size": 3556,
+    "seed": 24051,
+    "expected_checksum": 4081032971
+  },
+  {
+    "test_id": "test_303",
+    "operation": "deduplicate",
+    "array_size": 2223,
+    "seed": 98537,
+    "expected_checksum": 2885228387
+  },
+  {
+    "test_id": "test_110",
+    "operation": "merge_sorted",
+    "array_size": 1904,
+    "seed": 943,
+    "expected_checksum": 1534256626
+  },
+  {
+    "test_id": "test_446",
+    "operation": "count_even",
+    "array_size": 867,
+    "seed": 28658,
+    "expected_checksum": 3080747743
+  },
+  {
+    "test_id": "test_223",
+    "operation": "deduplicate",
+    "array_size": 2132,
+    "seed": 34971,
+    "expected_checksum": 2453634440
+  },
+  {
+    "test_id": "test_208",
+    "operation": "histogram",
+    "array_size": 395,
+    "seed": 48394,
+    "expected_checksum": 1836936257
+  },
+  {
+    "test_id": "test_072",
+    "operation": "count_even",
+    "array_size": 4498,
+    "seed": 98420,
+    "expected_checksum": 1560681464
+  },
+  {
+    "test_id": "test_121",
+    "operation": "count_odd",
+    "array_size": 3974,
+    "seed": 53355,
+    "expected_checksum": 4187005998
+  },
+  {
+    "test_id": "test_294",
+    "operation": "max",
+    "array_size": 3839,
+    "seed": 17478,
+    "expected_checksum": 4132023172
+  },
+  {
+    "test_id": "test_173",
+    "operation": "binary_search",
+    "array_size": 1172,
+    "seed": 88040,
+    "expected_checksum": 3151035969
+  },
+  {
+    "test_id": "test_144",
+    "operation": "histogram",
+    "array_size": 3385,
+    "seed": 7686,
+    "expected_checksum": 1070800567
+  },
+  {
+    "test_id": "test_394",
+    "operation": "dot_product",
+    "array_size": 3204,
+    "seed": 44093,
+    "expected_checksum": 348001225
+  },
+  {
+    "test_id": "test_087",
+    "operation": "min",
+    "array_size": 2755,
+    "seed": 64043,
+    "expected_checksum": 3812082699
+  },
+  {
+    "test_id": "test_216",
+    "operation": "count_even",
+    "array_size": 942,
+    "seed": 46358,
+    "expected_checksum": 3479769078
+  },
+  {
+    "test_id": "test_029",
+    "operation": "binary_search",
+    "array_size": 1675,
+    "seed": 92350,
+    "expected_checksum": 1109212654
+  },
+  {
+    "test_id": "test_287",
+    "operation": "deduplicate",
+    "array_size": 1308,
+    "seed": 85991,
+    "expected_checksum": 27626126
+  },
+  {
+    "test_id": "test_183",
+    "operation": "min",
+    "array_size": 2101,
+    "seed": 48435,
+    "expected_checksum": 2775041003
+  },
+  {
+    "test_id": "test_246",
+    "operation": "max",
+    "array_size": 1657,
+    "seed": 33387,
+    "expected_checksum": 4025180308
+  },
+  {
+    "test_id": "test_291",
+    "operation": "reverse",
+    "array_size": 4343,
+    "seed": 60890,
+    "expected_checksum": 2047364587
+  },
+  {
+    "test_id": "test_220",
+    "operation": "rotate_right",
+    "array_size": 3477,
+    "seed": 3249,
+    "expected_checksum": 2498796295
+  },
+  {
+    "test_id": "test_103",
+    "operation": "min",
+    "array_size": 3159,
+    "seed": 57423,
+    "expected_checksum": 152047805
+  },
+  {
+    "test_id": "test_365",
+    "operation": "binary_search",
+    "array_size": 2648,
+    "seed": 14169,
+    "expected_checksum": 1020119689
+  },
+  {
+    "test_id": "test_235",
+    "operation": "rotate_left",
+    "array_size": 4273,
+    "seed": 52387,
+    "expected_checksum": 1257195040
+  },
+  {
+    "test_id": "test_217",
+    "operation": "count_odd",
+    "array_size": 4686,
+    "seed": 53265,
+    "expected_checksum": 3032411880
+  },
+  {
+    "test_id": "test_215",
+    "operation": "min",
+    "array_size": 2144,
+    "seed": 87417,
+    "expected_checksum": 761766767
+  },
+  {
+    "test_id": "test_104",
+    "operation": "count_even",
+    "array_size": 4339,
+    "seed": 59178,
+    "expected_checksum": 2089877729
+  },
+  {
+    "test_id": "test_155",
+    "operation": "rotate_left",
+    "array_size": 2669,
+    "seed": 7493,
+    "expected_checksum": 832301988
+  },
+  {
+    "test_id": "test_190",
+    "operation": "merge_sorted",
+    "array_size": 2266,
+    "seed": 15130,
+    "expected_checksum": 1075107559
+  },
+  {
+    "test_id": "test_191",
+    "operation": "deduplicate",
+    "array_size": 976,
+    "seed": 97311,
+    "expected_checksum": 1269119353
+  },
+  {
+    "test_id": "test_351",
+    "operation": "deduplicate",
+    "array_size": 258,
+    "seed": 98177,
+    "expected_checksum": 2250563858
+  },
+  {
+    "test_id": "test_416",
+    "operation": "histogram",
+    "array_size": 4449,
+    "seed": 45057,
+    "expected_checksum": 2020691124
+  },
+  {
+    "test_id": "test_415",
+    "operation": "deduplicate",
+    "array_size": 3976,
+    "seed": 72545,
+    "expected_checksum": 2630463743
+  },
+  {
+    "test_id": "test_308",
+    "operation": "sum",
+    "array_size": 3703,
+    "seed": 10156,
+    "expected_checksum": 1442422150
+  },
+  {
+    "test_id": "test_141",
+    "operation": "binary_search",
+    "array_size": 2036,
+    "seed": 21799,
+    "expected_checksum": 3941675738
+  },
+  {
+    "test_id": "test_269",
+    "operation": "binary_search",
+    "array_size": 2739,
+    "seed": 60947,
+    "expected_checksum": 72328671
+  },
+  {
+    "test_id": "test_374",
+    "operation": "max",
+    "array_size": 436,
+    "seed": 45509,
+    "expected_checksum": 1430746493
+  },
+  {
+    "test_id": "test_491",
+    "operation": "binary_search",
+    "array_size": 3498,
+    "seed": 53425,
+    "expected_checksum": 974081615
+  },
+  {
+    "test_id": "test_419",
+    "operation": "reverse",
+    "array_size": 2982,
+    "seed": 92125,
+    "expected_checksum": 2775114738
+  },
+  {
+    "test_id": "test_232",
+    "operation": "count_even",
+    "array_size": 2789,
+    "seed": 36518,
+    "expected_checksum": 3853736633
+  },
+  {
+    "test_id": "test_432",
+    "operation": "merge_sorted",
+    "array_size": 3429,
+    "seed": 63654,
+    "expected_checksum": 3328538461
+  },
+  {
+    "test_id": "test_034",
+    "operation": "sort_desc",
+    "array_size": 2377,
+    "seed": 59430,
+    "expected_checksum": 3269287471
+  },
+  {
+    "test_id": "test_094",
+    "operation": "merge_sorted",
+    "array_size": 4463,
+    "seed": 16484,
+    "expected_checksum": 747451195
+  },
+  {
+    "test_id": "test_009",
+    "operation": "count_odd",
+    "array_size": 2005,
+    "seed": 66238,
+    "expected_checksum": 1695890613
+  },
+  {
+    "test_id": "test_113",
+    "operation": "sort_asc",
+    "array_size": 652,
+    "seed": 4118,
+    "expected_checksum": 2995288728
+  },
+  {
+    "test_id": "test_364",
+    "operation": "rotate_right",
+    "array_size": 1038,
+    "seed": 21466,
+    "expected_checksum": 447188245
+  },
+  {
+    "test_id": "test_408",
+    "operation": "count_even",
+    "array_size": 4000,
+    "seed": 84660,
+    "expected_checksum": 1427366306
+  },
+  {
+    "test_id": "test_025",
+    "operation": "count_odd",
+    "array_size": 1122,
+    "seed": 49616,
+    "expected_checksum": 3992462507
+  },
+  {
+    "test_id": "test_309",
+    "operation": "prefix_sum",
+    "array_size": 2440,
+    "seed": 30736,
+    "expected_checksum": 3648903185
+  },
+  {
+    "test_id": "test_262",
+    "operation": "max",
+    "array_size": 3205,
+    "seed": 88778,
+    "expected_checksum": 2703585387
+  },
+  {
+    "test_id": "test_049",
+    "operation": "sort_asc",
+    "array_size": 1828,
+    "seed": 74342,
+    "expected_checksum": 398238802
+  },
+  {
+    "test_id": "test_057",
+    "operation": "count_odd",
+    "array_size": 4888,
+    "seed": 56156,
+    "expected_checksum": 2101957912
+  },
+  {
+    "test_id": "test_091",
+    "operation": "rotate_left",
+    "array_size": 2073,
+    "seed": 74365,
+    "expected_checksum": 2704586577
+  },
+  {
+    "test_id": "test_238",
+    "operation": "merge_sorted",
+    "array_size": 2239,
+    "seed": 23406,
+    "expected_checksum": 3320483102
+  },
+  {
+    "test_id": "test_187",
+    "operation": "rotate_left",
+    "array_size": 4433,
+    "seed": 1026,
+    "expected_checksum": 2948805263
+  },
+  {
+    "test_id": "test_199",
+    "operation": "min",
+    "array_size": 3569,
+    "seed": 36266,
+    "expected_checksum": 2872987912
+  },
+  {
+    "test_id": "test_430",
+    "operation": "rotate_left",
+    "array_size": 3541,
+    "seed": 64252,
+    "expected_checksum": 3776679157
+  },
+  {
+    "test_id": "test_013",
+    "operation": "binary_search",
+    "array_size": 1905,
+    "seed": 58879,
+    "expected_checksum": 688024168
+  },
+  {
+    "test_id": "test_436",
+    "operation": "binary_search",
+    "array_size": 2739,
+    "seed": 60947,
+    "expected_checksum": 72328671
+  },
+  {
+    "test_id": "test_189",
+    "operation": "binary_search",
+    "array_size": 948,
+    "seed": 17602,
+    "expected_checksum": 579369818
+  },
+  {
+    "test_id": "test_071",
+    "operation": "min",
+    "array_size": 1038,
+    "seed": 89354,
+    "expected_checksum": 2783234001
+  },
+  {
+    "test_id": "test_454",
+    "operation": "max",
+    "array_size": 4086,
+    "seed": 20290,
+    "expected_checksum": 2253762530
+  },
+  {
+    "test_id": "test_006",
+    "operation": "max",
+    "array_size": 4937,
+    "seed": 55303,
+    "expected_checksum": 1077784941
+  },
+  {
+    "test_id": "test_270",
+    "operation": "merge_sorted",
+    "array_size": 3719,
+    "seed": 57955,
+    "expected_checksum": 311915132
+  },
+  {
+    "test_id": "test_219",
+    "operation": "rotate_left",
+    "array_size": 1431,
+    "seed": 23207,
+    "expected_checksum": 2342459801
+  },
+  {
+    "test_id": "test_466",
+    "operation": "deduplicate",
+    "array_size": 2690,
+    "seed": 98549,
+    "expected_checksum": 2565389209
+  },
+  {
+    "test_id": "test_453",
+    "operation": "rotate_right",
+    "array_size": 4815,
+    "seed": 25486,
+    "expected_checksum": 3163008003
+  },
+  {
+    "test_id": "test_147",
+    "operation": "reverse",
+    "array_size": 2272,
+    "seed": 59639,
+    "expected_checksum": 469435795
+  },
+  {
+    "test_id": "test_449",
+    "operation": "sort_asc",
+    "array_size": 3558,
+    "seed": 78173,
+    "expected_checksum": 200742213
+  },
+  {
+    "test_id": "test_280",
+    "operation": "count_even",
+    "array_size": 300,
+    "seed": 6058,
+    "expected_checksum": 3848351257
+  },
+  {
+    "test_id": "test_358",
+    "operation": "max",
+    "array_size": 1348,
+    "seed": 31267,
+    "expected_checksum": 1730851581
+  },
+  {
+    "test_id": "test_124",
+    "operation": "rotate_right",
+    "array_size": 3631,
+    "seed": 46439,
+    "expected_checksum": 3163237800
+  },
+  {
+    "test_id": "test_099",
+    "operation": "reverse",
+    "array_size": 3566,
+    "seed": 27761,
+    "expected_checksum": 2969275039
+  },
+  {
+    "test_id": "test_494",
+    "operation": "rotate_right",
+    "array_size": 3621,
+    "seed": 76020,
+    "expected_checksum": 1509626114
+  },
+  {
+    "test_id": "test_425",
+    "operation": "count_odd",
+    "array_size": 4489,
+    "seed": 99902,
+    "expected_checksum": 2907502176
+  },
+  {
+    "test_id": "test_117",
+    "operation": "prefix_sum",
+    "array_size": 4076,
+    "seed": 28081,
+    "expected_checksum": 3209603636
+  },
+  {
+    "test_id": "test_274",
+    "operation": "sort_desc",
+    "array_size": 794,
+    "seed": 37197,
+    "expected_checksum": 3706177604
+  },
+  {
+    "test_id": "test_489",
+    "operation": "min",
+    "array_size": 2719,
+    "seed": 70799,
+    "expected_checksum": 2668553610
+  },
+  {
+    "test_id": "test_290",
+    "operation": "sort_desc",
+    "array_size": 1892,
+    "seed": 23054,
+    "expected_checksum": 847331964
+  },
+  {
+    "test_id": "test_383",
+    "operation": "deduplicate",
+    "array_size": 1353,
+    "seed": 57081,
+    "expected_checksum": 3211996774
+  },
+  {
+    "test_id": "test_151",
+    "operation": "min",
+    "array_size": 1655,
+    "seed": 38891,
+    "expected_checksum": 271901015
+  },
+  {
+    "test_id": "test_483",
+    "operation": "rotate_right",
+    "array_size": 4662,
+    "seed": 28786,
+    "expected_checksum": 1486244288
+  },
+  {
+    "test_id": "test_299",
+    "operation": "rotate_left",
+    "array_size": 4235,
+    "seed": 55934,
+    "expected_checksum": 1666937448
+  },
+  {
+    "test_id": "test_275",
+    "operation": "reverse",
+    "array_size": 4322,
+    "seed": 87013,
+    "expected_checksum": 2638140732
+  },
+  {
+    "test_id": "test_041",
+    "operation": "count_odd",
+    "array_size": 2105,
+    "seed": 21418,
+    "expected_checksum": 2906898742
+  },
+  {
+    "test_id": "test_322",
+    "operation": "sort_desc",
+    "array_size": 4884,
+    "seed": 91164,
+    "expected_checksum": 4119853606
+  },
+  {
+    "test_id": "test_439",
+    "operation": "sum",
+    "array_size": 3858,
+    "seed": 18727,
+    "expected_checksum": 518672112
+  },
+  {
+    "test_id": "test_239",
+    "operation": "deduplicate",
+    "array_size": 4856,
+    "seed": 34796,
+    "expected_checksum": 367676635
+  },
+  {
+    "test_id": "test_284",
+    "operation": "rotate_right",
+    "array_size": 4815,
+    "seed": 25486,
+    "expected_checksum": 3163008003
+  },
+  {
+    "test_id": "test_003",
+    "operation": "reverse",
+    "array_size": 1928,
+    "seed": 18290,
+    "expected_checksum": 3323222170
+  },
+  {
+    "test_id": "test_293",
+    "operation": "prefix_sum",
+    "array_size": 2141,
+    "seed": 15907,
+    "expected_checksum": 3352871925
+  },
+  {
+    "test_id": "test_193",
+    "operation": "sort_asc",
+    "array_size": 2331,
+    "seed": 36931,
+    "expected_checksum": 4285618986
+  },
+  {
+    "test_id": "test_455",
+    "operation": "max",
+    "array_size": 1348,
+    "seed": 31267,
+    "expected_checksum": 1730851581
+  },
+  {
+    "test_id": "test_066",
+    "operation": "sort_desc",
+    "array_size": 620,
+    "seed": 50433,
+    "expected_checksum": 2882776442
+  },
+  {
+    "test_id": "test_164",
+    "operation": "sum",
+    "array_size": 1082,
+    "seed": 74669,
+    "expected_checksum": 545412170
+  },
+  {
+    "test_id": "test_471",
+    "operation": "prefix_sum",
+    "array_size": 2611,
+    "seed": 32952,
+    "expected_checksum": 3978846867
+  },
+  {
+    "test_id": "test_366",
+    "operation": "merge_sorted",
+    "array_size": 4840,
+    "seed": 3366,
+    "expected_checksum": 3900419279
+  },
+  {
+    "test_id": "test_444",
+    "operation": "rotate_right",
+    "array_size": 745,
+    "seed": 11227,
+    "expected_checksum": 4266653095
+  },
+  {
+    "test_id": "test_324",
+    "operation": "sum",
+    "array_size": 3216,
+    "seed": 62519,
+    "expected_checksum": 3198246963
+  },
+  {
+    "test_id": "test_128",
+    "operation": "histogram",
+    "array_size": 906,
+    "seed": 7945,
+    "expected_checksum": 730324942
+  },
+  {
+    "test_id": "test_062",
+    "operation": "merge_sorted",
+    "array_size": 485,
+    "seed": 14372,
+    "expected_checksum": 2801442319
+  },
+  {
+    "test_id": "test_265",
+    "operation": "count_odd",
+    "array_size": 3426,
+    "seed": 71820,
+    "expected_checksum": 622825557
+  },
+  {
+    "test_id": "test_255",
+    "operation": "deduplicate",
+    "array_size": 2560,
+    "seed": 66470,
+    "expected_checksum": 3198678569
+  },
+  {
+    "test_id": "test_497",
+    "operation": "reverse",
+    "array_size": 1922,
+    "seed": 26159,
+    "expected_checksum": 3682315276
+  },
+  {
+    "test_id": "test_157",
+    "operation": "binary_search",
+    "array_size": 4005,
+    "seed": 65910,
+    "expected_checksum": 3739037411
+  },
+  {
+    "test_id": "test_403",
+    "operation": "reverse",
+    "array_size": 1665,
+    "seed": 11222,
+    "expected_checksum": 3912099124
+  },
+  {
+    "test_id": "test_045",
+    "operation": "binary_search",
+    "array_size": 2756,
+    "seed": 7332,
+    "expected_checksum": 3364148818
+  },
+  {
+    "test_id": "test_044",
+    "operation": "rotate_right",
+    "array_size": 4662,
+    "seed": 28786,
+    "expected_checksum": 1486244288
+  },
+  {
+    "test_id": "test_389",
+    "operation": "prefix_sum",
+    "array_size": 4953,
+    "seed": 35180,
+    "expected_checksum": 3170354022
+  },
+  {
+    "test_id": "test_203",
+    "operation": "rotate_left",
+    "array_size": 3719,
+    "seed": 72310,
+    "expected_checksum": 294094953
+  },
+  {
+    "test_id": "test_306",
+    "operation": "sort_desc",
+    "array_size": 4069,
+    "seed": 82150,
+    "expected_checksum": 813220389
+  },
+  {
+    "test_id": "test_457",
+    "operation": "sort_desc",
+    "array_size": 2312,
+    "seed": 80729,
+    "expected_checksum": 2415201459
+  },
+  {
+    "test_id": "test_106",
+    "operation": "dot_product",
+    "array_size": 1940,
+    "seed": 8393,
+    "expected_checksum": 770897721
+  },
+  {
+    "test_id": "test_311",
+    "operation": "min",
+    "array_size": 2719,
+    "seed": 70799,
+    "expected_checksum": 2668553610
+  },
+  {
+    "test_id": "test_342",
+    "operation": "max",
+    "array_size": 3611,
+    "seed": 17787,
+    "expected_checksum": 2075867783
+  },
+  {
+    "test_id": "test_038",
+    "operation": "max",
+    "array_size": 2287,
+    "seed": 91989,
+    "expected_checksum": 3244222184
+  },
+  {
+    "test_id": "test_111",
+    "operation": "deduplicate",
+    "array_size": 681,
+    "seed": 92779,
+    "expected_checksum": 2019713581
+  },
+  {
+    "test_id": "test_096",
+    "operation": "histogram",
+    "array_size": 3993,
+    "seed": 72064,
+    "expected_checksum": 1148611001
+  },
+  {
+    "test_id": "test_092",
+    "operation": "rotate_right",
+    "array_size": 745,
+    "seed": 11227,
+    "expected_checksum": 4266653095
+  },
+  {
+    "test_id": "test_076",
+    "operation": "rotate_right",
+    "array_size": 1395,
+    "seed": 59471,
+    "expected_checksum": 1576780307
+  },
+  {
+    "test_id": "test_341",
+    "operation": "prefix_sum",
+    "array_size": 322,
+    "seed": 11004,
+    "expected_checksum": 4033300260
+  },
+  {
+    "test_id": "test_259",
+    "operation": "reverse",
+    "array_size": 2522,
+    "seed": 72668,
+    "expected_checksum": 75090503
+  },
+  {
+    "test_id": "test_084",
+    "operation": "sum",
+    "array_size": 3163,
+    "seed": 99944,
+    "expected_checksum": 2618366599
+  },
+  {
+    "test_id": "test_012",
+    "operation": "rotate_right",
+    "array_size": 4564,
+    "seed": 54988,
+    "expected_checksum": 2144595738
+  },
+  {
+    "test_id": "test_267",
+    "operation": "rotate_left",
+    "array_size": 2450,
+    "seed": 27550,
+    "expected_checksum": 1394361458
+  },
+  {
+    "test_id": "test_298",
+    "operation": "dot_product",
+    "array_size": 3725,
+    "seed": 80302,
+    "expected_checksum": 2539931883
+  },
+  {
+    "test_id": "test_178",
+    "operation": "sort_desc",
+    "array_size": 4712,
+    "seed": 13105,
+    "expected_checksum": 1541845988
+  },
+  {
+    "test_id": "test_043",
+    "operation": "rotate_left",
+    "array_size": 2311,
+    "seed": 83887,
+    "expected_checksum": 1832716844
+  },
+  {
+    "test_id": "test_114",
+    "operation": "sort_desc",
+    "array_size": 2806,
+    "seed": 9288,
+    "expected_checksum": 643678363
+  },
+  {
+    "test_id": "test_268",
+    "operation": "rotate_right",
+    "array_size": 3621,
+    "seed": 76020,
+    "expected_checksum": 1509626114
+  },
+  {
+    "test_id": "test_410",
+    "operation": "dot_product",
+    "array_size": 241,
+    "seed": 12197,
+    "expected_checksum": 2913180288
+  },
+  {
+    "test_id": "test_181",
+    "operation": "prefix_sum",
+    "array_size": 2272,
+    "seed": 17362,
+    "expected_checksum": 2110552515
+  },
+  {
+    "test_id": "test_281",
+    "operation": "count_odd",
+    "array_size": 2105,
+    "seed": 62278,
+    "expected_checksum": 1972103950
+  },
+  {
+    "test_id": "test_250",
+    "operation": "dot_product",
+    "array_size": 1714,
+    "seed": 47740,
+    "expected_checksum": 1239189718
+  },
+  {
+    "test_id": "test_026",
+    "operation": "dot_product",
+    "array_size": 745,
+    "seed": 72358,
+    "expected_checksum": 2419980399
+  },
+  {
+    "test_id": "test_112",
+    "operation": "histogram",
+    "array_size": 582,
+    "seed": 30008,
+    "expected_checksum": 2523366547
+  },
+  {
+    "test_id": "test_024",
+    "operation": "count_even",
+    "array_size": 3863,
+    "seed": 70285,
+    "expected_checksum": 804947298
+  },
+  {
+    "test_id": "test_192",
+    "operation": "histogram",
+    "array_size": 4632,
+    "seed": 20375,
+    "expected_checksum": 843856895
+  },
+  {
+    "test_id": "test_329",
+    "operation": "count_odd",
+    "array_size": 4573,
+    "seed": 79070,
+    "expected_checksum": 953012468
+  },
+  {
+    "test_id": "test_378",
+    "operation": "dot_product",
+    "array_size": 2895,
+    "seed": 1659,
+    "expected_checksum": 1033605728
+  },
+  {
+    "test_id": "test_236",
+    "operation": "rotate_right",
+    "array_size": 4492,
+    "seed": 43405,
+    "expected_checksum": 1558995458
+  },
+  {
+    "test_id": "test_176",
+    "operation": "histogram",
+    "array_size": 694,
+    "seed": 1221,
+    "expected_checksum": 1759477236
+  },
+  {
+    "test_id": "test_369",
+    "operation": "sort_asc",
+    "array_size": 1724,
+    "seed": 9962,
+    "expected_checksum": 3177522491
+  },
+  {
+    "test_id": "test_327",
+    "operation": "min",
+    "array_size": 3294,
+    "seed": 54922,
+    "expected_checksum": 3357173251
+  },
+  {
+    "test_id": "test_018",
+    "operation": "sort_desc",
+    "array_size": 2376,
+    "seed": 20380,
+    "expected_checksum": 1040968679
+  },
+  {
+    "test_id": "test_159",
+    "operation": "deduplicate",
+    "array_size": 565,
+    "seed": 66563,
+    "expected_checksum": 1593371557
+  },
+  {
+    "test_id": "test_010",
+    "operation": "dot_product",
+    "array_size": 317,
+    "seed": 73564,
+    "expected_checksum": 985669308
+  },
+  {
+    "test_id": "test_139",
+    "operation": "rotate_left",
+    "array_size": 4528,
+    "seed": 1935,
+    "expected_checksum": 1388906107
+  },
+  {
+    "test_id": "test_407",
+    "operation": "min",
+    "array_size": 2068,
+    "seed": 90520,
+    "expected_checksum": 433213854
+  },
+  {
+    "test_id": "test_499",
+    "operation": "rotate_right",
+    "array_size": 3477,
+    "seed": 3249,
+    "expected_checksum": 2498796295
+  },
+  {
+    "test_id": "test_325",
+    "operation": "prefix_sum",
+    "array_size": 148,
+    "seed": 46106,
+    "expected_checksum": 2391732767
+  },
+  {
+    "test_id": "test_228",
+    "operation": "sum",
+    "array_size": 3870,
+    "seed": 45831,
+    "expected_checksum": 4036669907
+  },
+  {
+    "test_id": "test_184",
+    "operation": "count_even",
+    "array_size": 2434,
+    "seed": 20677,
+    "expected_checksum": 2578266797
+  },
+  {
+    "test_id": "test_161",
+    "operation": "sort_asc",
+    "array_size": 661,
+    "seed": 77993,
+    "expected_checksum": 3321103447
+  },
+  {
+    "test_id": "test_469",
+    "operation": "prefix_sum",
+    "array_size": 3255,
+    "seed": 75575,
+    "expected_checksum": 971429179
+  },
+  {
+    "test_id": "test_245",
+    "operation": "prefix_sum",
+    "array_size": 3255,
+    "seed": 75575,
+    "expected_checksum": 971429179
+  },
+  {
+    "test_id": "test_195",
+    "operation": "reverse",
+    "array_size": 2908,
+    "seed": 26686,
+    "expected_checksum": 2650101576
+  },
+  {
+    "test_id": "test_380",
+    "operation": "rotate_right",
+    "array_size": 964,
+    "seed": 56823,
+    "expected_checksum": 4181727747
+  },
+  {
+    "test_id": "test_422",
+    "operation": "max",
+    "array_size": 1988,
+    "seed": 15815,
+    "expected_checksum": 1715918832
+  },
+  {
+    "test_id": "test_204",
+    "operation": "rotate_right",
+    "array_size": 3603,
+    "seed": 73520,
+    "expected_checksum": 736186767
+  },
+  {
+    "test_id": "test_174",
+    "operation": "merge_sorted",
+    "array_size": 2557,
+    "seed": 59930,
+    "expected_checksum": 4059918028
+  },
+  {
+    "test_id": "test_461",
+    "operation": "max",
+    "array_size": 3839,
+    "seed": 17478,
+    "expected_checksum": 4132023172
+  },
+  {
+    "test_id": "test_401",
+    "operation": "sort_asc",
+    "array_size": 2363,
+    "seed": 72849,
+    "expected_checksum": 3588657971
+  },
+  {
+    "test_id": "test_481",
+    "operation": "sort_asc",
+    "array_size": 973,
+    "seed": 55725,
+    "expected_checksum": 1833511105
+  },
+  {
+    "test_id": "test_080",
+    "operation": "histogram",
+    "array_size": 971,
+    "seed": 81960,
+    "expected_checksum": 3921691578
+  },
+  {
+    "test_id": "test_386",
+    "operation": "sort_desc",
+    "array_size": 2312,
+    "seed": 80729,
+    "expected_checksum": 2415201459
+  },
+  {
+    "test_id": "test_074",
+    "operation": "dot_product",
+    "array_size": 2886,
+    "seed": 14622,
+    "expected_checksum": 2899904145
+  },
+  {
+    "test_id": "test_397",
+    "operation": "binary_search",
+    "array_size": 4094,
+    "seed": 27803,
+    "expected_checksum": 659188462
+  },
+  {
+    "test_id": "test_289",
+    "operation": "sort_asc",
+    "array_size": 973,
+    "seed": 55725,
+    "expected_checksum": 1833511105
+  },
+  {
+    "test_id": "test_271",
+    "operation": "deduplicate",
+    "array_size": 1850,
+    "seed": 67001,
+    "expected_checksum": 1648597797
+  },
+  {
+    "test_id": "test_226",
+    "operation": "sort_desc",
+    "array_size": 417,
+    "seed": 61695,
+    "expected_checksum": 2190677204
+  },
+  {
+    "test_id": "test_052",
+    "operation": "sum",
+    "array_size": 3858,
+    "seed": 18727,
+    "expected_checksum": 518672112
+  },
+  {
+    "test_id": "test_170",
+    "operation": "dot_product",
+    "array_size": 2236,
+    "seed": 26773,
+    "expected_checksum": 2586422065
+  },
+  {
+    "test_id": "test_258",
+    "operation": "sort_desc",
+    "array_size": 3396,
+    "seed": 91385,
+    "expected_checksum": 2744866370
+  },
+  {
+    "test_id": "test_065",
+    "operation": "sort_asc",
+    "array_size": 3558,
+    "seed": 78173,
+    "expected_checksum": 200742213
+  },
+  {
+    "test_id": "test_372",
+    "operation": "sum",
+    "array_size": 2570,
+    "seed": 89688,
+    "expected_checksum": 88937473
+  },
+  {
+    "test_id": "test_418",
+    "operation": "sort_desc",
+    "array_size": 4608,
+    "seed": 43358,
+    "expected_checksum": 2700223140
+  },
+  {
+    "test_id": "test_078",
+    "operation": "merge_sorted",
+    "array_size": 2257,
+    "seed": 65613,
+    "expected_checksum": 392746110
+  },
+  {
+    "test_id": "test_198",
+    "operation": "max",
+    "array_size": 516,
+    "seed": 12098,
+    "expected_checksum": 2810314462
+  },
+  {
+    "test_id": "test_196",
+    "operation": "sum",
+    "array_size": 2262,
+    "seed": 66245,
+    "expected_checksum": 3663205365
+  },
+  {
+    "test_id": "test_243",
+    "operation": "reverse",
+    "array_size": 2669,
+    "seed": 57200,
+    "expected_checksum": 2497251235
+  },
+  {
+    "test_id": "test_163",
+    "operation": "reverse",
+    "array_size": 2026,
+    "seed": 52924,
+    "expected_checksum": 2195869030
+  },
+  {
+    "test_id": "test_023",
+    "operation": "min",
+    "array_size": 2266,
+    "seed": 5696,
+    "expected_checksum": 1172287691
+  },
+  {
+    "test_id": "test_495",
+    "operation": "reverse",
+    "array_size": 2908,
+    "seed": 26686,
+    "expected_checksum": 2650101576
+  },
+  {
+    "test_id": "test_462",
+    "operation": "sort_desc",
+    "array_size": 117,
+    "seed": 51174,
+    "expected_checksum": 3707645690
+  },
+  {
+    "test_id": "test_314",
+    "operation": "dot_product",
+    "array_size": 3237,
+    "seed": 90958,
+    "expected_checksum": 3783495870
+  },
+  {
+    "test_id": "test_338",
+    "operation": "sort_desc",
+    "array_size": 4475,
+    "seed": 3535,
+    "expected_checksum": 2688783330
+  },
+  {
+    "test_id": "test_357",
+    "operation": "prefix_sum",
+    "array_size": 1733,
+    "seed": 2672,
+    "expected_checksum": 3358697274
+  },
+  {
+    "test_id": "test_438",
+    "operation": "sort_asc",
+    "array_size": 1448,
+    "seed": 49673,
+    "expected_checksum": 2904915297
+  },
+  {
+    "test_id": "test_317",
+    "operation": "binary_search",
+    "array_size": 3498,
+    "seed": 53425,
+    "expected_checksum": 974081615
+  },
+  {
+    "test_id": "test_194",
+    "operation": "sort_desc",
+    "array_size": 1825,
+    "seed": 94059,
+    "expected_checksum": 459054031
+  },
+  {
+    "test_id": "test_451",
+    "operation": "count_even",
+    "array_size": 3863,
+    "seed": 70285,
+    "expected_checksum": 804947298
+  },
+  {
+    "test_id": "test_316",
+    "operation": "rotate_right",
+    "array_size": 1852,
+    "seed": 8419,
+    "expected_checksum": 3060199602
+  },
+  {
+    "test_id": "test_385",
+    "operation": "sort_asc",
+    "array_size": 4374,
+    "seed": 85257,
+    "expected_checksum": 2465122814
+  },
+  {
+    "test_id": "test_177",
+    "operation": "sort_asc",
+    "array_size": 3854,
+    "seed": 81417,
+    "expected_checksum": 1826974107
+  },
+  {
+    "test_id": "test_320",
+    "operation": "histogram",
+    "array_size": 610,
+    "seed": 27111,
+    "expected_checksum": 3571768990
+  },
+  {
+    "test_id": "test_276",
+    "operation": "sum",
+    "array_size": 2845,
+    "seed": 12241,
+    "expected_checksum": 425007187
+  },
+  {
+    "test_id": "test_229",
+    "operation": "prefix_sum",
+    "array_size": 2600,
+    "seed": 29832,
+    "expected_checksum": 3674478789
+  },
+  {
+    "test_id": "test_448",
+    "operation": "sort_desc",
+    "array_size": 794,
+    "seed": 37197,
+    "expected_checksum": 3706177604
+  },
+  {
+    "test_id": "test_251",
+    "operation": "rotate_left",
+    "array_size": 3633,
+    "seed": 9172,
+    "expected_checksum": 4082207271
+  },
+  {
+    "test_id": "test_297",
+    "operation": "count_odd",
+    "array_size": 4977,
+    "seed": 41589,
+    "expected_checksum": 3529084256
+  },
+  {
+    "test_id": "test_153",
+    "operation": "count_odd",
+    "array_size": 4844,
+    "seed": 96435,
+    "expected_checksum": 2415255176
+  },
+  {
+    "test_id": "test_468",
+    "operation": "sort_desc",
+    "array_size": 2879,
+    "seed": 14323,
+    "expected_checksum": 869945277
+  },
+  {
+    "test_id": "test_479",
+    "operation": "binary_search",
+    "array_size": 126,
+    "seed": 94647,
+    "expected_checksum": 3879884198
+  },
+  {
+    "test_id": "test_348",
+    "operation": "rotate_right",
+    "array_size": 3205,
+    "seed": 36472,
+    "expected_checksum": 4004647553
+  },
+  {
+    "test_id": "test_260",
+    "operation": "sum",
+    "array_size": 1142,
+    "seed": 25145,
+    "expected_checksum": 2472916892
+  },
+  {
+    "test_id": "test_175",
+    "operation": "deduplicate",
+    "array_size": 2690,
+    "seed": 98549,
+    "expected_checksum": 2565389209
+  },
+  {
+    "test_id": "test_463",
+    "operation": "sort_asc",
+    "array_size": 4987,
+    "seed": 56960,
+    "expected_checksum": 1737634780
+  },
+  {
+    "test_id": "test_142",
+    "operation": "merge_sorted",
+    "array_size": 3429,
+    "seed": 63654,
+    "expected_checksum": 3328538461
+  },
+  {
+    "test_id": "test_036",
+    "operation": "sum",
+    "array_size": 3132,
+    "seed": 46567,
+    "expected_checksum": 1093943047
+  },
+  {
+    "test_id": "test_070",
+    "operation": "max",
+    "array_size": 194,
+    "seed": 89167,
+    "expected_checksum": 124330314
+  },
+  {
+    "test_id": "test_375",
+    "operation": "min",
+    "array_size": 4464,
+    "seed": 56149,
+    "expected_checksum": 2595674036
+  },
+  {
+    "test_id": "test_421",
+    "operation": "prefix_sum",
+    "array_size": 2611,
+    "seed": 32952,
+    "expected_checksum": 3978846867
+  },
+  {
+    "test_id": "test_098",
+    "operation": "sort_desc",
+    "array_size": 4422,
+    "seed": 79508,
+    "expected_checksum": 1951435801
+  },
+  {
+    "test_id": "test_197",
+    "operation": "prefix_sum",
+    "array_size": 4102,
+    "seed": 32915,
+    "expected_checksum": 450039042
+  },
+  {
+    "test_id": "test_075",
+    "operation": "rotate_left",
+    "array_size": 2504,
+    "seed": 56986,
+    "expected_checksum": 461879152
+  },
+  {
+    "test_id": "test_333",
+    "operation": "binary_search",
+    "array_size": 337,
+    "seed": 50969,
+    "expected_checksum": 336330399
+  },
+  {
+    "test_id": "test_234",
+    "operation": "dot_product",
+    "array_size": 2976,
+    "seed": 84081,
+    "expected_checksum": 1207751960
+  },
+  {
+    "test_id": "test_125",
+    "operation": "binary_search",
+    "array_size": 3569,
+    "seed": 53884,
+    "expected_checksum": 2665277313
+  },
+  {
+    "test_id": "test_242",
+    "operation": "sort_desc",
+    "array_size": 2931,
+    "seed": 95492,
+    "expected_checksum": 1395248933
+  },
+  {
+    "test_id": "test_248",
+    "operation": "count_even",
+    "array_size": 3672,
+    "seed": 222,
+    "expected_checksum": 1208441991
+  },
+  {
+    "test_id": "test_213",
+    "operation": "prefix_sum",
+    "array_size": 426,
+    "seed": 46899,
+    "expected_checksum": 3936531734
+  },
+  {
+    "test_id": "test_427",
+    "operation": "deduplicate",
+    "array_size": 1151,
+    "seed": 86475,
+    "expected_checksum": 618420324
+  },
+  {
+    "test_id": "test_261",
+    "operation": "prefix_sum",
+    "array_size": 3544,
+    "seed": 87154,
+    "expected_checksum": 3727636796
+  },
+  {
+    "test_id": "test_473",
+    "operation": "merge_sorted",
+    "array_size": 716,
+    "seed": 90574,
+    "expected_checksum": 2409053134
+  },
+  {
+    "test_id": "test_431",
+    "operation": "count_even",
+    "array_size": 3672,
+    "seed": 222,
+    "expected_checksum": 1208441991
+  },
+  {
+    "test_id": "test_079",
+    "operation": "deduplicate",
+    "array_size": 1563,
+    "seed": 66543,
+    "expected_checksum": 1261625525
+  },
+  {
+    "test_id": "test_061",
+    "operation": "binary_search",
+    "array_size": 4142,
+    "seed": 11916,
+    "expected_checksum": 1663299110
+  },
+  {
+    "test_id": "test_467",
+    "operation": "rotate_left",
+    "array_size": 2501,
+    "seed": 82398,
+    "expected_checksum": 478406218
+  },
+  {
+    "test_id": "test_452",
+    "operation": "rotate_right",
+    "array_size": 3062,
+    "seed": 75675,
+    "expected_checksum": 1287269734
+  },
+  {
+    "test_id": "test_450",
+    "operation": "binary_search",
+    "array_size": 2036,
+    "seed": 21799,
+    "expected_checksum": 3941675738
+  },
+  {
+    "test_id": "test_048",
+    "operation": "histogram",
+    "array_size": 2293,
+    "seed": 8676,
+    "expected_checksum": 781101335
+  },
+  {
+    "test_id": "test_209",
+    "operation": "sort_asc",
+    "array_size": 4871,
+    "seed": 72421,
+    "expected_checksum": 3162176302
+  },
+  {
+    "test_id": "test_335",
+    "operation": "deduplicate",
+    "array_size": 3412,
+    "seed": 94920,
+    "expected_checksum": 3582539052
+  },
+  {
+    "test_id": "test_008",
+    "operation": "count_even",
+    "array_size": 867,
+    "seed": 28658,
+    "expected_checksum": 3080747743
+  },
+  {
+    "test_id": "test_482",
+    "operation": "rotate_right",
+    "array_size": 510,
+    "seed": 76570,
+    "expected_checksum": 3498116842
+  },
+  {
+    "test_id": "test_160",
+    "operation": "histogram",
+    "array_size": 756,
+    "seed": 24357,
+    "expected_checksum": 3539518907
+  },
+  {
+    "test_id": "test_082",
+    "operation": "sort_desc",
+    "array_size": 4258,
+    "seed": 79819,
+    "expected_checksum": 1274330453
+  },
+  {
+    "test_id": "test_484",
+    "operation": "histogram",
+    "array_size": 906,
+    "seed": 7945,
+    "expected_checksum": 730324942
+  },
+  {
+    "test_id": "test_312",
+    "operation": "count_even",
+    "array_size": 760,
+    "seed": 18137,
+    "expected_checksum": 1647900355
+  },
+  {
+    "test_id": "test_323",
+    "operation": "reverse",
+    "array_size": 260,
+    "seed": 75457,
+    "expected_checksum": 2727950511
+  },
+  {
+    "test_id": "test_015",
+    "operation": "deduplicate",
+    "array_size": 153,
+    "seed": 99459,
+    "expected_checksum": 3108697966
+  },
+  {
+    "test_id": "test_063",
+    "operation": "deduplicate",
+    "array_size": 1352,
+    "seed": 82241,
+    "expected_checksum": 2394721279
+  },
+  {
+    "test_id": "test_249",
+    "operation": "count_odd",
+    "array_size": 4359,
+    "seed": 70576,
+    "expected_checksum": 2919293544
+  },
+  {
+    "test_id": "test_437",
+    "operation": "sort_desc",
+    "array_size": 4069,
+    "seed": 82150,
+    "expected_checksum": 813220389
+  },
+  {
+    "test_id": "test_376",
+    "operation": "count_even",
+    "array_size": 3135,
+    "seed": 9039,
+    "expected_checksum": 2097437189
+  },
+  {
+    "test_id": "test_068",
+    "operation": "sum",
+    "array_size": 3934,
+    "seed": 69353,
+    "expected_checksum": 1402972481
+  },
+  {
+    "test_id": "test_373",
+    "operation": "prefix_sum",
+    "array_size": 1091,
+    "seed": 74178,
+    "expected_checksum": 3201714407
+  },
+  {
+    "test_id": "test_447",
+    "operation": "rotate_left",
+    "array_size": 1474,
+    "seed": 79416,
+    "expected_checksum": 1540080938
+  },
+  {
+    "test_id": "test_105",
+    "operation": "count_odd",
+    "array_size": 1091,
+    "seed": 32494,
+    "expected_checksum": 1394889881
+  },
+  {
+    "test_id": "test_027",
+    "operation": "rotate_left",
+    "array_size": 2501,
+    "seed": 82398,
+    "expected_checksum": 478406218
+  },
+  {
+    "test_id": "test_396",
+    "operation": "rotate_right",
+    "array_size": 2762,
+    "seed": 23835,
+    "expected_checksum": 2168985803
+  },
+  {
+    "test_id": "test_458",
+    "operation": "rotate_right",
+    "array_size": 2804,
+    "seed": 81679,
+    "expected_checksum": 3620060740
+  },
+  {
+    "test_id": "test_256",
+    "operation": "histogram",
+    "array_size": 2633,
+    "seed": 87411,
+    "expected_checksum": 2649785771
+  },
+  {
+    "test_id": "test_319",
+    "operation": "deduplicate",
+    "array_size": 3916,
+    "seed": 54497,
+    "expected_checksum": 4248625434
+  },
+  {
+    "test_id": "test_186",
+    "operation": "dot_product",
+    "array_size": 2578,
+    "seed": 80174,
+    "expected_checksum": 2734796664
+  },
+  {
+    "test_id": "test_398",
+    "operation": "merge_sorted",
+    "array_size": 3006,
+    "seed": 33863,
+    "expected_checksum": 3816849829
+  },
+  {
+    "test_id": "test_097",
+    "operation": "sort_asc",
+    "array_size": 1452,
+    "seed": 34742,
+    "expected_checksum": 2262540149
+  },
+  {
+    "test_id": "test_028",
+    "operation": "rotate_right",
+    "array_size": 3062,
+    "seed": 75675,
+    "expected_checksum": 1287269734
+  },
+  {
+    "test_id": "test_212",
+    "operation": "sum",
+    "array_size": 2625,
+    "seed": 47796,
+    "expected_checksum": 3773092469
+  },
+  {
+    "test_id": "test_237",
+    "operation": "binary_search",
+    "array_size": 326,
+    "seed": 15119,
+    "expected_checksum": 1768128430
+  },
+  {
+    "test_id": "test_278",
+    "operation": "max",
+    "array_size": 2642,
+    "seed": 29445,
+    "expected_checksum": 506000015
+  },
+  {
+    "test_id": "test_337",
+    "operation": "sort_asc",
+    "array_size": 1145,
+    "seed": 81561,
+    "expected_checksum": 1991791530
+  },
+  {
+    "test_id": "test_001",
+    "operation": "sort_asc",
+    "array_size": 1012,
+    "seed": 3279,
+    "expected_checksum": 2289235918
+  },
+  {
+    "test_id": "test_264",
+    "operation": "count_even",
+    "array_size": 4762,
+    "seed": 39447,
+    "expected_checksum": 2398957173
+  },
+  {
+    "test_id": "test_428",
+    "operation": "reverse",
+    "array_size": 3566,
+    "seed": 27761,
+    "expected_checksum": 2969275039
+  },
+  {
+    "test_id": "test_060",
+    "operation": "rotate_right",
+    "array_size": 1233,
+    "seed": 66785,
+    "expected_checksum": 2116303209
+  },
+  {
+    "test_id": "test_417",
+    "operation": "sort_asc",
+    "array_size": 3585,
+    "seed": 97772,
+    "expected_checksum": 1455032437
+  },
+  {
+    "test_id": "test_130",
+    "operation": "sort_desc",
+    "array_size": 2879,
+    "seed": 14323,
+    "expected_checksum": 869945277
+  },
+  {
+    "test_id": "test_162",
+    "operation": "sort_desc",
+    "array_size": 656,
+    "seed": 88502,
+    "expected_checksum": 3168363863
+  },
+  {
+    "test_id": "test_046",
+    "operation": "merge_sorted",
+    "array_size": 1976,
+    "seed": 4208,
+    "expected_checksum": 4185005615
+  },
+  {
+    "test_id": "test_465",
+    "operation": "sort_desc",
+    "array_size": 417,
+    "seed": 61695,
+    "expected_checksum": 2190677204
+  },
+  {
+    "test_id": "test_019",
+    "operation": "reverse",
+    "array_size": 1863,
+    "seed": 44119,
+    "expected_checksum": 359280004
+  },
+  {
+    "test_id": "test_282",
+    "operation": "dot_product",
+    "array_size": 696,
+    "seed": 59693,
+    "expected_checksum": 583489950
+  },
+  {
+    "test_id": "test_206",
+    "operation": "merge_sorted",
+    "array_size": 716,
+    "seed": 90574,
+    "expected_checksum": 2409053134
+  },
+  {
+    "test_id": "test_340",
+    "operation": "sum",
+    "array_size": 4723,
+    "seed": 86901,
+    "expected_checksum": 2960616415
+  },
+  {
+    "test_id": "test_435",
+    "operation": "max",
+    "array_size": 2740,
+    "seed": 32178,
+    "expected_checksum": 708318501
+  },
+  {
+    "test_id": "test_254",
+    "operation": "merge_sorted",
+    "array_size": 1120,
+    "seed": 94340,
+    "expected_checksum": 2385135222
+  },
+  {
+    "test_id": "test_356",
+    "operation": "sum",
+    "array_size": 354,
+    "seed": 32412,
+    "expected_checksum": 3308221278
+  },
+  {
+    "test_id": "test_211",
+    "operation": "reverse",
+    "array_size": 1144,
+    "seed": 5483,
+    "expected_checksum": 3329239802
+  },
+  {
+    "test_id": "test_169",
+    "operation": "count_odd",
+    "array_size": 4382,
+    "seed": 41468,
+    "expected_checksum": 1100062802
+  },
+  {
+    "test_id": "test_083",
+    "operation": "reverse",
+    "array_size": 1729,
+    "seed": 20033,
+    "expected_checksum": 3250429713
+  },
+  {
+    "test_id": "test_054",
+    "operation": "max",
+    "array_size": 2120,
+    "seed": 97648,
+    "expected_checksum": 367761556
+  },
+  {
+    "test_id": "test_344",
+    "operation": "count_even",
+    "array_size": 511,
+    "seed": 34100,
+    "expected_checksum": 2514240096
+  },
+  {
+    "test_id": "test_165",
+    "operation": "prefix_sum",
+    "array_size": 2116,
+    "seed": 75881,
+    "expected_checksum": 2749435094
+  },
+  {
+    "test_id": "test_171",
+    "operation": "rotate_left",
+    "array_size": 2673,
+    "seed": 31286,
+    "expected_checksum": 3331577992
+  },
+  {
+    "test_id": "test_478",
+    "operation": "merge_sorted",
+    "array_size": 2257,
+    "seed": 65613,
+    "expected_checksum": 392746110
+  },
+  {
+    "test_id": "test_179",
+    "operation": "reverse",
+    "array_size": 700,
+    "seed": 70469,
+    "expected_checksum": 654553565
+  },
+  {
+    "test_id": "test_399",
+    "operation": "deduplicate",
+    "array_size": 2888,
+    "seed": 36656,
+    "expected_checksum": 4084084499
+  },
+  {
+    "test_id": "test_413",
+    "operation": "binary_search",
+    "array_size": 2093,
+    "seed": 40136,
+    "expected_checksum": 620511964
+  },
+  {
+    "test_id": "test_252",
+    "operation": "rotate_right",
+    "array_size": 2804,
+    "seed": 81679,
+    "expected_checksum": 3620060740
+  },
+  {
+    "test_id": "test_326",
+    "operation": "max",
+    "array_size": 2546,
+    "seed": 98760,
+    "expected_checksum": 3877497314
+  },
+  {
+    "test_id": "test_224",
+    "operation": "histogram",
+    "array_size": 1404,
+    "seed": 91918,
+    "expected_checksum": 4221964185
+  },
+  {
+    "test_id": "test_300",
+    "operation": "rotate_right",
+    "array_size": 4588,
+    "seed": 58447,
+    "expected_checksum": 290677388
+  },
+  {
+    "test_id": "test_093",
+    "operation": "binary_search",
+    "array_size": 4081,
+    "seed": 9072,
+    "expected_checksum": 2403832716
+  },
+  {
+    "test_id": "test_143",
+    "operation": "deduplicate",
+    "array_size": 4043,
+    "seed": 28017,
+    "expected_checksum": 4285340538
+  },
+  {
+    "test_id": "test_227",
+    "operation": "reverse",
+    "array_size": 1922,
+    "seed": 26159,
+    "expected_checksum": 3682315276
+  },
+  {
+    "test_id": "test_334",
+    "operation": "merge_sorted",
+    "array_size": 2853,
+    "seed": 87671,
+    "expected_checksum": 3223131184
+  },
+  {
+    "test_id": "test_266",
+    "operation": "dot_product",
+    "array_size": 103,
+    "seed": 39830,
+    "expected_checksum": 2371689742
+  },
+  {
+    "test_id": "test_474",
+    "operation": "max",
+    "array_size": 2287,
+    "seed": 91989,
+    "expected_checksum": 3244222184
+  },
+  {
+    "test_id": "test_090",
+    "operation": "dot_product",
+    "array_size": 2061,
+    "seed": 7593,
+    "expected_checksum": 3155411063
+  },
+  {
+    "test_id": "test_388",
+    "operation": "sum",
+    "array_size": 3908,
+    "seed": 57092,
+    "expected_checksum": 4195259019
+  },
+  {
+    "test_id": "test_496",
+    "operation": "min",
+    "array_size": 1682,
+    "seed": 52228,
+    "expected_checksum": 629978257
+  },
+  {
+    "test_id": "test_420",
+    "operation": "sum",
+    "array_size": 3817,
+    "seed": 35510,
+    "expected_checksum": 629593327
+  },
+  {
+    "test_id": "test_296",
+    "operation": "count_even",
+    "array_size": 4451,
+    "seed": 73260,
+    "expected_checksum": 1191351105
+  },
+  {
+    "test_id": "test_138",
+    "operation": "dot_product",
+    "array_size": 902,
+    "seed": 6631,
+    "expected_checksum": 1852662297
+  },
+  {
+    "test_id": "test_345",
+    "operation": "count_odd",
+    "array_size": 3205,
+    "seed": 42907,
+    "expected_checksum": 3676382409
+  },
+  {
+    "test_id": "test_392",
+    "operation": "count_even",
+    "array_size": 3792,
+    "seed": 31964,
+    "expected_checksum": 2963972251
+  },
+  {
+    "test_id": "test_011",
+    "operation": "rotate_left",
+    "array_size": 1728,
+    "seed": 93851,
+    "expected_checksum": 3010478071
+  },
+  {
+    "test_id": "test_301",
+    "operation": "binary_search",
+    "array_size": 1403,
+    "seed": 97473,
+    "expected_checksum": 1419984521
+  },
+  {
+    "test_id": "test_295",
+    "operation": "min",
+    "array_size": 3906,
+    "seed": 87501,
+    "expected_checksum": 2913079268
+  },
+  {
+    "test_id": "test_346",
+    "operation": "dot_product",
+    "array_size": 1833,
+    "seed": 59599,
+    "expected_checksum": 4223791953
+  },
+  {
+    "test_id": "test_118",
+    "operation": "max",
+    "array_size": 4517,
+    "seed": 17343,
+    "expected_checksum": 3028575654
+  },
+  {
+    "test_id": "test_047",
+    "operation": "deduplicate",
+    "array_size": 2684,
+    "seed": 52582,
+    "expected_checksum": 3823507501
+  },
+  {
+    "test_id": "test_014",
+    "operation": "merge_sorted",
+    "array_size": 4927,
+    "seed": 36464,
+    "expected_checksum": 209804887
+  },
+  {
+    "test_id": "test_129",
+    "operation": "sort_asc",
+    "array_size": 3398,
+    "seed": 95449,
+    "expected_checksum": 3513290068
+  },
+  {
+    "test_id": "test_310",
+    "operation": "max",
+    "array_size": 2325,
+    "seed": 44021,
+    "expected_checksum": 1892446807
+  },
+  {
+    "test_id": "test_166",
+    "operation": "max",
+    "array_size": 4970,
+    "seed": 5210,
+    "expected_checksum": 896260108
+  },
+  {
+    "test_id": "test_377",
+    "operation": "count_odd",
+    "array_size": 4244,
+    "seed": 84875,
+    "expected_checksum": 1900010412
+  },
+  {
+    "test_id": "test_222",
+    "operation": "merge_sorted",
+    "array_size": 2821,
+    "seed": 53965,
+    "expected_checksum": 820796330
+  },
+  {
+    "test_id": "test_021",
+    "operation": "prefix_sum",
+    "array_size": 3212,
+    "seed": 12677,
+    "expected_checksum": 3992753201
+  },
+  {
+    "test_id": "test_307",
+    "operation": "reverse",
+    "array_size": 2059,
+    "seed": 35993,
+    "expected_checksum": 3022687574
+  },
+  {
+    "test_id": "test_493",
+    "operation": "merge_sorted",
+    "array_size": 3006,
+    "seed": 33863,
+    "expected_checksum": 3816849829
+  },
+  {
+    "test_id": "test_434",
+    "operation": "merge_sorted",
+    "array_size": 3988,
+    "seed": 58992,
+    "expected_checksum": 1059527492
+  },
+  {
+    "test_id": "test_253",
+    "operation": "binary_search",
+    "array_size": 2671,
+    "seed": 86952,
+    "expected_checksum": 174301107
+  },
+  {
+    "test_id": "test_277",
+    "operation": "prefix_sum",
+    "array_size": 2024,
+    "seed": 88185,
+    "expected_checksum": 3766977037
+  },
+  {
+    "test_id": "test_257",
+    "operation": "sort_asc",
+    "array_size": 3445,
+    "seed": 42754,
+    "expected_checksum": 134901353
+  },
+  {
+    "test_id": "test_140",
+    "operation": "rotate_right",
+    "array_size": 864,
+    "seed": 98772,
+    "expected_checksum": 1931767099
+  },
+  {
+    "test_id": "test_207",
+    "operation": "deduplicate",
+    "array_size": 1321,
+    "seed": 71512,
+    "expected_checksum": 1856119312
+  },
+  {
+    "test_id": "test_359",
+    "operation": "min",
+    "array_size": 1134,
+    "seed": 62071,
+    "expected_checksum": 3374630356
+  },
+  {
+    "test_id": "test_156",
+    "operation": "rotate_right",
+    "array_size": 510,
+    "seed": 76570,
+    "expected_checksum": 3498116842
+  },
+  {
+    "test_id": "test_476",
+    "operation": "reverse",
+    "array_size": 260,
+    "seed": 75457,
+    "expected_checksum": 2727950511
+  },
+  {
+    "test_id": "test_240",
+    "operation": "histogram",
+    "array_size": 413,
+    "seed": 14209,
+    "expected_checksum": 1469424598
+  },
+  {
+    "test_id": "test_064",
+    "operation": "histogram",
+    "array_size": 1410,
+    "seed": 89193,
+    "expected_checksum": 3343835049
+  },
+  {
+    "test_id": "test_225",
+    "operation": "sort_asc",
+    "array_size": 985,
+    "seed": 50141,
+    "expected_checksum": 3053695376
+  },
+  {
+    "test_id": "test_470",
+    "operation": "rotate_left",
+    "array_size": 3065,
+    "seed": 28747,
+    "expected_checksum": 441160281
+  },
+  {
+    "test_id": "test_500",
+    "operation": "binary_search",
+    "array_size": 4005,
+    "seed": 65910,
+    "expected_checksum": 3739037411
+  },
+  {
+    "test_id": "test_423",
+    "operation": "min",
+    "array_size": 1677,
+    "seed": 41360,
+    "expected_checksum": 4206571048
+  },
+  {
+    "test_id": "test_384",
+    "operation": "histogram",
+    "array_size": 1542,
+    "seed": 96181,
+    "expected_checksum": 3984112616
+  },
+  {
+    "test_id": "test_475",
+    "operation": "count_even",
+    "array_size": 4451,
+    "seed": 73260,
+    "expected_checksum": 1191351105
+  },
+  {
+    "test_id": "test_158",
+    "operation": "merge_sorted",
+    "array_size": 4450,
+    "seed": 20636,
+    "expected_checksum": 4256515248
+  },
+  {
+    "test_id": "test_459",
+    "operation": "prefix_sum",
+    "array_size": 2269,
+    "seed": 18302,
+    "expected_checksum": 196164183
+  },
+  {
+    "test_id": "test_085",
+    "operation": "prefix_sum",
+    "array_size": 1423,
+    "seed": 70698,
+    "expected_checksum": 3006195922
+  },
+  {
+    "test_id": "test_498",
+    "operation": "count_odd",
+    "array_size": 4844,
+    "seed": 96435,
+    "expected_checksum": 2415255176
+  },
+  {
+    "test_id": "test_464",
+    "operation": "max",
+    "array_size": 1657,
+    "seed": 33387,
+    "expected_checksum": 4025180308
+  },
+  {
+    "test_id": "test_073",
+    "operation": "count_odd",
+    "array_size": 2285,
+    "seed": 84013,
+    "expected_checksum": 2811305094
+  },
+  {
+    "test_id": "test_424",
+    "operation": "count_even",
+    "array_size": 1079,
+    "seed": 97371,
+    "expected_checksum": 1628350317
+  },
+  {
+    "test_id": "test_137",
+    "operation": "count_odd",
+    "array_size": 3730,
+    "seed": 72133,
+    "expected_checksum": 498695347
+  },
+  {
+    "test_id": "test_077",
+    "operation": "binary_search",
+    "array_size": 126,
+    "seed": 94647,
+    "expected_checksum": 3879884198
+  },
+  {
+    "test_id": "test_332",
+    "operation": "rotate_right",
+    "array_size": 3670,
+    "seed": 63655,
+    "expected_checksum": 4289705572
+  },
+  {
+    "test_id": "test_116",
+    "operation": "sum",
+    "array_size": 2381,
+    "seed": 87685,
+    "expected_checksum": 3776771691
+  },
+  {
+    "test_id": "test_279",
+    "operation": "min",
+    "array_size": 1731,
+    "seed": 19314,
+    "expected_checksum": 1537030286
+  },
+  {
+    "test_id": "test_059",
+    "operation": "rotate_left",
+    "array_size": 3065,
+    "seed": 28747,
+    "expected_checksum": 441160281
+  },
+  {
+    "test_id": "test_218",
+    "operation": "dot_product",
+    "array_size": 1366,
+    "seed": 31030,
+    "expected_checksum": 3024599511
+  },
+  {
+    "test_id": "test_102",
+    "operation": "max",
+    "array_size": 2653,
+    "seed": 52297,
+    "expected_checksum": 2954165991
+  },
+  {
+    "test_id": "test_412",
+    "operation": "rotate_right",
+    "array_size": 3412,
+    "seed": 90674,
+    "expected_checksum": 4221574252
+  },
+  {
+    "test_id": "test_487",
+    "operation": "count_even",
+    "array_size": 3792,
+    "seed": 31964,
+    "expected_checksum": 2963972251
+  },
+  {
+    "test_id": "test_302",
+    "operation": "merge_sorted",
+    "array_size": 3988,
+    "seed": 58992,
+    "expected_checksum": 1059527492
+  },
+  {
+    "test_id": "test_490",
+    "operation": "prefix_sum",
+    "array_size": 3429,
+    "seed": 64039,
+    "expected_checksum": 3885611493
+  },
+  {
+    "test_id": "test_406",
+    "operation": "max",
+    "array_size": 4648,
+    "seed": 99375,
+    "expected_checksum": 1372737614
+  },
+  {
+    "test_id": "test_404",
+    "operation": "sum",
+    "array_size": 2077,
+    "seed": 94382,
+    "expected_checksum": 1121005111
+  },
+  {
+    "test_id": "test_488",
+    "operation": "max",
+    "array_size": 1820,
+    "seed": 89400,
+    "expected_checksum": 2809334037
+  },
+  {
+    "test_id": "test_120",
+    "operation": "count_even",
+    "array_size": 3972,
+    "seed": 31851,
+    "expected_checksum": 1238867568
+  },
+  {
+    "test_id": "test_352",
+    "operation": "histogram",
+    "array_size": 4518,
+    "seed": 6827,
+    "expected_checksum": 2196752777
+  },
+  {
+    "test_id": "test_037",
+    "operation": "prefix_sum",
+    "array_size": 1816,
+    "seed": 87842,
+    "expected_checksum": 259039129
+  },
+  {
+    "test_id": "test_233",
+    "operation": "count_odd",
+    "array_size": 668,
+    "seed": 36586,
+    "expected_checksum": 4239498963
+  },
+  {
+    "test_id": "test_441",
+    "operation": "count_even",
+    "array_size": 1883,
+    "seed": 7666,
+    "expected_checksum": 1201094796
+  },
+  {
+    "test_id": "test_360",
+    "operation": "count_even",
+    "array_size": 1037,
+    "seed": 73921,
+    "expected_checksum": 2137671589
+  },
+  {
+    "test_id": "test_145",
+    "operation": "sort_asc",
+    "array_size": 1448,
+    "seed": 49673,
+    "expected_checksum": 2904915297
+  },
+  {
+    "test_id": "test_362",
+    "operation": "dot_product",
+    "array_size": 2199,
+    "seed": 48352,
+    "expected_checksum": 3647906749
+  },
+  {
+    "test_id": "test_148",
+    "operation": "sum",
+    "array_size": 2436,
+    "seed": 55445,
+    "expected_checksum": 2804868120
+  },
+  {
+    "test_id": "test_119",
+    "operation": "min",
+    "array_size": 4777,
+    "seed": 75526,
+    "expected_checksum": 3315221468
+  },
+  {
+    "test_id": "test_017",
+    "operation": "sort_asc",
+    "array_size": 3562,
+    "seed": 44598,
+    "expected_checksum": 1451151210
+  },
+  {
+    "test_id": "test_150",
+    "operation": "max",
+    "array_size": 4086,
+    "seed": 20290,
+    "expected_checksum": 2253762530
+  },
+  {
+    "test_id": "test_241",
+    "operation": "sort_asc",
+    "array_size": 4987,
+    "seed": 56960,
+    "expected_checksum": 1737634780
+  },
+  {
+    "test_id": "test_305",
+    "operation": "sort_asc",
+    "array_size": 2371,
+    "seed": 68328,
+    "expected_checksum": 2160633513
+  },
+  {
+    "test_id": "test_353",
+    "operation": "sort_asc",
+    "array_size": 2966,
+    "seed": 29390,
+    "expected_checksum": 1109186804
+  },
+  {
+    "test_id": "test_231",
+    "operation": "min",
+    "array_size": 1682,
+    "seed": 52228,
+    "expected_checksum": 629978257
+  },
+  {
+    "test_id": "test_210",
+    "operation": "sort_desc",
+    "array_size": 1313,
+    "seed": 56334,
+    "expected_checksum": 1268008475
+  },
+  {
+    "test_id": "test_002",
+    "operation": "sort_desc",
+    "array_size": 2353,
+    "seed": 32099,
+    "expected_checksum": 442701945
+  },
+  {
+    "test_id": "test_485",
+    "operation": "binary_search",
+    "array_size": 4142,
+    "seed": 11916,
+    "expected_checksum": 1663299110
+  },
+  {
+    "test_id": "test_039",
+    "operation": "min",
+    "array_size": 684,
+    "seed": 79841,
+    "expected_checksum": 3386111968
+  },
+  {
+    "test_id": "test_283",
+    "operation": "rotate_left",
+    "array_size": 3495,
+    "seed": 82545,
+    "expected_checksum": 257405570
+  },
+  {
+    "test_id": "test_089",
+    "operation": "count_odd",
+    "array_size": 3073,
+    "seed": 40307,
+    "expected_checksum": 3033708965
+  },
+  {
+    "test_id": "test_123",
+    "operation": "rotate_left",
+    "array_size": 894,
+    "seed": 86375,
+    "expected_checksum": 148912540
+  },
+  {
+    "test_id": "test_081",
+    "operation": "sort_asc",
+    "array_size": 2544,
+    "seed": 83749,
+    "expected_checksum": 1879684954
+  },
+  {
+    "test_id": "test_042",
+    "operation": "dot_product",
+    "array_size": 3886,
+    "seed": 49736,
+    "expected_checksum": 502742776
+  },
+  {
+    "test_id": "test_339",
+    "operation": "reverse",
+    "array_size": 3327,
+    "seed": 77581,
+    "expected_checksum": 1640722492
+  },
+  {
+    "test_id": "test_136",
+    "operation": "count_even",
+    "array_size": 2146,
+    "seed": 9881,
+    "expected_checksum": 2516934310
+  },
+  {
+    "test_id": "test_109",
+    "operation": "binary_search",
+    "array_size": 1985,
+    "seed": 77129,
+    "expected_checksum": 3083860366
+  },
+  {
+    "test_id": "test_321",
+    "operation": "sort_asc",
+    "array_size": 3541,
+    "seed": 51050,
+    "expected_checksum": 2452012401
+  },
+  {
+    "test_id": "test_107",
+    "operation": "rotate_left",
+    "array_size": 2869,
+    "seed": 2758,
+    "expected_checksum": 3569804997
+  },
+  {
+    "test_id": "test_391",
+    "operation": "min",
+    "array_size": 809,
+    "seed": 36560,
+    "expected_checksum": 388295349
+  },
+  {
+    "test_id": "test_486",
+    "operation": "merge_sorted",
+    "array_size": 3373,
+    "seed": 31980,
+    "expected_checksum": 548200756
+  },
+  {
+    "test_id": "test_051",
+    "operation": "reverse",
+    "array_size": 4189,
+    "seed": 51857,
+    "expected_checksum": 525418799
+  },
+  {
+    "test_id": "test_379",
+    "operation": "rotate_left",
+    "array_size": 3541,
+    "seed": 64252,
+    "expected_checksum": 3776679157
+  },
+  {
+    "test_id": "test_492",
+    "operation": "sum",
+    "array_size": 2381,
+    "seed": 87685,
+    "expected_checksum": 3776771691
+  },
+  {
+    "test_id": "test_313",
+    "operation": "count_odd",
+    "array_size": 1335,
+    "seed": 30312,
+    "expected_checksum": 525779153
+  },
+  {
+    "test_id": "test_031",
+    "operation": "deduplicate",
+    "array_size": 1966,
+    "seed": 37931,
+    "expected_checksum": 2552298578
+  },
+  {
+    "test_id": "test_318",
+    "operation": "merge_sorted",
+    "array_size": 2810,
+    "seed": 71122,
+    "expected_checksum": 1618568865
+  },
+  {
+    "test_id": "test_292",
+    "operation": "sum",
+    "array_size": 511,
+    "seed": 73061,
+    "expected_checksum": 1811673679
+  }
+]

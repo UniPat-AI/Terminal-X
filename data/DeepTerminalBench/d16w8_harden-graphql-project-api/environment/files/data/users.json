@@ -1,0 +1,23 @@
+[
+  {
+    "id": "user1",
+    "username": "alice",
+    "password": "alice123",
+    "token": "token-alice-abc123",
+    "role": "admin"
+  },
+  {
+    "id": "user2",
+    "username": "bob",
+    "password": "bob456",
+    "token": "token-bob-def456",
+    "role": "member"
+  },
+  {
+    "id": "user3",
+    "username": "charlie",
+    "password": "charlie789",
+    "token": "token-charlie-ghi789",
+    "role": "member"
+  }
+]

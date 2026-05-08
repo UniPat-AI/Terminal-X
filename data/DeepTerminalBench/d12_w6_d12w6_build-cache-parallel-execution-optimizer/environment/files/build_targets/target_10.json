@@ -1,0 +1,9 @@
+{
+  "name": "target_10",
+  "type": "module",
+  "sources": [
+    "source_files/module_5/api_1.py",
+    "source_files/module_5/api_2.py"
+  ],
+  "dependencies": ["target_02", "target_04"]
+}

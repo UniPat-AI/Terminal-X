@@ -1,0 +1,65 @@
+{
+  "service": "data-processor",
+  "metrics": [
+    {
+      "name": "records_processed",
+      "type": "counter",
+      "labels": {"pipeline": "ingest"},
+      "samples": [
+        {"timestamp": 1700000100, "value": 1000},
+        {"timestamp": 1700000200, "value": 2500},
+        {"timestamp": 1700000300, "value": 4200},
+        {"timestamp": 1700000400, "value": 800},
+        {"timestamp": 1700000500, "value": 2100}
+      ]
+    },
+    {
+      "name": "records_processed",
+      "type": "counter",
+      "labels": {"pipeline": "transform"},
+      "samples": [
+        {"timestamp": 1700000100, "value": 500},
+        {"timestamp": 1700000200, "value": 1200},
+        {"timestamp": 1700000300, "value": 1800},
+        {"timestamp": 1700000400, "value": 2400},
+        {"timestamp": 1700000500, "value": 3000}
+      ]
+    },
+    {
+      "name": "batch_size",
+      "type": "gauge",
+      "labels": {},
+      "samples": [
+        {"timestamp": 1700000100, "value": 100},
+        {"timestamp": 1700000200, "value": 100},
+        {"timestamp": 1700000300, "value": 100},
+        {"timestamp": 1700000400, "value": 100},
+        {"timestamp": 1700000500, "value": 100}
+      ]
+    },
+    {
+      "name": "processing_time_ms",
+      "type": "histogram",
+      "labels": {"stage": "parse"},
+      "samples": [
+        {"timestamp": 1700000100, "value": 3.1},
+        {"timestamp": 1700000200, "value": 55.0},
+        {"timestamp": 1700000300, "value": 12.7},
+        {"timestamp": 1700000400, "value": 280.0},
+        {"timestamp": 1700000500, "value": 8.5}
+      ]
+    },
+    {
+      "name": "disk_usage_percent",
+      "type": "gauge",
+      "labels": {},
+      "samples": [
+        {"timestamp": 1700000100, "value": 72.5},
+        {"timestamp": 1700000200, "value": 73.1},
+        {"timestamp": 1700000300, "value": 74.8},
+        {"timestamp": 1700000400, "value": 76.2},
+        {"timestamp": 1700000500, "value": 78.0}
+      ]
+    }
+  ]
+}

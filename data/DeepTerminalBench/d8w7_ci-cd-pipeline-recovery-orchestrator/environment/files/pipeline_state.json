@@ -1,0 +1,132 @@
+[
+  {
+    "id": "build",
+    "name": "Build Application",
+    "status": "success",
+    "depends_on": [],
+    "artifacts": ["artifacts/build/app.tar.gz", "artifacts/build/manifest.json"],
+    "rollback_command": "rm -rf /app/artifacts/build",
+    "retry_policy": {"max_retries": 2, "backoff_seconds": [5, 15]},
+    "checksum": "ff63d29dc0e6df7f04555fad91571d1d5718cb78ed52dd4970c802248134faf6"
+  },
+  {
+    "id": "unit_tests",
+    "name": "Run Unit Tests",
+    "status": "success",
+    "depends_on": ["build"],
+    "artifacts": ["artifacts/tests/report.xml"],
+    "rollback_command": "rm -f /app/artifacts/tests/report.xml",
+    "retry_policy": {"max_retries": 3, "backoff_seconds": [5, 10, 30]},
+    "checksum": "b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3"
+  },
+  {
+    "id": "integration_tests",
+    "name": "Run Integration Tests",
+    "status": "failed",
+    "depends_on": ["build", "unit_tests"],
+    "artifacts": ["artifacts/integration/results.json"],
+    "rollback_command": "echo 'rolling back integration tests' && rm -f /app/artifacts/integration/results.json",
+    "retry_policy": {"max_retries": 2, "backoff_seconds": [10, 30]},
+    "partial_progress": 0.6
+  },
+  {
+    "id": "security_scan",
+    "name": "Security Vulnerability Scan",
+    "status": "running",
+    "depends_on": ["build"],
+    "artifacts": ["artifacts/security/scan_report.html"],
+    "rollback_command": "echo 'cancelling security scan' && rm -f /app/artifacts/security/scan_report.html",
+    "retry_policy": {"max_retries": 1, "backoff_seconds": [20]},
+    "partial_progress": 0.3
+  },
+  {
+    "id": "docker_build",
+    "name": "Build Docker Image",
+    "status": "failed",
+    "depends_on": ["build", "unit_tests", "integration_tests"],
+    "artifacts": ["artifacts/docker/image_digest.txt"],
+    "rollback_command": "",
+    "retry_policy": {"max_retries": 3, "backoff_seconds": [10, 20, 60]}
+  },
+  {
+    "id": "staging_deploy",
+    "name": "Deploy to Staging",
+    "status": "pending",
+    "depends_on": ["docker_build", "security_scan"],
+    "artifacts": ["artifacts/staging/deploy_receipt.json"],
+    "rollback_command": "echo 'rolling back staging deploy'",
+    "retry_policy": {"max_retries": 2, "backoff_seconds": [30, 60]}
+  },
+  {
+    "id": "smoke_tests",
+    "name": "Run Smoke Tests on Staging",
+    "status": "pending",
+    "depends_on": ["staging_deploy"],
+    "artifacts": ["artifacts/smoke/results.json"],
+    "rollback_command": "echo 'cleaning smoke test artifacts'",
+    "retry_policy": {"max_retries": 1, "backoff_seconds": [15]}
+  },
+  {
+    "id": "perf_tests",
+    "name": "Performance Benchmarks",
+    "status": "running",
+    "depends_on": ["staging_deploy"],
+    "artifacts": ["artifacts/perf/benchmark.csv"],
+    "rollback_command": "echo 'cancelling perf tests' && rm -f /app/artifacts/perf/benchmark.csv",
+    "retry_policy": {"max_retries": 2, "backoff_seconds": [30, 60]}
+  },
+  {
+    "id": "approval_gate",
+    "name": "Manual Approval Gate",
+    "status": "pending",
+    "depends_on": ["smoke_tests", "perf_tests"],
+    "artifacts": [],
+    "rollback_command": "echo 'resetting approval gate'",
+    "retry_policy": {"max_retries": 0, "backoff_seconds": []}
+  },
+  {
+    "id": "prod_deploy",
+    "name": "Deploy to Production",
+    "status": "pending",
+    "depends_on": ["approval_gate"],
+    "artifacts": ["artifacts/prod/deploy_receipt.json"],
+    "rollback_command": "echo 'rolling back production deploy'",
+    "retry_policy": {"max_retries": 1, "backoff_seconds": [60]}
+  },
+  {
+    "id": "canary_check",
+    "name": "Canary Health Check",
+    "status": "pending",
+    "depends_on": ["prod_deploy"],
+    "artifacts": ["artifacts/canary/health_report.json"],
+    "rollback_command": "echo 'stopping canary'",
+    "retry_policy": {"max_retries": 3, "backoff_seconds": [10, 20, 40, 80]}
+  },
+  {
+    "id": "cycle_stage_a",
+    "name": "Cyclic Stage A",
+    "status": "failed",
+    "depends_on": ["cycle_stage_b"],
+    "artifacts": ["artifacts/cycle/a.txt"],
+    "rollback_command": "echo 'rollback cycle A'",
+    "retry_policy": {"max_retries": 1, "backoff_seconds": [5]}
+  },
+  {
+    "id": "cycle_stage_b",
+    "name": "Cyclic Stage B",
+    "status": "failed",
+    "depends_on": ["cycle_stage_a"],
+    "artifacts": ["artifacts/cycle/b.txt"],
+    "rollback_command": "echo 'rollback cycle B'",
+    "retry_policy": {"max_retries": 1, "backoff_seconds": [5]}
+  },
+  {
+    "id": "orphan_ref",
+    "name": "Orphan Reference Stage",
+    "status": "pending",
+    "depends_on": ["nonexistent_stage_xyz"],
+    "artifacts": [],
+    "rollback_command": "echo 'rollback orphan ref'",
+    "retry_policy": {"max_retries": 1, "backoff_seconds": [10]}
+  }
+]

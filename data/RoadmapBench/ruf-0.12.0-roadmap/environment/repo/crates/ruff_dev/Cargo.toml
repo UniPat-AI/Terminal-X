@@ -1,0 +1,59 @@
+[package]
+name = "ruff_dev"
+version = "0.0.0"
+publish = false
+authors = { workspace = true }
+edition = { workspace = true }
+rust-version = { workspace = true }
+homepage = { workspace = true }
+documentation = { workspace = true }
+repository = { workspace = true }
+license = { workspace = true }
+
+[dependencies]
+ty = { workspace = true }
+ty_project = { workspace = true, features = ["schemars"] }
+ruff = { workspace = true }
+ruff_formatter = { workspace = true }
+ruff_linter = { workspace = true, features = ["schemars"] }
+ruff_notebook = { workspace = true }
+ruff_options_metadata = { workspace = true }
+ruff_python_ast = { workspace = true }
+ruff_python_codegen = { workspace = true }
+ruff_python_formatter = { workspace = true }
+ruff_python_parser = { workspace = true }
+ruff_python_trivia = { workspace = true }
+ruff_workspace = { workspace = true, features = ["schemars"] }
+
+anyhow = { workspace = true }
+clap = { workspace = true, features = ["wrap_help"] }
+ignore = { workspace = true }
+imara-diff = { workspace = true }
+indicatif = { workspace = true }
+itertools = { workspace = true }
+libcst = { workspace = true }
+markdown = { version = "1.0.0" }
+pretty_assertions = { workspace = true }
+rayon = { workspace = true }
+regex = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+similar = { workspace = true }
+strum = { workspace = true }
+tempfile = { workspace = true }
+toml = { workspace = true, features = ["parse"] }
+tracing = { workspace = true }
+tracing-indicatif = { workspace = true }
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+url = { workspace = true }
+
+[dev-dependencies]
+indoc = { workspace = true }
+
+[features]
+# Turn off rayon for profiling
+singlethreaded = []
+
+[lints]
+workspace = true

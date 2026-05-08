@@ -1,0 +1,3 @@
+[2026-02-05 00:01:00] INFO: Starting backup job full_20260205_000000 for service media-assets
+[2026-02-05 00:01:00] INFO: Backup type: full
+[2026-02-05 00:50:00] INFO: Backup job full_20260205_000000 completed. Duration: 2940s. Size: 11264MB.

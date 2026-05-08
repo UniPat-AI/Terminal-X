@@ -1,0 +1,9 @@
+{
+  "input_file": "batch_002.csv",
+  "status": "partial",
+  "last_processed_line": 3,
+  "records_processed": 3,
+  "valid_records": 2,
+  "invalid_records": 1,
+  "updated_at": "2026-03-09T09:12:00"
+}

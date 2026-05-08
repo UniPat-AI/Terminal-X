@@ -1,0 +1,37 @@
+policies:
+  db-primary:
+    full_retention_days: 30
+    incremental_retention_days: 7
+    min_full_backups: 2
+    max_chain_length: 7
+  db-replica:
+    full_retention_days: 14
+    incremental_retention_days: 3
+    min_full_backups: 2
+    max_chain_length: 5
+  app-data:
+    full_retention_days: 30
+    incremental_retention_days: 7
+    min_full_backups: 2
+    max_chain_length: 6
+  config-store:
+    full_retention_days: 30
+    incremental_retention_days: 14
+    min_full_backups: 2
+    max_chain_length: 10
+  media-assets:
+    full_retention_days: 30
+    incremental_retention_days: 14
+    min_full_backups: 3
+    max_chain_length: 5
+  audit-logs:
+    full_retention_days: 90
+    incremental_retention_days: 30
+    min_full_backups: 3
+    max_chain_length: 10
+
+global:
+  max_total_storage_bytes: 107374182400
+  alert_threshold_pct: 80
+  require_checksum_verification: true
+  reference_date: "2026-02-28"

@@ -1,0 +1,16 @@
+[metadata]
+task_id = "d6w6_wal-compaction-checkpoint-optimizer"
+name = "WAL Compaction & Checkpoint Optimization Analyzer"
+difficulty = "medium-hard"
+tags = ["database", "storage", "performance", "wal", "optimization"]
+
+[verifier]
+timeout_sec = 120
+entrypoint = "/bin/bash /tests/test.sh"
+
+[agent]
+timeout_sec = 1800
+entrypoint = "/bin/bash /solution/solve.sh"
+
+[environment]
+dockerfile = "environment/Dockerfile"

@@ -1,0 +1,14 @@
+{
+  "queries": [
+    {"id": "q1", "type": "boolean", "expression": "machine AND learning"},
+    {"id": "q2", "type": "boolean", "expression": "python OR java"},
+    {"id": "q3", "type": "boolean", "expression": "data AND NOT noise"},
+    {"id": "q4", "type": "tfidf", "terms": ["algorithm", "graph", "search"]},
+    {"id": "q5", "type": "boolean", "expression": "(neural AND network) OR deep"},
+    {"id": "q6", "type": "tfidf", "terms": ["cluster", "similarity"]},
+    {"id": "q7", "type": "boolean", "expression": "encryption OR authentication"},
+    {"id": "q8", "type": "tfidf", "terms": ["database", "query", "index"]},
+    {"id": "q9", "type": "boolean", "expression": "container AND (docker OR kubernetes)"},
+    {"id": "q10", "type": "boolean", "expression": "NOT security"}
+  ]
+}

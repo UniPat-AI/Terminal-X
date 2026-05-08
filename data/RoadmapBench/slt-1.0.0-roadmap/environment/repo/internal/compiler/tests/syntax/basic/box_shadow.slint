@@ -1,0 +1,18 @@
+// Copyright © SixtyFPS GmbH <info@slint-ui.com>
+// SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-Slint-commercial
+
+Foo := Rectangle {
+    drop-shadow-color: red;
+}
+
+export SuperSimple := Window {
+    drop-shadow-color: #00000080;
+//                    ^warning{The drop-shadow-color property cannot be used on the root element, the shadow will not be visible}
+
+    Text {
+        drop-shadow-color: black;
+//                        ^error{The drop-shadow-color property is only supported on Rectangle elements right now}
+    }
+
+    Foo {}
+}

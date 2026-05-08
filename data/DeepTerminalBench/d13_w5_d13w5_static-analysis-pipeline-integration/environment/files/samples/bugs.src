@@ -1,0 +1,31 @@
+// bugs.src - Program with multiple detectable issues
+// Tests: uninitialized variable, dead store, unreachable code, unused variables
+
+fn buggy(x: int) -> int {
+    let a = 10;
+    a = 20;
+    a = 30;
+    let b = x + 1;
+    return b;
+    let after_return = 999;
+    print(after_return);
+}
+
+fn another_bug(flag: bool) -> int {
+    let result = 0;
+    let unused_var = 42;
+    let also_unused = 100;
+    if flag {
+        result = 1;
+    } else {
+        result = 2;
+    }
+    return result;
+}
+
+fn constant_bug() -> int {
+    let x = 5;
+    let y = 10;
+    let z = x + y;
+    return z;
+}

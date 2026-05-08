@@ -1,0 +1,15 @@
+[package]
+name = libbase
+version = 1.0.0
+type = library
+
+[deps]
+
+[build]
+command = make
+test_command = make test
+output = build/libbase.a
+
+[meta]
+description = Core utility functions used across the monorepo
+tags = core,utils,foundation

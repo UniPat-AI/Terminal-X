@@ -1,0 +1,6 @@
+{
+  "description": "Deadlock test - try cooling when temp is below target",
+  "machine": "thermostat",
+  "events": ["power_on", "set_cool", "target_reached"],
+  "context": {"temp_below_target": true, "temp_above_target": false}
+}

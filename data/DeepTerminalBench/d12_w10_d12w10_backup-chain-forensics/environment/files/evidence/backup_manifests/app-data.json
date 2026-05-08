@@ -1,0 +1,70 @@
+{
+  "service": "app-data",
+  "backup_type": "incremental",
+  "base_backup": "full_20260219_000000",
+  "chain": [
+    {
+      "backup_id": "full_20260219_000000",
+      "type": "full",
+      "timestamp": "2026-02-19T00:00:00Z",
+      "size_bytes": 2147483648,
+      "checksum_sha256": "aa11bb22cc33dd44ee55ff66aa77bb88cc99dd00ee11ff22aa33bb44cc55dd66",
+      "parent_id": null,
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260220_000000",
+      "type": "incremental",
+      "timestamp": "2026-02-20T00:00:00Z",
+      "size_bytes": 52428800,
+      "checksum_sha256": "bb22cc33dd44ee55ff66aa77bb88cc99dd00ee11ff22aa33bb44cc55dd66ee77",
+      "parent_id": "full_20260219_000000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260221_000000",
+      "type": "incremental",
+      "timestamp": "2026-02-21T00:00:00Z",
+      "size_bytes": 62914560,
+      "checksum_sha256": "cc33dd44ee55ff66aa77bb88cc99dd00ee11ff22aa33bb44cc55dd66ee77ff88",
+      "parent_id": "incr_20260220_000000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260223_000000",
+      "type": "incremental",
+      "timestamp": "2026-02-23T00:00:00Z",
+      "size_bytes": 41943040,
+      "checksum_sha256": "dd44ee55ff66aa77bb88cc99dd00ee11ff22aa33bb44cc55dd66ee77ff889900",
+      "parent_id": "incr_20260222_120000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260224_000000",
+      "type": "incremental",
+      "timestamp": "2026-02-24T00:00:00Z",
+      "size_bytes": 47185920,
+      "checksum_sha256": "ee55ff66aa77bb88cc99dd00ee11ff22aa33bb44cc55dd66ee77ff8899001122",
+      "parent_id": "incr_20260223_000000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "full_20260226_000000",
+      "type": "full",
+      "timestamp": "2026-02-26T00:00:00Z",
+      "size_bytes": 2254857830,
+      "checksum_sha256": "ff66aa77bb88cc99dd00ee11ff22aa33bb44cc55dd66ee77ff88990011223344",
+      "parent_id": null,
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260227_000000",
+      "type": "incremental",
+      "timestamp": "2026-02-27T00:00:00Z",
+      "size_bytes": 55574528,
+      "checksum_sha256": "0011223344556677889900aabbccddeeff0011223344556677889900aabbccdd",
+      "parent_id": "full_20260226_000000",
+      "status": "valid"
+    }
+  ]
+}

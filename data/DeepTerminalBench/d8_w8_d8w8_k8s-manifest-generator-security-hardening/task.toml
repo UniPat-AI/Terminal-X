@@ -1,0 +1,15 @@
+[metadata]
+name = "d8w8_k8s-manifest-generator-security-hardening"
+difficulty = "hard"
+tags = ["security", "kubernetes", "yaml", "devops"]
+
+[verifier]
+timeout_sec = 300
+type = "custom"
+
+[agent]
+model = "claude-sonnet"
+time_limit_sec = 1800
+
+[environment]
+dockerfile = "environment/Dockerfile"

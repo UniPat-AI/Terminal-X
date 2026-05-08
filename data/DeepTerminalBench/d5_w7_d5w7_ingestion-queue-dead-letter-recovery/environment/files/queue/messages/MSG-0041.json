@@ -1,0 +1,13 @@
+{
+  "event_id": "evt-0041",
+  "event_type": "user_action",
+  "event_timestamp": "2025-01-15T09:40:00Z",
+  "priority": 2,
+  "source_system": "web_frontend",
+  "data": {
+    "user": "alice",
+    "action": "checkout",
+    "cart_id": "cart-889",
+    "parent_event": "evt-0003"
+  }
+}

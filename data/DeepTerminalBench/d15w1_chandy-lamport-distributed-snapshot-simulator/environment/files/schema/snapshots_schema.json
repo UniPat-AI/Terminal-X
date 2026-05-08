@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Snapshots Output",
+  "description": "Array of snapshot objects from the Chandy-Lamport algorithm",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["snapshot_id", "initiator", "process_states", "channel_states", "is_complete", "is_consistent", "completion_event_seq", "global_virtual_time"],
+    "properties": {
+      "snapshot_id": {"type": "string"},
+      "initiator": {"type": "string"},
+      "process_states": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "required": ["balance", "lamport_clock"],
+          "properties": {
+            "balance": {"type": "integer"},
+            "lamport_clock": {"type": "integer"}
+          }
+        }
+      },
+      "channel_states": {
+        "type": "object",
+        "description": "Keys are 'src->dst' format, values are arrays of message objects",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["msg_id", "amount", "sender_clock"],
+            "properties": {
+              "msg_id": {"type": "string"},
+              "amount": {"type": "integer"},
+              "sender_clock": {"type": "integer"}
+            }
+          }
+        }
+      },
+      "is_complete": {"type": "boolean", "description": "false if any process was crashed and couldn't participate"},
+      "is_consistent": {"type": "boolean", "description": "only meaningful when is_complete is true; false when is_complete is false"},
+      "completion_event_seq": {"type": "integer", "description": "sequence number of completing event, or -1 if incomplete"},
+      "global_virtual_time": {"type": "integer", "description": "minimum Lamport clock across process states, or -1 if incomplete"}
+    }
+  }
+}

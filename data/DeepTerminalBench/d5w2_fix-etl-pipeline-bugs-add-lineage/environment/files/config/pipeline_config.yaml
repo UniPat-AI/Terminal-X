@@ -1,0 +1,19 @@
+pipeline:
+  batch_size: 1000
+  encoding_confidence_threshold: 0.7
+  null_ratio_threshold: 0.1
+  strip_whitespace_fields:
+    - name
+    - city
+    - address
+
+validation:
+  unique_fields:
+    - email
+    - customer_id
+  case_insensitive_unique_fields:
+    - email
+  required_fields:
+    - customer_id
+    - name
+    - email

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Widget",
+    "price": 9.99,
+    "in_stock": true,
+    "description": "A basic widget"
+  },
+  {
+    "id": 2,
+    "name": "Gadget",
+    "price": 24.50,
+    "in_stock": false
+  },
+  {
+    "id": -1,
+    "name": "",
+    "price": -5.0,
+    "in_stock": "yes"
+  },
+  {
+    "name": "NoID",
+    "price": 10.0,
+    "in_stock": true
+  }
+]

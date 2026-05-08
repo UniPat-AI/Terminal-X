@@ -1,0 +1,50 @@
+states = ["locked", "unlocked", "alarmed", "disabled"]
+initial_state = "locked"
+terminal_states = ["disabled"]
+
+[[transitions]]
+from = "locked"
+event = "correct_code"
+to = "unlocked"
+action = "open_door"
+
+[[transitions]]
+from = "locked"
+event = "wrong_code"
+to = "locked"
+action = "increment_attempts"
+guard = "attempts<3"
+priority = 1
+
+[[transitions]]
+from = "locked"
+event = "wrong_code"
+to = "alarmed"
+action = "trigger_alarm"
+guard = "attempts>=3"
+priority = 0
+
+[[transitions]]
+from = "unlocked"
+event = "close"
+to = "locked"
+action = "lock_door"
+
+[[transitions]]
+from = "unlocked"
+event = "timeout"
+to = "locked"
+action = "auto_lock"
+
+[[transitions]]
+from = "alarmed"
+event = "reset"
+to = "locked"
+action = "clear_alarm"
+guard = "has_master_key"
+
+[[transitions]]
+from = "alarmed"
+event = "disable"
+to = "disabled"
+action = "shutdown"

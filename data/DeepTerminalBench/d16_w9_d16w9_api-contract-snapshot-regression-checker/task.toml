@@ -1,0 +1,16 @@
+[metadata]
+name = "d16w9_api-contract-snapshot-regression-checker"
+difficulty = "hard"
+tags = ["api", "determinism", "reproducibility", "json", "regression-testing", "contract-testing"]
+timeout_sec = 600
+
+[verifier]
+type = "script"
+script = "tests/test.sh"
+
+[agent]
+model = "claude-sonnet-4-20250514"
+max_tokens = 16384
+
+[environment]
+dockerfile = "environment/Dockerfile"

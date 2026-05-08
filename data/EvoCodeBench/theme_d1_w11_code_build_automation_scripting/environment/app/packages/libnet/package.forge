@@ -1,0 +1,16 @@
+[package]
+name = libnet
+version = 1.1.0
+type = library
+
+[deps]
+deps = libbase
+
+[build]
+command = make
+test_command = make test
+output = build/libnet.a
+
+[meta]
+description = Network protocol helpers and socket utilities
+tags = network,protocol,io

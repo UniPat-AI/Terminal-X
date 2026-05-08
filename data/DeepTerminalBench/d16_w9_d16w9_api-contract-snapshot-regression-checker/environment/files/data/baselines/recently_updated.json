@@ -1,0 +1,54 @@
+{
+  "count": 8,
+  "products": [
+    {
+      "id": 4,
+      "name": "Monitor Stand",
+      "sku": "MS-004",
+      "updated_at": "2024-07-01T11:00:00"
+    },
+    {
+      "id": 5,
+      "name": "Webcam HD",
+      "sku": "WC-005",
+      "updated_at": "2024-08-10T10:00:00"
+    },
+    {
+      "id": 8,
+      "name": "Wireless Charger",
+      "sku": "WC-008",
+      "updated_at": "2024-07-25T14:10:00"
+    },
+    {
+      "id": 10,
+      "name": "Noise Cancelling Headphones",
+      "sku": "NC-010",
+      "updated_at": "2024-08-01T12:00:00"
+    },
+    {
+      "id": 11,
+      "name": "Ergonomic Chair",
+      "sku": "EC-011",
+      "updated_at": "2024-09-01T09:15:00"
+    },
+    {
+      "id": 13,
+      "name": "USB Microphone",
+      "sku": "UM-013",
+      "updated_at": "2024-08-15T16:30:00"
+    },
+    {
+      "id": 14,
+      "name": "Standing Desk Converter",
+      "sku": "SD-014",
+      "updated_at": "2024-09-10T10:00:00"
+    },
+    {
+      "id": 15,
+      "name": "Bluetooth Speaker",
+      "sku": "BS-015",
+      "updated_at": "2024-07-30T13:45:00"
+    }
+  ],
+  "since": "2024-07-01T00:00:00"
+}

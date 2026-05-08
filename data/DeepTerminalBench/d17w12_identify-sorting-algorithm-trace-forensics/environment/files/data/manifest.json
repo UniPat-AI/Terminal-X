@@ -1,0 +1,7 @@
+{
+  "trace_1": "bubble_sort",
+  "trace_2": "selection_sort",
+  "trace_3": "insertion_sort",
+  "trace_4": "quicksort_lomuto",
+  "trace_5": "merge_sort_bottomup"
+}

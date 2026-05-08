@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "ktx-0.9.0-roadmap"
+description = "Implement streaming middleware framework, multi-service registration, alias method load balancer, server timeout middleware, and utility API extensions"
+category    = "software_engineering"
+difficulty  = "medium"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__ktx-0.9.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

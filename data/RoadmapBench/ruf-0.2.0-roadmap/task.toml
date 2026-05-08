@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "ruf-0.2.0-roadmap"
+description = "Extend rule lifecycle with deprecation/removal states, modernize output format, enhance rule selector API, and remap rule codes across linter namespaces"
+category    = "software_engineering"
+difficulty  = "hard"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__ruf-0.2.0-roadmap"
+build_timeout_sec = 1200
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

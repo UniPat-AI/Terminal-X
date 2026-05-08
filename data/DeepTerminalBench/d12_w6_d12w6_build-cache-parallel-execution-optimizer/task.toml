@@ -1,0 +1,19 @@
+version = "1.0"
+
+[metadata]
+name = "d12w6_build-cache-parallel-execution-optimizer"
+version = "1.0.0"
+category = "automation"
+difficulty = "hard"
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory = "4G"
+storage = "10G"

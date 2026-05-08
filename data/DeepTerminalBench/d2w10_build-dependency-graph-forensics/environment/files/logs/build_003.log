@@ -1,0 +1,77 @@
+[2025-01-16 09:10:00] === Build started: parallel rebuild with -j4 ===
+[2025-01-16 09:10:01] make[1]: Entering directory '/app/project'
+[2025-01-16 09:10:02] make[2]: Entering directory '/app/project/core'
+[2025-01-16 09:10:02] make[2]: Entering directory '/app/project/config'
+[2025-01-16 09:10:03] gcc -c -Wall -O2 src/init.c -o obj/init.o
+[2025-01-16 09:10:03] gcc -c -I../core/include -Wall -O2 src/parser.c -o obj/parser.o
+[2025-01-16 09:10:04] gcc -c -Wall -O2 src/memory.c -o obj/memory.o
+[2025-01-16 09:10:04] gcc -c -I../core/include -Wall -O2 src/loader.c -o obj/loader.o
+[2025-01-16 09:10:05] gcc -c -Wall -O2 src/errors.c -o obj/errors.o
+[2025-01-16 09:10:05] ar rcs lib/libconfig.a obj/parser.o obj/loader.o
+[2025-01-16 09:10:06] ar rcs lib/libcore.a obj/init.o obj/memory.o obj/errors.o
+[2025-01-16 09:10:06] make[2]: Leaving directory '/app/project/config'
+[2025-01-16 09:10:07] make[2]: Leaving directory '/app/project/core'
+[2025-01-16 09:10:07] make[2]: Entering directory '/app/project/utils'
+[2025-01-16 09:10:07] make[2]: Entering directory '/app/project/logging_mod'
+[2025-01-16 09:10:08] gcc -c -I../core/include -Wall -O2 src/strings.c -o obj/strings.o
+[2025-01-16 09:10:08] gcc -c -I../core/include -I../config/include -Wall -O2 src/logger.c -o obj/logger.o
+[2025-01-16 09:10:09] gcc -c -I../core/include -Wall -O2 src/collections.c -o obj/collections.o
+[2025-01-16 09:10:09] gcc -c -I../core/include -I../config/include -Wall -O2 src/formatter.c -o obj/formatter.o
+[2025-01-16 09:10:10] gcc -c -I../core/include -Wall -O2 src/hash.c -o obj/hash.o
+[2025-01-16 09:10:10] ar rcs lib/liblogging.a obj/logger.o obj/formatter.o
+[2025-01-16 09:10:11] ar rcs lib/libutils.a obj/strings.o obj/collections.o obj/hash.o
+[2025-01-16 09:10:11] make[2]: Leaving directory '/app/project/logging_mod'
+[2025-01-16 09:10:12] make[2]: Leaving directory '/app/project/utils'
+[2025-01-16 09:10:12] make[2]: Entering directory '/app/project/crypto'
+[2025-01-16 09:10:12] make[2]: Entering directory '/app/project/network'
+[2025-01-16 09:10:12] make[2]: Entering directory '/app/project/storage'
+[2025-01-16 09:10:13] gcc -c -I../core/include -I../utils/include -I../auth/include -Wall -O2 src/cipher.c -o obj/cipher.o
+[2025-01-16 09:10:13] gcc -c -I../core/include -I../utils/include -Wall -O2 src/socket.c -o obj/socket.o
+[2025-01-16 09:10:13] gcc -c -I../core/include -I../config/include -Wall -O2 src/backend.c -o obj/backend.o
+[2025-01-16 09:10:14] gcc -c -I../core/include -I../utils/include -Wall -O2 src/hash_algo.c -o obj/hash_algo.o
+[2025-01-16 09:10:14] gcc -c -I../core/include -I../utils/include -Wall -O2 src/protocol.c -o obj/protocol.o
+[2025-01-16 09:10:14] gcc -c -I../core/include -I../config/include -Wall -O2 src/cache.c -o obj/cache.o
+[2025-01-16 09:10:15] gcc -c -I../core/include -I../utils/include -Wall -O2 src/random.c -o obj/random.o
+[2025-01-16 09:10:15] gcc -c -I../core/include -I../utils/include -Wall -O2 src/dns.c -o obj/dns.o
+[2025-01-16 09:10:15] ar rcs lib/libstorage.a obj/backend.o obj/cache.o
+[2025-01-16 09:10:16] ar rcs lib/libcrypto.a obj/cipher.o obj/hash_algo.o obj/random.o
+[2025-01-16 09:10:16] ar rcs lib/libnetwork.a obj/socket.o obj/protocol.o obj/dns.o
+[2025-01-16 09:10:16] make[2]: Leaving directory '/app/project/storage'
+[2025-01-16 09:10:17] make[2]: Leaving directory '/app/project/crypto'
+[2025-01-16 09:10:17] make[2]: Leaving directory '/app/project/network'
+[2025-01-16 09:10:17] make[2]: Entering directory '/app/project/auth'
+[2025-01-16 09:10:18] gcc -c -I../core/include -I../crypto/include -I../utils/include -Wall -O2 src/tokens.c -o obj/tokens.o
+[2025-01-16 09:10:19] gcc -c -I../core/include -I../crypto/include -I../utils/include -Wall -O2 src/session.c -o obj/session.o
+[2025-01-16 09:10:20] ar rcs lib/libauth.a obj/tokens.o obj/session.o
+[2025-01-16 09:10:21] make[2]: Leaving directory '/app/project/auth'
+[2025-01-16 09:10:21] make[2]: Entering directory '/app/project/api'
+[2025-01-16 09:10:21] make[2]: Entering directory '/app/project/scheduler'
+[2025-01-16 09:10:22] gcc -c -I../core/include -I../auth/include -I../storage/include -I../network/include -Wall -O2 src/routes.c -o obj/routes.o
+[2025-01-16 09:10:22] gcc -c -I../core/include -I../logging_mod/include -I../config/include -Wall -O2 src/worker.c -o obj/worker.o
+[2025-01-16 09:10:23] gcc -c -I../core/include -I../auth/include -I../storage/include -I../network/include -Wall -O2 src/middleware.c -o obj/middleware.o
+[2025-01-16 09:10:23] gcc -c -I../core/include -I../logging_mod/include -I../config/include -Wall -O2 src/queue.c -o obj/queue.o
+[2025-01-16 09:10:24] ar rcs lib/libapi.a obj/routes.o obj/middleware.o
+[2025-01-16 09:10:24] ar rcs lib/libscheduler.a obj/worker.o obj/queue.o
+[2025-01-16 09:10:25] make[2]: Leaving directory '/app/project/api'
+[2025-01-16 09:10:25] make[2]: Leaving directory '/app/project/scheduler'
+[2025-01-16 09:10:25] make[2]: Entering directory '/app/project/plugins'
+[2025-01-16 09:10:25] make[2]: Entering directory '/app/project/legacy_compat'
+[2025-01-16 09:10:26] gcc -c -I../core/include -I../api/include -I../config/include -Wall -O2 src/loader.c -o obj/loader.o
+[2025-01-16 09:10:26] gcc -c -I../core/include -I../utils/include -I../api/include -Wall -O2 src/wrapper.c -o obj/wrapper.o
+[2025-01-16 09:10:27] gcc -c -I../core/include -I../api/include -I../config/include -Wall -O2 src/registry.c -o obj/registry.o
+[2025-01-16 09:10:27] gcc -c -I../core/include -I../utils/include -I../api/include -Wall -O2 src/adapter.c -o obj/adapter.o
+[2025-01-16 09:10:28] ar rcs lib/libplugins.a obj/loader.o obj/registry.o
+[2025-01-16 09:10:28] ar rcs lib/liblegacy_compat.a obj/wrapper.o obj/adapter.o
+[2025-01-16 09:10:29] make[2]: Leaving directory '/app/project/plugins'
+[2025-01-16 09:10:29] make[2]: Leaving directory '/app/project/legacy_compat'
+[2025-01-16 09:10:30] make[1]: Leaving directory '/app/project'
+[2025-01-16 09:10:31] === Build completed successfully ===
+[2025-01-16 09:10:32] Post-build: Continuing library reorganization
+[2025-01-16 09:10:33] Moving libapi.a from api/lib/ to /app/project/lib/shared/libapi.a
+[2025-01-16 09:10:34] Moving libplugins.a from plugins/lib/ to /app/project/lib/shared/libplugins.a
+[2025-01-16 09:10:35] Moving liblegacy_compat.a from legacy_compat/lib/ to /app/project/lib/shared/liblegacy_compat.a
+[2025-01-16 09:10:36] Moving libscheduler.a from scheduler/lib/ to /app/project/lib/shared/libscheduler.a
+[2025-01-16 09:10:37] Moving liblogging.a from logging_mod/lib/ to /app/project/lib/shared/liblogging.a
+[2025-01-16 09:10:38] Moving libutils.a from utils/lib/ to /app/project/lib/shared/libutils.a
+[2025-01-16 09:10:39] Moving libcore.a from core/lib/ to /app/project/lib/shared/libcore.a
+[2025-01-16 09:10:40] Moving libconfig.a from config/lib/ to /app/project/lib/shared/libconfig.a

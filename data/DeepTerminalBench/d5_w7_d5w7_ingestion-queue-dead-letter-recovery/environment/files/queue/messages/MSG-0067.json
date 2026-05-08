@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0067",
+  "event_type": "metric",
+  "event_timestamp": "2025-01-15T11:56:17Z",
+  "priority": 5,
+  "source_system": "web_frontend",
+  "data": {
+    "key": "value_67",
+    "host": "srv-17"
+  }
+}

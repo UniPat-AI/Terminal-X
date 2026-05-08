@@ -1,0 +1,167 @@
+[
+  {
+    "test_id": "rt_001",
+    "service": "db-primary",
+    "backup_id": "full_20260220_000000",
+    "timestamp": "2026-02-27T10:00:00Z",
+    "status": "success",
+    "duration_sec": 1800,
+    "data_verified": true,
+    "error_message": null,
+    "restored_size_bytes": 5368709120
+  },
+  {
+    "test_id": "rt_002",
+    "service": "db-primary",
+    "backup_id": "incr_20260224_000000",
+    "timestamp": "2026-02-27T11:00:00Z",
+    "status": "failed",
+    "duration_sec": 45,
+    "data_verified": false,
+    "error_message": "Missing chain link: parent incr_20260223_000000 not found in backup store",
+    "restored_size_bytes": 0
+  },
+  {
+    "test_id": "rt_003",
+    "service": "db-replica",
+    "backup_id": "full_20260218_000000",
+    "timestamp": "2026-02-27T12:00:00Z",
+    "status": "success",
+    "duration_sec": 1500,
+    "data_verified": true,
+    "error_message": null,
+    "restored_size_bytes": 4294967296
+  },
+  {
+    "test_id": "rt_004",
+    "service": "db-replica",
+    "backup_id": "incr_20260219_000000",
+    "timestamp": "2026-02-27T13:00:00Z",
+    "status": "failed",
+    "duration_sec": 120,
+    "data_verified": false,
+    "error_message": "Checksum verification failed: expected 2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c, got DEADBEEF5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b",
+    "restored_size_bytes": 0
+  },
+  {
+    "test_id": "rt_005",
+    "service": "db-replica",
+    "backup_id": "full_20260225_000000",
+    "timestamp": "2026-02-27T14:00:00Z",
+    "status": "success",
+    "duration_sec": 1600,
+    "data_verified": true,
+    "error_message": null,
+    "restored_size_bytes": 4509715456
+  },
+  {
+    "test_id": "rt_006",
+    "service": "app-data",
+    "backup_id": "full_20260219_000000",
+    "timestamp": "2026-02-27T15:00:00Z",
+    "status": "success",
+    "duration_sec": 900,
+    "data_verified": true,
+    "error_message": null,
+    "restored_size_bytes": 2147483648
+  },
+  {
+    "test_id": "rt_007",
+    "service": "app-data",
+    "backup_id": "incr_20260223_000000",
+    "timestamp": "2026-02-27T16:00:00Z",
+    "status": "partial",
+    "duration_sec": 300,
+    "data_verified": false,
+    "error_message": "Orphaned incremental: parent incr_20260222_120000 does not exist. Partial restore from available chain.",
+    "restored_size_bytes": 1073741824
+  },
+  {
+    "test_id": "rt_008",
+    "service": "app-data",
+    "backup_id": "full_20260226_000000",
+    "timestamp": "2026-02-27T16:30:00Z",
+    "status": "success",
+    "duration_sec": 950,
+    "data_verified": true,
+    "error_message": null,
+    "restored_size_bytes": 2254857830
+  },
+  {
+    "test_id": "rt_009",
+    "service": "config-store",
+    "backup_id": "full_20260220_120000",
+    "timestamp": "2026-02-27T17:00:00Z",
+    "status": "success",
+    "duration_sec": 120,
+    "data_verified": true,
+    "error_message": null,
+    "restored_size_bytes": 536870912
+  },
+  {
+    "test_id": "rt_010",
+    "service": "config-store",
+    "backup_id": "incr_20260224_120000",
+    "timestamp": "2026-02-27T17:30:00Z",
+    "status": "success",
+    "duration_sec": 60,
+    "data_verified": true,
+    "error_message": null,
+    "restored_size_bytes": 548864000
+  },
+  {
+    "test_id": "rt_011",
+    "service": "media-assets",
+    "backup_id": "full_20260205_000000",
+    "timestamp": "2026-02-27T18:00:00Z",
+    "status": "success",
+    "duration_sec": 3200,
+    "data_verified": true,
+    "error_message": null,
+    "restored_size_bytes": 11811160064
+  },
+  {
+    "test_id": "rt_012",
+    "service": "media-assets",
+    "backup_id": "incr_20260226_000000",
+    "timestamp": "2026-02-27T19:00:00Z",
+    "status": "partial",
+    "duration_sec": 1800,
+    "data_verified": false,
+    "error_message": "Data integrity check found 3 corrupted blocks in restored dataset. 98.5% of data restored successfully.",
+    "restored_size_bytes": 928880640
+  },
+  {
+    "test_id": "rt_013",
+    "service": "audit-logs",
+    "backup_id": "full_20260220_060000",
+    "timestamp": "2026-02-27T20:00:00Z",
+    "status": "success",
+    "duration_sec": 600,
+    "data_verified": true,
+    "error_message": null,
+    "restored_size_bytes": 1073741824
+  },
+  {
+    "test_id": "rt_014",
+    "service": "audit-logs",
+    "backup_id": "full_20260225_060000",
+    "timestamp": "2026-02-27T21:00:00Z",
+    "status": "success",
+    "duration_sec": 650,
+    "data_verified": true,
+    "error_message": null,
+    "restored_size_bytes": 1207959552
+  },
+  {
+    "test_id": "rt_015",
+    "service": "app-data",
+    "backup_id": "incr_20260227_000000",
+    "timestamp": "2026-02-27T22:00:00Z",
+    "status": "failed",
+    "duration_sec": 180,
+    "data_verified": false,
+    "error_message": "Checksum mismatch on restored data: backup file appears corrupted post-transfer",
+    "restored_size_bytes": 0
+  }
+]

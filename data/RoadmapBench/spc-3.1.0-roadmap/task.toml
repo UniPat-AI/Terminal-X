@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "spc-3.1.0-roadmap"
+description = "Upgrade from v3.0.9 to v3.1.0: implement span categorizer, predicted annotations training, resizable textcat, NER negative spans, and package README generation"
+category    = "software_engineering"
+difficulty  = "hard"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__spc-3.1.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

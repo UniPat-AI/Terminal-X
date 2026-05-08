@@ -1,0 +1,18 @@
+# Copyright © SixtyFPS GmbH <info@slint.dev>
+# SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0
+
+name: "Check spelling"
+on:
+    #  push:
+    #  pull_request:
+    workflow_dispatch:
+
+jobs:
+    spellcheck:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+            - uses: streetsidesoftware/cspell-action@v7
+              with:
+                  config: "./cspell.json"
+                  strict: false

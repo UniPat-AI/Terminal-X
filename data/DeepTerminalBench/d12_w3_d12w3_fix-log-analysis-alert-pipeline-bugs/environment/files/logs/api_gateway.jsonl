@@ -1,0 +1,70 @@
+{"timestamp": "2026-01-05T08:00:00", "level": "INFO", "service": "api_gateway", "message": "Gateway started on port 443"}
+{"timestamp": "2026-01-05T08:01:00", "level": "INFO", "service": "api_gateway", "message": "TLS certificate loaded: expires 2026-12-31"}
+{"timestamp": "2026-01-05T08:02:00", "level": "INFO", "service": "api_gateway", "message": "Route table loaded: 24 routes"}
+{"timestamp": "2026-01-05T08:03:00", "level": "INFO", "service": "api_gateway", "message": "Health check endpoint registered"}
+{"timestamp": "2026-01-05T08:04:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: GET /api/v2/products", "request_id": "req_1004", "client_ip": "10.0.0.54"}
+{"timestamp": "2026-01-05T08:05:00", "level": "INFO", "service": "api_gateway", "message": "Request routed to backend: product-service:8080", "request_id": "req_1005", "client_ip": "10.0.0.55"}
+{"timestamp": "2026-01-05T08:06:00", "level": "INFO", "service": "api_gateway", "message": "Response 200 OK (45ms)"}
+{"timestamp": "2026-01-05T08:07:00", "level": "WARN", "service": "api_gateway", "message": "Slow backend response from order-service (3.2s)"}
+{"timestamp": "2026-01-05T08:08:00", "level": "ERROR", "service": "api_gateway", "message": "Backend connection refused: payment-service:8080"}
+{"timestamp": "2026-01-05T08:09:00", "level": "ERROR", "service": "api_gateway", "message": "Connection timeout to database server db01"}
+{"timestamp": "2026-01-05T08:10:00", "level": "ERROR", "service": "api_gateway", "message": "Connection timeout to database server db01"}
+{"timestamp": "2026-01-05T08:11:00", "level": "ERROR", "service": "api_gateway", "message": "Connection timeout to database server db01"}
+{"timestamp": "2026-01-05T08:12:00", "level": "INFO", "service": "api_gateway", "message": "Retrying backend connection to payment-service"}
+{"timestamp": "2026-01-05T08:13:00", "level": "INFO", "service": "api_gateway", "message": "Backend connection restored: payment-service"}
+{"timestamp": "2026-01-05T08:14:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: POST /api/v2/orders", "request_id": "req_1014", "client_ip": "10.0.0.64"}
+{"timestamp": "2026-01-05T08:15:00", "level": "INFO", "service": "api_gateway", "message": "Request authenticated: user_id=4421", "request_id": "req_1015", "client_ip": "10.0.0.65"}
+{"timestamp": "2026-01-05T08:16:00", "level": "INFO", "service": "api_gateway", "message": "Response 201 Created (120ms)"}
+{"timestamp": "2026-01-05T08:17:00", "level": "WARN", "service": "api_gateway", "message": "Rate limit warning: client_ip=10.0.0.55 (90/100 req/min)"}
+{"timestamp": "2026-01-05T08:18:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: GET /api/v2/users/me", "request_id": "req_1018", "client_ip": "10.0.0.68"}
+{"timestamp": "2026-01-05T08:19:00", "level": "INFO", "service": "api_gateway", "message": "Response 200 OK (15ms)"}
+{"timestamp": "2026-01-05T08:20:00", "level": "ERROR", "service": "api_gateway", "message": "SSL handshake failure from 203.0.113.50"}
+{"timestamp": "2026-01-05T08:21:00", "level": "WARN", "service": "api_gateway", "message": "Authentication failure: invalid token from 192.168.1.200"}
+{"timestamp": "2026-01-05T08:22:00", "level": "WARN", "service": "api_gateway", "message": "Authentication failure: expired token from 192.168.1.201"}
+{"timestamp": "2026-01-05T08:23:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: PUT /api/v2/settings", "request_id": "req_1023", "client_ip": "10.0.0.53"}
+{"timestamp": "2026-01-05T08:24:00", "level": "INFO", "service": "api_gateway", "message": "Response 200 OK (33ms)"}
+{"timestamp": "2026-01-05T08:25:00", "level": "ERROR", "service": "api_gateway", "message": "Backend health check failed: analytics-service"}
+{"timestamp": "2026-01-05T08:26:00", "level": "WARN", "service": "api_gateway", "message": "Circuit breaker OPEN for analytics-service"}
+{"timestamp": "2026-01-05T08:27:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: GET /api/v2/dashboard", "request_id": "req_1027", "client_ip": "10.0.0.57"}
+{"timestamp": "2026-01-05T08:28:00", "level": "INFO", "service": "api_gateway", "message": "Serving cached response for /api/v2/dashboard"}
+{"timestamp": "2026-01-05T08:29:00", "level": "INFO", "service": "api_gateway", "message": "Response 200 OK (2ms)"}
+{"timestamp": "2026-01-05T08:30:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: DELETE /api/v2/sessions/old", "request_id": "req_1030", "client_ip": "10.0.0.60"}
+{"timestamp": "2026-01-05T08:31:00", "level": "INFO", "service": "api_gateway", "message": "Response 204 No Content (8ms)"}
+{"timestamp": "2026-01-05T08:32:00", "level": "ERROR", "service": "api_gateway", "message": "Connection timeout to database server db01"}
+{"timestamp": "2026-01-05T08:33:00", "level": "ERROR", "service": "api_gateway", "message": "Upstream DNS resolution failed for auth-service.internal"}
+{"timestamp": "2026-01-05T08:34:00", "level": "INFO", "service": "api_gateway", "message": "DNS cache refreshed"}
+{"timestamp": "2026-01-05T08:35:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: POST /api/v2/payments", "request_id": "req_1035", "client_ip": "10.0.0.65"}
+{"timestamp": "2026-01-05T08:36:00", "level": "INFO", "service": "api_gateway", "message": "Request validated and forwarded", "request_id": "req_1036", "client_ip": "10.0.0.66"}
+{"timestamp": "2026-01-05T08:37:00", "level": "INFO", "service": "api_gateway", "message": "Response 200 OK (250ms)"}
+{"timestamp": "2026-01-05T08:38:00", "level": "WARN", "service": "api_gateway", "message": "Response time SLA breach: /api/v2/reports (5.1s > 3s)"}
+{"timestamp": "2026-01-05T08:39:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: GET /api/v2/inventory", "request_id": "req_1039", "client_ip": "10.0.0.69"}
+{"timestamp": "2026-01-05T08:40:00", "level": "INFO", "service": "api_gateway", "message": "Response 200 OK (67ms)"}
+{"timestamp": "2026-01-05T08:41:00", "level": "ERROR", "service": "api_gateway", "message": "Out of memory in request buffer pool", "request_id": "req_1041", "client_ip": "10.0.0.51"}
+{"timestamp": "2026-01-05T08:42:00", "level": "CRITICAL", "service": "api_gateway", "message": "Emergency GC triggered: freed 256MB"}
+{"timestamp": "2026-01-05T08:43:00", "level": "INFO", "service": "api_gateway", "message": "Memory stabilized at 62% usage"}
+{"timestamp": "2026-01-05T08:44:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: POST /api/v2/webhooks/test", "request_id": "req_1044", "client_ip": "10.0.0.54"}
+{"timestamp": "2026-01-05T08:45:00", "level": "INFO", "service": "api_gateway", "message": "Webhook delivery successful: 200 OK"}
+{"timestamp": "2026-01-05T08:46:00", "level": "INFO", "service": "api_gateway", "message": "Periodic stats: 2345 requests, 23 errors, avg 89ms", "request_id": "req_1046", "client_ip": "10.0.0.56"}
+{"timestamp": "2026-01-05T08:47:00", "level": "INFO", "service": "api_gateway", "message": "Active connections: 127"}
+{"timestamp": "2026-01-05T08:48:00", "level": "INFO", "service": "api_gateway", "message": "Backend pool: 8 healthy, 1 degraded, 1 down"}
+{"timestamp": "2026-01-05T08:49:00", "level": "WARN", "service": "api_gateway", "message": "Certificate renewal needed in 30 days"}
+{"timestamp": "2026-01-05T08:50:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: GET /api/v2/search?q=widget", "request_id": "req_1050", "client_ip": "10.0.0.60"}
+{"timestamp": "2026-01-05T08:51:00", "level": "INFO", "service": "api_gateway", "message": "Response 200 OK (340ms)"}
+{"timestamp": "2026-01-05T08:52:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: GET /api/v2/notifications", "request_id": "req_1052", "client_ip": "10.0.0.62"}
+{"timestamp": "2026-01-05T08:53:00", "level": "INFO", "service": "api_gateway", "message": "Response 200 OK (22ms)"}
+{"timestamp": "2026-01-05T08:54:00", "level": "ERROR", "service": "api_gateway", "message": "Connection timeout to database server db01"}
+{"timestamp": "2026-01-05T08:55:00", "level": "ERROR", "service": "api_gateway", "message": "Failed to write access log: disk full"}
+{"timestamp": "2026-01-05T08:56:00", "level": "CRITICAL", "service": "api_gateway", "message": "Disk space critical: /var/log at 99%"}
+{"timestamp": "2026-01-05T08:57:00", "level": "WARN", "service": "api_gateway", "message": "Failover to backup log directory /tmp/logs"}
+{"timestamp": "2026-01-05T08:58:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: GET /api/v2/health", "request_id": "req_1058", "client_ip": "10.0.0.68"}
+{"timestamp": "2026-01-05T08:59:00", "level": "INFO", "service": "api_gateway", "message": "Health check: degraded (1 backend down)"}
+{"timestamp": "2026-01-05T09:00:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: POST /api/v2/batch", "request_id": "req_1060", "client_ip": "10.0.0.50"}
+{"timestamp": "2026-01-05T09:01:00", "level": "INFO", "service": "api_gateway", "message": "Batch request accepted: 50 items", "request_id": "req_1061", "client_ip": "10.0.0.51"}
+{"timestamp": "2026-01-05T09:02:00", "level": "INFO", "service": "api_gateway", "message": "Batch processing completed (4.2s)"}
+{"timestamp": "2026-01-05T09:03:00", "level": "INFO", "service": "api_gateway", "message": "Response 200 OK"}
+{"timestamp": "2026-01-05T09:04:00", "level": "INFO", "service": "api_gateway", "message": "Connection pool recycled"}
+{"timestamp": "2026-01-05T09:05:00", "level": "INFO", "service": "api_gateway", "message": "TLS session cache: 234 entries"}
+{"timestamp": "2026-01-05T09:06:00", "level": "INFO", "service": "api_gateway", "message": "Incoming request: GET /metrics/prometheus", "request_id": "req_1066", "client_ip": "10.0.0.56"}
+{"timestamp": "2026-01-05T09:07:00", "level": "INFO", "service": "api_gateway", "message": "Metrics exported: 156 series"}
+{"timestamp": "2026-01-05T09:08:00", "level": "INFO", "service": "api_gateway", "message": "Hourly summary: 3890 requests processed", "request_id": "req_1068", "client_ip": "10.0.0.58"}
+{"timestamp": "2026-01-05T09:09:00", "level": "INFO", "service": "api_gateway", "message": "End of hour statistics saved"}

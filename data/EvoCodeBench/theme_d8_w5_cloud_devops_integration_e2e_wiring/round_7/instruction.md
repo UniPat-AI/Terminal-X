@@ -1,0 +1,25 @@
+Add service replica scaling to the pipeline orchestrator. Replicas represent the number of instances running for each service in each environment.
+
+**`pipeline.sh scale <environment> <service> <count>`** — Set the replica count for a service in an environment. Count must be a positive integer (>= 1). Output: `SCALED <env>/<service> to <count> replicas (was <previous>)`. Error if count exceeds the environment's `max_replicas` from the manifest: `ERROR: <count> exceeds max_replicas (<max>) for <env>`. Error if count violates service-level bounds (see bounds section): `ERROR: <count> violates bounds [<min>..<max>] for <service> in <env>`. Error if count is not a positive integer: `ERROR: invalid replica count '<count>'`. Error if service doesn't exist: `ERROR: unknown service '<service>'`. Error if environment doesn't exist: `ERROR: unknown environment '<env>'`. A service must be deployed to the environment before scaling — error if not deployed: `ERROR: <service> is not deployed to <env>`. Validation order: env exists → service exists → valid integer → deployed → env max_replicas → service bounds.
+
+**`pipeline.sh scale <environment> <service>`** — Get the current replica count for a service. Output: `<service>: <count> replicas`. Default replica count for any deployed service is 1 (if never explicitly scaled). Error if service not deployed: `ERROR: <service> is not deployed to <env>`.
+
+**`pipeline.sh scale <environment>`** — List replica counts for all deployed services in an environment, sorted alphabetically by service name. Each line: `<service>: <count> replicas`. If no services deployed, print nothing. Error if environment doesn't exist: `ERROR: unknown environment '<env>'`.
+
+**`pipeline.sh scale <environment> --all <count>`** — Set the replica count for ALL deployed services in an environment atomically. Before applying, validate that count does not exceed `max_replicas` for the environment AND does not violate any individual service's bounds. If any service's bounds would be violated, fail the entire batch: `ERROR: <count> violates bounds [<min>..<max>] for <service> in <env>` (report the first alphabetically). If valid, scale all deployed services and output one line per service (alphabetically sorted): `SCALED <env>/<service> to <count> replicas (was <previous>)`. Then print a summary line: `Scaled <N> services to <count> replicas`. A SCALE event is written for each service. If no services are deployed, print `ERROR: no services deployed in <env>`. Lock enforcement applies.
+
+**`pipeline.sh scale <environment> <service> --bounds <min> <max>`** — Set autoscaling bounds for a service in an environment. Both min and max must be positive integers. Constraints: min >= 1, max >= min, max <= environment's `max_replicas`. Output: `BOUNDS <env>/<service> set to [<min>..<max>]`. If the current replica count is outside the new bounds, automatically adjust it (scale up to min or down to max) and print an additional line: `SCALED <env>/<service> to <adjusted> replicas (was <previous>)` (plus a SCALE event). Errors: `ERROR: invalid bounds: min must be >= 1`, `ERROR: invalid bounds: max must be >= min`, `ERROR: invalid bounds: max (<max>) exceeds max_replicas (<env_max>) for <env>`. The service must be deployed. Lock enforcement applies. Bounds are stored in `/app/.pipeline/bounds/<environment>.json`.
+
+**`pipeline.sh scale <environment> <service> --bounds`** — Get current bounds for a service. Output: `<service>: bounds [<min>..<max>]`. If no bounds set, output: `<service>: no bounds set`. Service must be deployed.
+
+**Lock enforcement** — `scale <env> <service> <count>`, `scale <env> --all <count>`, and `scale <env> <service> --bounds <min> <max>` (writes) are blocked on locked environments. `scale <env>`, `scale <env> <service>`, and `scale <env> <service> --bounds` (reads) work on locked environments.
+
+**History integration** — Each scale operation writes a SCALE event:
+- Event: `{"timestamp": <unix>, "iso_timestamp": "<ISO8601>", "action": "SCALE", "service": "<service>", "version": "-", "replicas": <count>, "previous": <previous_count>}`
+- History display: `<iso_timestamp> SCALE <service> from <previous> to <count> replicas`
+
+**Status integration** — The `status <environment>` detail view must show replica count after the version for each service: `<service>: <version> (deployed at <timestamp>) [<count> replicas]`. The `[<count> replicas]` suffix appears on every deployed service line (default 1 if never scaled).
+
+**Deploy interaction** — When a service is deployed (or redeployed), its replica count resets to 1. When a service is rolled back, its replica count resets to 1. When a promote happens, the replica count does NOT transfer — the target service gets replica count 1. Bounds are NOT affected by deploy/rollback/promote — they persist independently.
+
+Replica state is stored in `/app/.pipeline/replicas/<environment>.json` and bounds in `/app/.pipeline/bounds/<environment>.json`. Both persist across command invocations.

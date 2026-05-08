@@ -1,0 +1,13 @@
+version = "1.0"
+
+[metadata]
+name = "fix-pipeline-executor-bugs"
+version = "1.0.0"
+category = "调试与修复"
+difficulty = "medium"
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0

@@ -1,0 +1,16 @@
+[package]
+name = svc-scheduler
+version = 1.0.0
+type = service
+
+[deps]
+deps = libstore,libnet,libcrypto
+
+[build]
+command = make
+test_command = make test
+output = build/svc-scheduler
+
+[meta]
+description = Distributed task scheduling and orchestration service
+tags = scheduler,orchestration,service

@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "prm-6.7.0-roadmap"
+description = "Implement query compiler runtime, better-sqlite3 adapter, structured error handling, and user-facing error system"
+category    = "software_engineering"
+difficulty  = "hard"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__prm-6.7.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

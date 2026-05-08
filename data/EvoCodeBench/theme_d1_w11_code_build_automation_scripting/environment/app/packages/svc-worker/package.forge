@@ -1,0 +1,16 @@
+[package]
+name = svc-worker
+version = 1.5.0
+type = service
+
+[deps]
+deps = libstore,libnet
+
+[build]
+command = make
+test_command = make test
+output = build/svc-worker
+
+[meta]
+description = Background task worker service
+tags = worker,jobs,service

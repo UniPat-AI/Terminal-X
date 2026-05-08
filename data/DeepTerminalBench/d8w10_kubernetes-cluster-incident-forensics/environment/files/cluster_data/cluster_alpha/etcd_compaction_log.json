@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2024-03-15T10:30:00Z",
+    "compacted_revision": 55500,
+    "deleted_keys": [
+      "/registry/clusterrolebindings/payment-service-binding",
+      "/registry/pods/payment/payment-service-7f8d9-restart1",
+      "/registry/events/payment/payment-service-6d4f7b8c9-abc12.initial-start"
+    ]
+  },
+  {
+    "timestamp": "2024-03-15T09:00:00Z",
+    "compacted_revision": 54000,
+    "deleted_keys": [
+      "/registry/pods/monitoring/prometheus-scrape-28474-old",
+      "/registry/jobs/monitoring/log-rotate-28474"
+    ]
+  },
+  {
+    "timestamp": "2024-03-15T08:00:00Z",
+    "compacted_revision": 53000,
+    "deleted_keys": [
+      "/registry/configmaps/kube-system/leader-election-old",
+      "/registry/leases/kube-system/kube-scheduler-old"
+    ]
+  }
+]

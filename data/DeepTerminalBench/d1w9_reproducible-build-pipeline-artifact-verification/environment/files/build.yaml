@@ -1,0 +1,46 @@
+project:
+  name: "mathutils"
+  version: "1.2.0"
+
+targets:
+  libmath:
+    type: static_library
+    sources:
+      - src/math/add.c
+      - src/math/multiply.c
+      - src/math/power.c
+    headers:
+      - include/math/ops.h
+      - include/math/constants.h
+    include_dirs:
+      - include
+    cflags: ["-O2", "-Wall", "-Wextra"]
+
+  libutils:
+    type: static_library
+    sources:
+      - src/utils/string_helpers.c
+      - src/utils/memory_pool.c
+    headers:
+      - include/utils/helpers.h
+      - include/utils/pool.h
+    include_dirs:
+      - include
+    cflags: ["-O2", "-Wall"]
+
+  main_app:
+    type: executable
+    sources:
+      - src/main.c
+    include_dirs:
+      - include
+    dependencies:
+      - libmath
+      - libutils
+    cflags: ["-O2"]
+    ldflags: ["-lm"]
+
+environment:
+  cc: gcc
+  ar: ar
+  fixed_timestamp: "2024-01-01"

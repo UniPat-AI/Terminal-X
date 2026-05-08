@@ -1,0 +1,31 @@
+{
+  "primitives": {
+    "string": {
+      "json_types": ["string"],
+      "constraints": {
+        "minlen": {"description": "Minimum string length", "type": "int"},
+        "maxlen": {"description": "Maximum string length", "type": "int"},
+        "pattern": {"description": "Regex pattern the string must match", "type": "string"}
+      }
+    },
+    "int": {
+      "json_types": ["number"],
+      "validation": "Must be a whole number (no decimal point)",
+      "constraints": {
+        "min": {"description": "Minimum value (inclusive)", "type": "int"},
+        "max": {"description": "Maximum value (inclusive)", "type": "int"}
+      }
+    },
+    "float": {
+      "json_types": ["number"],
+      "constraints": {
+        "min": {"description": "Minimum value (inclusive)", "type": "float"},
+        "max": {"description": "Maximum value (inclusive)", "type": "float"}
+      }
+    },
+    "bool": {
+      "json_types": ["boolean"],
+      "constraints": {}
+    }
+  }
+}

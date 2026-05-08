@@ -1,0 +1,13 @@
+{
+    "extends": "../tsconfig.default.json",
+    "compilerOptions": {
+        "lib": ["dom", "es2020"],
+        "types": ["json-schema", "vscode"]
+    },
+    "include": ["./*.ts", "./shared/*.ts"],
+    "references": [
+        {
+            "path": "worker"
+        }
+    ]
+}

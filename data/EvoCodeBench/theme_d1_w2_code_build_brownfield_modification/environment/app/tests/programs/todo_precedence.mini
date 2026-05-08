@@ -1,0 +1,41 @@
+// TODO: Operator precedence for comparison with arithmetic
+// These test that comparison operators have LOWER precedence than +/-
+// Expected: (3 + 4) == 7 should be true, not 3 + (4 == 7) + ...
+let a = 3;
+let b = 4;
+let c = 7;
+
+// a + b == c  should mean (a + b) == c => true
+if (a + b == c) {
+    print 1;
+} else {
+    print 0;
+}
+
+// a * 2 + 1 == b + 3  should mean (a*2 + 1) == (b + 3) => 7 == 7 => true
+if (a * 2 + 1 == b + 3) {
+    print 1;
+} else {
+    print 0;
+}
+
+// 10 - 3 > 5  should mean (10 - 3) > 5 => 7 > 5 => true
+if (10 - 3 > 5) {
+    print 1;
+} else {
+    print 0;
+}
+
+// 2 + 2 != 5  should mean (2 + 2) != 5 => true
+if (2 + 2 != 5) {
+    print 1;
+} else {
+    print 0;
+}
+
+// Chained: a + b >= c && c - a <= b  should mean ((a+b) >= c) && ((c-a) <= b)
+if (a + b >= c && c - a <= b) {
+    print 1;
+} else {
+    print 0;
+}

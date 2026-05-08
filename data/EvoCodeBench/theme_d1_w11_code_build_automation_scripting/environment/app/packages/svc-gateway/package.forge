@@ -1,0 +1,16 @@
+[package]
+name = svc-gateway
+version = 2.1.0
+type = service
+
+[deps]
+deps = libnet,libcrypto
+
+[build]
+command = make
+test_command = make test
+output = build/svc-gateway
+
+[meta]
+description = API gateway and request router
+tags = gateway,routing,service

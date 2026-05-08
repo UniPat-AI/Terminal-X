@@ -1,0 +1,31 @@
+[
+  {
+    "timestamp": "2024-02-20T14:30:00.000+05:30",
+    "service": "payment-svc",
+    "level": "ERROR",
+    "message": "Payment processing failed",
+    "error_code": "PAY_FAIL",
+    "trace_id": "tz-trace-1"
+  },
+  {
+    "timestamp": "2024-02-20T09:00:01.000Z",
+    "service": "order-svc",
+    "level": "ERROR",
+    "message": "Order creation timed out",
+    "error_code": "TIMEOUT",
+    "trace_id": "tz-trace-1"
+  },
+  {
+    "timestamp": "2024-02-20T09:00:02.000Z",
+    "service": "order-svc",
+    "level": "WARN",
+    "message": "Retrying order creation"
+  },
+  {
+    "timestamp": "2024-02-20T09:00:00.500+00:00",
+    "service": "inventory-svc",
+    "level": "FATAL",
+    "message": "Critical: stock DB corrupted",
+    "error_code": "DB_CORRUPT"
+  }
+]

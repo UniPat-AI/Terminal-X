@@ -1,0 +1,4 @@
+[2026-02-19 00:01:00] INFO: Starting backup job incr_20260219_000000 for service media-assets
+[2026-02-19 00:01:00] INFO: Backup type: incremental, parent: incr_20260212_000000
+[2026-02-19 01:01:00] WARN: Backup job incr_20260219_000000 timed out after 3600s
+[2026-02-19 01:01:00] WARN: Network throughput degraded to 2MB/s. Possible bandwidth saturation.

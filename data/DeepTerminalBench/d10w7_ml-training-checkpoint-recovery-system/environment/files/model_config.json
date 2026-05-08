@@ -1,0 +1,66 @@
+{
+  "model": {
+    "encoder": {
+      "layers": [
+        {
+          "name": "layer1",
+          "type": "linear",
+          "in_features": 32,
+          "out_features": 64
+        },
+        {
+          "name": "layer2",
+          "type": "linear",
+          "in_features": 64,
+          "out_features": 128
+        }
+      ]
+    },
+    "decoder": {
+      "layers": [
+        {
+          "name": "layer1",
+          "type": "linear",
+          "in_features": 128,
+          "out_features": 64
+        },
+        {
+          "name": "layer2",
+          "type": "linear",
+          "in_features": 64,
+          "out_features": 32
+        },
+        {
+          "name": "attention",
+          "type": "linear",
+          "in_features": 64,
+          "out_features": 64
+        }
+      ]
+    },
+    "classifier": {
+      "layers": [
+        {
+          "name": "fc",
+          "type": "linear",
+          "in_features": 32,
+          "out_features": 10
+        }
+      ]
+    }
+  },
+  "optimizer": {
+    "type": "SGD",
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "states": [
+      "momentum"
+    ]
+  },
+  "training": {
+    "batch_size": 256,
+    "total_steps": 5000,
+    "checkpoint_interval": 500,
+    "num_workers": 2
+  }
+}

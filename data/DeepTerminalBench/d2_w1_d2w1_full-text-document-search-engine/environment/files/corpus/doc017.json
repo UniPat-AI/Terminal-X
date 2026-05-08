@@ -1,0 +1,13 @@
+{
+  "id": "doc017",
+  "title": "Authentication and Authorization Patterns",
+  "body": "Authentication verifies user identity through credentials, tokens, or certificates. OAuth 2.0 and OpenID Connect provide standard authorization frameworks. JWT (JSON Web Tokens) enable stateless authentication. Multi-factor authentication (MFA) adds security layers. Role-based access control (RBAC) manages permissions. Session management must handle expiration, rotation, and revocation securely.",
+  "author": "Grace Park",
+  "tags": [
+    "security",
+    "authentication",
+    "authorization"
+  ],
+  "year": 2024,
+  "category": "security"
+}

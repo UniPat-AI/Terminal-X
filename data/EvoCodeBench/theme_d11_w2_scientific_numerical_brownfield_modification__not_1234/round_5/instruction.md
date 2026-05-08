@@ -1,0 +1,9 @@
+Code review determined that aborting the process on numerical errors was the wrong design choice. Numerical issues during solving (non-positive-definite detection, BiCGSTAB breakdown) should produce a partial result rather than terminating with only an error message. Input validation errors remain unchanged.
+
+1. **CG non-positive-definite detection must produce partial output instead of exiting.** When CG detects `pAp <= 0`, it must stop iterating and output the current partial solution with the standard fields: `solver`, `preconditioner`, `dimension`, `reordering`, `iterations` (the count so far), `residual_norm` (true residual of the partial solution), `converged: no`, and all `x[i]` values. The `--history` output up to that point is unchanged. Stderr must be empty. Exit code must be 0.
+
+2. **BiCGSTAB breakdown must produce partial output instead of exiting.** When BiCGSTAB detects a breakdown (rho near zero or denominator near zero), it must stop iterating and output the current partial solution with the same standard fields. `converged: no`, and all `x[i]` values of the partial solution. Stderr must be empty. Exit code must be 0.
+
+3. **IC(0) non-positive pivot must fall back instead of exiting.** When IC(0) factorization encounters a non-positive diagonal during factorization, instead of aborting, fall back to no preconditioner: discard the incomplete factor, run the solver with `preconditioner: none`, and report `preconditioner: none` in the output. This applies whenever `--precond ic0` is requested, including CG, BiCGSTAB, GMRES, and runs that also use reordering. Stderr must be empty. Exit code must be 0.
+
+All input/CLI validation errors (missing files, malformed data, unknown options, conflicting flags, dimension mismatches, invalid sizes) continue to exit non-zero with `error:` on stderr and empty stdout, exactly as before.

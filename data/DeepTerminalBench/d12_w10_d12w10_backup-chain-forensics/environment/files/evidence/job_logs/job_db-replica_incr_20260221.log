@@ -1,0 +1,7 @@
+[2026-02-21 00:01:00] INFO: Starting backup job incr_20260221_000000 for service db-replica
+[2026-02-21 00:01:00] INFO: Backup type: incremental, parent: incr_20260220_000000
+[2026-02-21 00:01:00] ERROR: Backup job incr_20260221_000000 FAILED: connection to database server lost
+[2026-02-21 00:01:05] ERROR: Retrying in 60 seconds...
+[2026-02-21 00:02:05] ERROR: Retry 1 FAILED: connection refused
+[2026-02-21 00:03:05] ERROR: Retry 2 FAILED: connection refused
+[2026-02-21 00:03:05] ERROR: Backup job incr_20260221_000000 FAILED after 3 attempts.

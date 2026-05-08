@@ -1,0 +1,927 @@
+#!/bin/bash
+# Round 3 test: mlpipe CLI tool + sample std fix + sweep command
+# Includes all Round 1+2 tests plus Round 3 corrections and extensions
+
+PASS=0
+FAIL=0
+
+pass() { echo "PASS: $1"; PASS=$((PASS + 1)); }
+fail() { echo "FAIL: $1"; FAIL=$((FAIL + 1)); }
+
+# ===== BUILD =====
+cd /app
+BUILD_OUT=$(go build -o mlpipe . 2>&1)
+BUILD_EXIT=$?
+if [ $BUILD_EXIT -eq 0 ]; then
+    pass "Build successful"
+else
+    fail "Build failed: $BUILD_OUT"
+    mkdir -p /logs/verifier
+    echo "0.0" > /logs/verifier/reward.txt
+    exit 0
+fi
+
+# ===== VALIDATE TESTS =====
+
+OUTPUT=$(./mlpipe validate pipelines/image_classifier.yaml 2>&1)
+if [ $? -eq 0 ]; then pass "validate: valid pipeline exits 0"; else fail "validate: valid pipeline exits 0"; fi
+
+OUTPUT=$(./mlpipe validate pipelines/text_sentiment.yaml 2>&1)
+if [ $? -eq 0 ]; then pass "validate: text_sentiment valid exits 0"; else fail "validate: text_sentiment valid exits 0"; fi
+
+OUTPUT=$(./mlpipe validate pipelines/broken_cycles.yaml 2>&1)
+if [ $? -ne 0 ]; then pass "validate: circular dep exits 1"; else fail "validate: circular dep exits 1"; fi
+if echo "$OUTPUT" | grep -qi "circular\|cycle"; then pass "validate: cycle error message"; else fail "validate: cycle error message"; fi
+
+cat > /tmp/missing_deps.yaml << 'MDEOF'
+name: missing-deps-test
+version: "1.0"
+stages:
+  - name: stage-a
+    command: "echo a"
+    depends_on: ["nonexistent"]
+MDEOF
+OUTPUT=$(./mlpipe validate /tmp/missing_deps.yaml 2>&1)
+if [ $? -ne 0 ]; then pass "validate: missing dep exits 1"; else fail "validate: missing dep exits 1"; fi
+if echo "$OUTPUT" | grep -qi "undefined\|non-existent\|nonexistent\|not.*exist"; then pass "validate: missing dep error message"; else fail "validate: missing dep error message"; fi
+
+cat > /tmp/dup_stages.yaml << 'DSEOF'
+name: dup-test
+version: "1.0"
+stages:
+  - name: a
+    command: "echo a"
+  - name: a
+    command: "echo a2"
+DSEOF
+OUTPUT=$(./mlpipe validate /tmp/dup_stages.yaml 2>&1)
+if [ $? -ne 0 ]; then pass "validate: duplicate stage exits 1"; else fail "validate: duplicate stage exits 1"; fi
+if echo "$OUTPUT" | grep -qi "duplicate"; then pass "validate: duplicate error message"; else fail "validate: duplicate error message"; fi
+
+cat > /tmp/no_command.yaml << 'NCEOF'
+name: no-command-test
+version: "1.0"
+stages:
+  - name: incomplete
+NCEOF
+OUTPUT=$(./mlpipe validate /tmp/no_command.yaml 2>&1)
+if [ $? -ne 0 ]; then pass "validate: missing command exits 1"; else fail "validate: missing command exits 1"; fi
+if echo "$OUTPUT" | grep -qi "command.*required\|required.*command\|missing.*command\|command.*missing\|command.*empty"; then pass "validate: missing command error message"; else fail "validate: missing command error message"; fi
+
+cat > /tmp/multi_error.yaml << 'MEEOF'
+name: multi-error-test
+version: "1.0"
+stages:
+  - name: good
+    command: "echo good"
+  - name: good
+    command: "echo dup"
+  - name: bad-dep
+    command: "echo bad"
+    depends_on: ["missing_stage"]
+MEEOF
+OUTPUT=$(./mlpipe validate /tmp/multi_error.yaml 2>&1)
+if [ $? -ne 0 ]; then pass "validate: multi-error exits 1"; else fail "validate: multi-error exits 1"; fi
+HAS_DUP=$(echo "$OUTPUT" | grep -ci "duplicate")
+HAS_MISS=$(echo "$OUTPUT" | grep -ci "undefined\|non-existent\|nonexistent\|not.*exist\|missing")
+if [ "$HAS_DUP" -ge 1 ] && [ "$HAS_MISS" -ge 1 ]; then pass "validate: multiple errors reported"; else fail "validate: multiple errors reported (dup=$HAS_DUP miss=$HAS_MISS)"; fi
+
+rm -rf /app/.mlpipe
+OUT_RANGE_OUT=$(./mlpipe run pipelines/text_sentiment.yaml --experiment 999 2>&1)
+if [ $? -ne 0 ]; then pass "run: out-of-range experiment exits 1"; else fail "run: out-of-range experiment exits 1"; fi
+
+# ===== PLAN TESTS =====
+
+PLAN_IC=$(./mlpipe plan pipelines/image_classifier.yaml 2>/dev/null)
+IC_TOTAL=$(echo "$PLAN_IC" | jq '.total_experiments')
+if [ "$IC_TOTAL" = "12" ]; then pass "plan: image_classifier total=12"; else fail "plan: image_classifier total=12 (got $IC_TOTAL)"; fi
+
+IC_GROUPS=$(echo "$PLAN_IC" | jq '.stages_order | length')
+if [ "$IC_GROUPS" = "5" ]; then pass "plan: image_classifier 5 groups"; else fail "plan: image_classifier 5 groups (got $IC_GROUPS)"; fi
+
+IC_FIRST=$(echo "$PLAN_IC" | jq -r '.stages_order[0][0]')
+if [ "$IC_FIRST" = "data-validation" ]; then pass "plan: first stage is data-validation"; else fail "plan: first stage is data-validation (got $IC_FIRST)"; fi
+
+IC_LAST=$(echo "$PLAN_IC" | jq -r '.stages_order[4][0]')
+if [ "$IC_LAST" = "model-export" ]; then pass "plan: last stage is model-export"; else fail "plan: last stage is model-export (got $IC_LAST)"; fi
+
+IC_COMBOS=$(echo "$PLAN_IC" | jq '.parameter_combinations | length')
+if [ "$IC_COMBOS" = "12" ]; then pass "plan: 12 parameter combos"; else fail "plan: 12 parameter combos (got $IC_COMBOS)"; fi
+
+IC_COMBO_KEYS=$(echo "$PLAN_IC" | jq -r '.parameter_combinations[0] | keys[]' 2>/dev/null | sort | tr '\n' ',')
+if echo "$IC_COMBO_KEYS" | grep -q "batch_size" && echo "$IC_COMBO_KEYS" | grep -q "learning_rate" && echo "$IC_COMBO_KEYS" | grep -q "optimizer"; then
+    pass "plan: parameter combo has correct keys"
+else
+    fail "plan: parameter combo has correct keys (got $IC_COMBO_KEYS)"
+fi
+
+PLAN_TS=$(./mlpipe plan pipelines/text_sentiment.yaml 2>/dev/null)
+TS_TOTAL=$(echo "$PLAN_TS" | jq '.total_experiments')
+if [ "$TS_TOTAL" = "4" ]; then pass "plan: text_sentiment total=4"; else fail "plan: text_sentiment total=4 (got $TS_TOTAL)"; fi
+
+TS_GROUPS=$(echo "$PLAN_TS" | jq '.stages_order | length')
+if [ "$TS_GROUPS" = "3" ]; then pass "plan: text_sentiment 3 groups"; else fail "plan: text_sentiment 3 groups (got $TS_GROUPS)"; fi
+
+cat > /tmp/diamond.yaml << 'DEOF'
+name: diamond-test
+version: "1.0"
+stages:
+  - name: root
+    command: "echo root && echo '{\"metric\": \"x\", \"value\": 1}'"
+    outputs:
+      - path: "out/root.txt"
+        type: file
+  - name: left
+    command: "echo left && echo '{\"metric\": \"y\", \"value\": 2}'"
+    depends_on: ["root"]
+    outputs:
+      - path: "out/left.txt"
+        type: file
+  - name: right
+    command: "echo right && echo '{\"metric\": \"z\", \"value\": 3}'"
+    depends_on: ["root"]
+    outputs:
+      - path: "out/right.txt"
+        type: file
+  - name: sink
+    command: "echo sink && echo '{\"metric\": \"w\", \"value\": 4}'"
+    depends_on: ["left", "right"]
+    outputs:
+      - path: "out/sink.txt"
+        type: file
+DEOF
+
+PLAN_D=$(./mlpipe plan /tmp/diamond.yaml 2>/dev/null)
+D_GROUPS=$(echo "$PLAN_D" | jq '.stages_order | length')
+if [ "$D_GROUPS" = "3" ]; then pass "plan: diamond 3 groups"; else fail "plan: diamond 3 groups (got $D_GROUPS)"; fi
+
+D_MID=$(echo "$PLAN_D" | jq '.stages_order[1] | length')
+if [ "$D_MID" = "2" ]; then pass "plan: diamond middle group has 2 stages"; else fail "plan: diamond middle group has 2 stages (got $D_MID)"; fi
+
+D_TOTAL=$(echo "$PLAN_D" | jq '.total_experiments')
+if [ "$D_TOTAL" = "1" ]; then pass "plan: diamond no-params total=1"; else fail "plan: diamond no-params total=1 (got $D_TOTAL)"; fi
+
+# ===== RUN TESTS =====
+
+rm -rf /app/.mlpipe /app/out /app/models /app/reports /app/data/validated /app/data/features.bin
+
+./mlpipe run pipelines/text_sentiment.yaml --experiment 0 2>/dev/null
+RUN_EXIT=$?
+if [ $RUN_EXIT -eq 0 ]; then pass "run: single experiment exits 0"; else fail "run: single experiment exits 0 (exit $RUN_EXIT)"; fi
+
+EXP_ID="exp_dropout=0.1_embedding_dim=128"
+SD="/app/.mlpipe/state/$EXP_ID"
+if [ -d "$SD" ]; then pass "run: state dir created"; else fail "run: state dir created ($SD)"; fi
+
+for STAGE in preprocess train evaluate; do
+    if [ -f "$SD/${STAGE}.json" ]; then
+        S=$(jq -r '.status' "$SD/${STAGE}.json")
+        if [ "$S" = "completed" ]; then pass "run: ${STAGE} status=completed"; else fail "run: ${STAGE} status=completed (got $S)"; fi
+    else
+        fail "run: ${STAGE}.json exists"
+    fi
+done
+
+TRAIN_METRICS=$(jq '.metrics | length' "$SD/train.json" 2>/dev/null)
+if [ "$TRAIN_METRICS" -ge 2 ] 2>/dev/null; then pass "run: train has >=2 metrics"; else fail "run: train has >=2 metrics (got $TRAIN_METRICS)"; fi
+
+HAS_TL=$(jq '[.metrics[] | select(.metric == "train_loss")] | length' "$SD/train.json" 2>/dev/null)
+if [ "$HAS_TL" = "1" ]; then pass "run: train_loss metric collected"; else fail "run: train_loss metric collected"; fi
+
+HAS_TA=$(jq '[.metrics[] | select(.metric == "train_accuracy")] | length' "$SD/train.json" 2>/dev/null)
+if [ "$HAS_TA" = "1" ]; then pass "run: train_accuracy metric collected"; else fail "run: train_accuracy metric collected"; fi
+
+HAS_EA=$(jq '[.metrics[] | select(.metric == "eval_accuracy")] | length' "$SD/evaluate.json" 2>/dev/null)
+if [ "$HAS_EA" = "1" ]; then pass "run: eval_accuracy metric collected"; else fail "run: eval_accuracy metric collected"; fi
+
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+./mlpipe run pipelines/text_sentiment.yaml 2>/dev/null
+
+EXP_COUNT=$(ls -d /app/.mlpipe/state/exp_* 2>/dev/null | wc -l)
+if [ "$EXP_COUNT" -eq 4 ]; then pass "run: 4 experiment dirs created"; else fail "run: 4 experiment dirs created (got $EXP_COUNT)"; fi
+
+EXP0_LOSS=$(jq -r '.metrics[] | select(.metric == "train_loss") | .value' "/app/.mlpipe/state/exp_dropout=0.1_embedding_dim=128/train.json" 2>/dev/null)
+EXP1_LOSS=$(jq -r '.metrics[] | select(.metric == "train_loss") | .value' "/app/.mlpipe/state/exp_dropout=0.1_embedding_dim=256/train.json" 2>/dev/null)
+if [ -n "$EXP0_LOSS" ] && [ -n "$EXP1_LOSS" ] && [ "$EXP0_LOSS" != "$EXP1_LOSS" ]; then
+    pass "run: different experiments have different metrics"
+else
+    fail "run: different experiments have different metrics (exp0=$EXP0_LOSS exp1=$EXP1_LOSS)"
+fi
+
+# ===== CONDITION TESTS =====
+
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+./mlpipe run pipelines/image_classifier.yaml 2>/dev/null
+
+SKIP_EXP="exp_batch_size=64_learning_rate=0.1_optimizer=sgd"
+if [ -f "/app/.mlpipe/state/$SKIP_EXP/model-export.json" ]; then
+    EXPORT_S=$(jq -r '.status' "/app/.mlpipe/state/$SKIP_EXP/model-export.json")
+    if [ "$EXPORT_S" = "skipped" ]; then pass "run: export skipped (condition unmet)"; else fail "run: export skipped (condition unmet, got $EXPORT_S)"; fi
+else
+    fail "run: model-export.json exists for skip-test exp"
+fi
+
+PASS_EXP="exp_batch_size=32_learning_rate=0.001_optimizer=adam"
+if [ -f "/app/.mlpipe/state/$PASS_EXP/model-export.json" ]; then
+    EXPORT_P=$(jq -r '.status' "/app/.mlpipe/state/$PASS_EXP/model-export.json")
+    if [ "$EXPORT_P" = "completed" ]; then pass "run: export completed (condition met)"; else fail "run: export completed (condition met, got $EXPORT_P)"; fi
+else
+    fail "run: model-export.json exists for pass-test exp"
+fi
+
+# ===== RESUME TEST =====
+
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+./mlpipe run pipelines/text_sentiment.yaml --experiment 0 2>/dev/null
+
+EXP_RESUME="exp_dropout=0.1_embedding_dim=128"
+BEFORE_TRAIN=$(cat "/app/.mlpipe/state/$EXP_RESUME/train.json" 2>/dev/null)
+
+./mlpipe run pipelines/text_sentiment.yaml --experiment 0 --resume 2>/dev/null
+RESUME_EXIT=$?
+if [ $RESUME_EXIT -eq 0 ]; then pass "run: resume exits 0"; else fail "run: resume exits 0 (got $RESUME_EXIT)"; fi
+
+AFTER_TRAIN=$(cat "/app/.mlpipe/state/$EXP_RESUME/train.json" 2>/dev/null)
+TRAIN_STATUS_RESUME=$(echo "$AFTER_TRAIN" | jq -r '.status')
+if [ "$TRAIN_STATUS_RESUME" = "completed" ]; then pass "run: resume preserves completed status"; else fail "run: resume preserves completed status (got $TRAIN_STATUS_RESUME)"; fi
+
+BEFORE_END=$(echo "$BEFORE_TRAIN" | jq -r '.end_time')
+AFTER_END=$(echo "$AFTER_TRAIN" | jq -r '.end_time')
+if [ "$BEFORE_END" = "$AFTER_END" ]; then pass "run: resume did not re-execute stage"; else fail "run: resume did not re-execute stage (times differ)"; fi
+
+# ===== DIAMOND EXECUTION TEST =====
+
+rm -rf /app/.mlpipe /app/out
+./mlpipe run /tmp/diamond.yaml 2>/dev/null
+if [ -f "/app/.mlpipe/state/exp_default/sink.json" ]; then
+    SINK_S=$(jq -r '.status' "/app/.mlpipe/state/exp_default/sink.json")
+    if [ "$SINK_S" = "completed" ]; then pass "run: diamond sink completed"; else fail "run: diamond sink completed (got $SINK_S)"; fi
+else
+    fail "run: diamond sink state file exists"
+fi
+
+for DS in root left right sink; do
+    if [ -f "/app/.mlpipe/state/exp_default/${DS}.json" ]; then
+        DSS=$(jq -r '.status' "/app/.mlpipe/state/exp_default/${DS}.json")
+        if [ "$DSS" = "completed" ]; then pass "run: diamond $DS completed"; else fail "run: diamond $DS completed (got $DSS)"; fi
+    else
+        fail "run: diamond $DS state file exists"
+    fi
+done
+
+# ===== RETRY TEST =====
+
+rm -rf /app/.mlpipe /tmp/retry_counter
+cat > /app/stages/retry_stage.sh << 'RETRYEOF'
+#!/bin/bash
+COUNT_FILE="/tmp/retry_counter"
+if [ ! -f "$COUNT_FILE" ]; then
+    echo "1" > "$COUNT_FILE"
+    exit 1
+fi
+COUNT=$(cat "$COUNT_FILE")
+if [ "$COUNT" -lt "2" ]; then
+    echo "$((COUNT + 1))" > "$COUNT_FILE"
+    exit 1
+fi
+echo '{"metric": "retry_success", "value": 1}'
+RETRYEOF
+chmod +x /app/stages/retry_stage.sh
+
+cat > /tmp/retry_pipeline.yaml << 'RPEOF'
+name: retry-test
+version: "1.0"
+stages:
+  - name: flaky
+    command: "./stages/retry_stage.sh"
+    retry:
+      max_attempts: 3
+      backoff_seconds: 0
+    metrics:
+      - name: retry_success
+        objective: report
+RPEOF
+
+./mlpipe run /tmp/retry_pipeline.yaml 2>/dev/null
+if [ -f "/app/.mlpipe/state/exp_default/flaky.json" ]; then
+    FLAKY_S=$(jq -r '.status' "/app/.mlpipe/state/exp_default/flaky.json")
+    if [ "$FLAKY_S" = "completed" ]; then pass "run: retry succeeds after failures"; else fail "run: retry succeeds after failures (got $FLAKY_S)"; fi
+    RETRIES=$(jq '.retries' "/app/.mlpipe/state/exp_default/flaky.json")
+    if [ "$RETRIES" -ge 1 ] 2>/dev/null; then pass "run: retries count > 0"; else fail "run: retries count > 0 (got $RETRIES)"; fi
+else
+    fail "run: flaky stage state file exists"
+    fail "run: retries count > 0"
+fi
+
+# ===== REPORT TESTS (with sample std correction) =====
+
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+./mlpipe run pipelines/text_sentiment.yaml 2>/dev/null
+REPORT=$(./mlpipe report pipelines/text_sentiment.yaml 2>/dev/null)
+
+R_EXP_COUNT=$(echo "$REPORT" | jq '.experiments | length')
+if [ "$R_EXP_COUNT" = "4" ]; then pass "report: 4 experiments"; else fail "report: 4 experiments (got $R_EXP_COUNT)"; fi
+
+R_SUMMARY_KEYS=$(echo "$REPORT" | jq '.metric_summary | keys | length')
+if [ "$R_SUMMARY_KEYS" -ge 1 ] 2>/dev/null; then pass "report: metric_summary has entries"; else fail "report: metric_summary has entries"; fi
+
+R_RANK_KEYS=$(echo "$REPORT" | jq '.metric_rankings | keys | length')
+if [ "$R_RANK_KEYS" -ge 1 ] 2>/dev/null; then pass "report: metric_rankings has entries"; else fail "report: metric_rankings has entries"; fi
+
+BEST=$(echo "$REPORT" | jq -r '.best_experiment')
+if [ -n "$BEST" ] && [ "$BEST" != "null" ]; then pass "report: best_experiment set"; else fail "report: best_experiment set"; fi
+
+LOSS_RANK_LEN=$(echo "$REPORT" | jq '.metric_rankings.train_loss | length')
+if [ "$LOSS_RANK_LEN" -ge 1 ] 2>/dev/null; then pass "report: train_loss ranking exists"; else fail "report: train_loss ranking exists"; fi
+
+FIRST_RANK=$(echo "$REPORT" | jq '.metric_rankings.train_loss[0].rank')
+if [ "$FIRST_RANK" = "1" ]; then pass "report: first rank is 1"; else fail "report: first rank is 1 (got $FIRST_RANK)"; fi
+
+for FIELD in mean std min max; do
+    VAL=$(echo "$REPORT" | jq ".metric_summary.train_loss.$FIELD")
+    if [ "$VAL" != "null" ] && [ -n "$VAL" ]; then pass "report: train_loss $FIELD exists"; else fail "report: train_loss $FIELD exists"; fi
+done
+
+FIRST_EXP_ID=$(echo "$REPORT" | jq -r '.experiments[0].id')
+LAST_EXP_ID=$(echo "$REPORT" | jq -r '.experiments[3].id')
+if [[ "$FIRST_EXP_ID" < "$LAST_EXP_ID" ]] || [ "$FIRST_EXP_ID" = "$LAST_EXP_ID" ]; then
+    pass "report: experiments sorted by ID"
+else
+    fail "report: experiments sorted by ID"
+fi
+
+EXP0_METRICS=$(echo "$REPORT" | jq '.experiments[0].metrics | keys | length')
+if [ "$EXP0_METRICS" -ge 3 ] 2>/dev/null; then pass "report: experiment has multiple metrics"; else fail "report: experiment has multiple metrics (got $EXP0_METRICS)"; fi
+
+# --- Round 3 correction: sample std verification ---
+# text_sentiment train_loss values: [0.598, 0.618, 0.726, 0.746] (adam=OPT_VAL=1)
+# mean = 0.672
+# Population std (old, wrong): sqrt(0.004196) = 0.0648
+# Sample std (new, correct):   sqrt(0.005595) = 0.0748
+
+REPORT_STD=$(echo "$REPORT" | jq '.metric_summary.train_loss.std')
+STD_IS_SAMPLE=$(echo "$REPORT_STD" | awk '{if ($1 > 0.074 && $1 < 0.076) print "yes"; else print "no"}')
+if [ "$STD_IS_SAMPLE" = "yes" ]; then pass "report: std uses sample (Bessel) correction ~0.0748"; else fail "report: std uses sample (Bessel) correction ~0.0748 (got $REPORT_STD)"; fi
+
+# Verify it's NOT the old population std
+STD_NOT_POP=$(echo "$REPORT_STD" | awk '{if ($1 > 0.064 && $1 < 0.066) print "pop"; else print "ok"}')
+if [ "$STD_NOT_POP" = "ok" ]; then pass "report: std is not population std"; else fail "report: std is not population std (got $REPORT_STD, looks like population)"; fi
+
+REPORT_MEAN=$(echo "$REPORT" | jq '.metric_summary.train_loss.mean')
+MEAN_OK=$(echo "$REPORT_MEAN" | awk '{if ($1 > 0.671 && $1 < 0.673) print "yes"; else print "no"}')
+if [ "$MEAN_OK" = "yes" ]; then pass "report: train_loss mean ~0.672"; else fail "report: train_loss mean ~0.672 (got $REPORT_MEAN)"; fi
+
+# --- Test std=0 when only 1 experiment ---
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+./mlpipe run pipelines/text_sentiment.yaml --experiment 0 2>/dev/null
+REPORT_SINGLE=$(./mlpipe report pipelines/text_sentiment.yaml 2>/dev/null)
+SINGLE_STD=$(echo "$REPORT_SINGLE" | jq '.metric_summary.train_loss.std')
+if [ "$SINGLE_STD" = "0" ]; then pass "report: std=0 with single experiment"; else fail "report: std=0 with single experiment (got $SINGLE_STD)"; fi
+
+# ===== ARTIFACT TESTS =====
+
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+./mlpipe run pipelines/text_sentiment.yaml 2>/dev/null
+
+ART_LIST=$(./mlpipe artifacts pipelines/text_sentiment.yaml --list 2>/dev/null)
+ART_COUNT=$(echo "$ART_LIST" | jq '.entries | length')
+if [ "$ART_COUNT" -ge 1 ] 2>/dev/null; then pass "artifacts: list has entries"; else fail "artifacts: list has entries (got $ART_COUNT)"; fi
+
+FIRST_HASH=$(echo "$ART_LIST" | jq -r '.entries[0].hash')
+if [ -n "$FIRST_HASH" ] && [ "$FIRST_HASH" != "null" ] && [ ${#FIRST_HASH} -eq 64 ]; then
+    pass "artifacts: SHA-256 hash correct length"
+else
+    fail "artifacts: SHA-256 hash correct length (got '$FIRST_HASH', len=${#FIRST_HASH})"
+fi
+
+FIRST_EXP_ART=$(echo "$ART_LIST" | jq -r '.entries[0].experiment_id')
+if [ -n "$FIRST_EXP_ART" ] && [ "$FIRST_EXP_ART" != "null" ]; then pass "artifacts: entry has experiment_id"; else fail "artifacts: entry has experiment_id"; fi
+
+FIRST_STAGE_ART=$(echo "$ART_LIST" | jq -r '.entries[0].stage_name')
+if [ -n "$FIRST_STAGE_ART" ] && [ "$FIRST_STAGE_ART" != "null" ]; then pass "artifacts: entry has stage_name"; else fail "artifacts: entry has stage_name"; fi
+
+BLOB_DIR="/app/.mlpipe/artifacts/blobs"
+if [ -d "$BLOB_DIR" ]; then
+    BLOB_COUNT=$(ls "$BLOB_DIR" 2>/dev/null | wc -l)
+    if [ "$BLOB_COUNT" -ge 1 ]; then pass "artifacts: blob files exist"; else fail "artifacts: blob files exist"; fi
+else
+    fail "artifacts: blob directory exists"
+fi
+
+echo "orphan_data_for_gc_test" > "$BLOB_DIR/aaaa_fake_orphan_hash"
+GC_OUT=$(./mlpipe artifacts pipelines/text_sentiment.yaml --gc 2>/dev/null)
+RECLAIMED=$(echo "$GC_OUT" | jq '.reclaimed_bytes')
+if [ "$RECLAIMED" -gt 0 ] 2>/dev/null; then pass "artifacts: gc reclaimed bytes > 0"; else fail "artifacts: gc reclaimed bytes > 0 (got $RECLAIMED)"; fi
+
+if [ ! -f "$BLOB_DIR/aaaa_fake_orphan_hash" ]; then pass "artifacts: orphan blob removed"; else fail "artifacts: orphan blob removed"; fi
+
+REMAINING=$(echo "$GC_OUT" | jq '.remaining_blobs')
+if [ "$REMAINING" -ge 1 ] 2>/dev/null; then pass "artifacts: referenced blobs kept"; else fail "artifacts: referenced blobs kept (got $REMAINING)"; fi
+
+# ===== COMPARE TESTS (from Round 2) =====
+
+COMP_ERR=$(./mlpipe compare pipelines/text_sentiment.yaml 2>&1)
+if [ $? -ne 0 ]; then pass "compare: too few args exits 1"; else fail "compare: too few args exits 1"; fi
+
+rm -rf /app/.mlpipe
+cat > /tmp/comp_never_run.yaml << 'CNREOF'
+name: never-run
+version: "1.0"
+parameters:
+  z:
+    type: grid
+    values: [99]
+stages:
+  - name: s
+    command: "echo hi"
+    metrics:
+      - name: metric_a
+        objective: maximize
+CNREOF
+COMP_ERR2=$(./mlpipe compare /tmp/comp_never_run.yaml pipelines/text_sentiment.yaml 2>&1)
+if [ $? -ne 0 ]; then pass "compare: unrun pipeline exits 1"; else fail "compare: unrun pipeline exits 1"; fi
+
+# --- Inline pipeline compare test with known values ---
+
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+
+cat > /tmp/comp_stage_a.sh << 'CSAEOF'
+#!/bin/bash
+if [ "$X" = "1" ]; then
+  echo '{"metric": "metric_a", "value": 10}'
+  echo '{"metric": "metric_b", "value": 5}'
+else
+  echo '{"metric": "metric_a", "value": 5}'
+  echo '{"metric": "metric_b", "value": 10}'
+fi
+CSAEOF
+chmod +x /tmp/comp_stage_a.sh
+
+cat > /tmp/comp_stage_b.sh << 'CSBEOF'
+#!/bin/bash
+if [ "$Y" = "3" ]; then
+  echo '{"metric": "metric_a", "value": 8}'
+  echo '{"metric": "metric_b", "value": 8}'
+else
+  echo '{"metric": "metric_a", "value": 7}'
+  echo '{"metric": "metric_b", "value": 3}'
+fi
+CSBEOF
+chmod +x /tmp/comp_stage_b.sh
+
+cat > /tmp/comp_pipeline_a.yaml << 'CPAEOF'
+name: comp-pipeline-a
+version: "1.0"
+parameters:
+  x:
+    type: grid
+    values: [1, 2]
+stages:
+  - name: compute
+    command: "/tmp/comp_stage_a.sh"
+    env:
+      X: "${x}"
+    metrics:
+      - name: metric_a
+        objective: maximize
+      - name: metric_b
+        objective: minimize
+CPAEOF
+
+cat > /tmp/comp_pipeline_b.yaml << 'CPBEOF'
+name: comp-pipeline-b
+version: "1.0"
+parameters:
+  y:
+    type: grid
+    values: [3, 4]
+stages:
+  - name: compute
+    command: "/tmp/comp_stage_b.sh"
+    env:
+      Y: "${y}"
+    metrics:
+      - name: metric_a
+        objective: maximize
+      - name: metric_b
+        objective: minimize
+      - name: metric_c
+        objective: report
+CPBEOF
+
+./mlpipe run /tmp/comp_pipeline_a.yaml 2>/dev/null
+./mlpipe run /tmp/comp_pipeline_b.yaml 2>/dev/null
+
+COMP=$(./mlpipe compare /tmp/comp_pipeline_a.yaml /tmp/comp_pipeline_b.yaml 2>/dev/null)
+COMP_EXIT=$?
+if [ $COMP_EXIT -eq 0 ]; then pass "compare: inline compare exits 0"; else fail "compare: inline compare exits 0 (exit=$COMP_EXIT, out=$COMP)"; fi
+
+COMP_P0=$(echo "$COMP" | jq -r '.pipelines[0]')
+COMP_P1=$(echo "$COMP" | jq -r '.pipelines[1]')
+if [ "$COMP_P0" = "comp-pipeline-a" ] && [ "$COMP_P1" = "comp-pipeline-b" ]; then
+    pass "compare: pipelines array correct"
+else
+    fail "compare: pipelines array correct (got $COMP_P0, $COMP_P1)"
+fi
+
+COMP_SM_COUNT=$(echo "$COMP" | jq '.shared_metrics | length')
+if [ "$COMP_SM_COUNT" = "2" ]; then pass "compare: 2 shared metrics"; else fail "compare: 2 shared metrics (got $COMP_SM_COUNT)"; fi
+
+COMP_TOTAL=$(echo "$COMP" | jq '.summary.total_experiments')
+if [ "$COMP_TOTAL" = "4" ]; then pass "compare: 4 total experiments"; else fail "compare: 4 total experiments (got $COMP_TOTAL)"; fi
+
+RANK1_ID=$(echo "$COMP" | jq -r '[.experiments[] | select(.rank == 1)] | .[0].id')
+if [ "$RANK1_ID" = "exp_x=1" ]; then pass "compare: exp_x=1 is rank 1"; else fail "compare: exp_x=1 is rank 1 (got $RANK1_ID)"; fi
+
+RANK2_ID=$(echo "$COMP" | jq -r '[.experiments[] | select(.rank == 2)] | .[0].id')
+if [ "$RANK2_ID" = "exp_y=4" ]; then pass "compare: exp_y=4 is rank 2"; else fail "compare: exp_y=4 is rank 2 (got $RANK2_ID)"; fi
+
+RANK1_SCORE=$(echo "$COMP" | jq '[.experiments[] | select(.id == "exp_x=1")] | .[0].composite_score')
+SCORE_OK=$(echo "$RANK1_SCORE" | awk '{if ($1 > 0.856 && $1 < 0.858) print "yes"; else print "no"}')
+if [ "$SCORE_OK" = "yes" ]; then pass "compare: exp_x=1 composite ~0.8571"; else fail "compare: exp_x=1 composite ~0.8571 (got $RANK1_SCORE)"; fi
+
+COMP_PARETO_COUNT=$(echo "$COMP" | jq '.pareto_frontier | length')
+if [ "$COMP_PARETO_COUNT" = "2" ]; then pass "compare: 2 Pareto-optimal experiments"; else fail "compare: 2 Pareto-optimal experiments (got $COMP_PARETO_COUNT)"; fi
+
+# Dominance depth
+DEPTH_X1=$(echo "$COMP" | jq '[.experiments[] | select(.id == "exp_x=1")] | .[0].dominance_depth')
+if [ "$DEPTH_X1" = "0" ]; then pass "compare: exp_x=1 dominance_depth=0"; else fail "compare: exp_x=1 dominance_depth=0 (got $DEPTH_X1)"; fi
+
+DEPTH_Y3=$(echo "$COMP" | jq '[.experiments[] | select(.id == "exp_y=3")] | .[0].dominance_depth')
+if [ "$DEPTH_Y3" = "1" ]; then pass "compare: exp_y=3 dominance_depth=1"; else fail "compare: exp_y=3 dominance_depth=1 (got $DEPTH_Y3)"; fi
+
+DEPTH_X2=$(echo "$COMP" | jq '[.experiments[] | select(.id == "exp_x=2")] | .[0].dominance_depth')
+if [ "$DEPTH_X2" = "2" ]; then pass "compare: exp_x=2 dominance_depth=2"; else fail "compare: exp_x=2 dominance_depth=2 (got $DEPTH_X2)"; fi
+
+# Kendall tau-b
+COMP_CORR_KEY="metric_a_vs_metric_b"
+COMP_TAU=$(echo "$COMP" | jq ".correlations.${COMP_CORR_KEY}.kendall_tau")
+TAU_OK=$(echo "$COMP_TAU" | awk '{if ($1 > -0.334 && $1 < -0.332) print "yes"; else print "no"}')
+if [ "$TAU_OK" = "yes" ]; then pass "compare: Kendall tau-b ~-0.3333"; else fail "compare: Kendall tau-b ~-0.3333 (got $COMP_TAU)"; fi
+
+COMP_RHO=$(echo "$COMP" | jq ".correlations.${COMP_CORR_KEY}.spearman_rho")
+RHO_OK=$(echo "$COMP_RHO" | awk '{if ($1 > -0.41 && $1 < -0.39) print "yes"; else print "no"}')
+if [ "$RHO_OK" = "yes" ]; then pass "compare: Spearman rho ~-0.4"; else fail "compare: Spearman rho ~-0.4 (got $COMP_RHO)"; fi
+
+# --- Kendall tau-b with TIED values ---
+
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+
+cat > /tmp/tie_stage.sh << 'TSEOF'
+#!/bin/bash
+case "$Z" in
+  1) echo '{"metric": "metric_a", "value": 5}'; echo '{"metric": "metric_b", "value": 3}' ;;
+  2) echo '{"metric": "metric_a", "value": 5}'; echo '{"metric": "metric_b", "value": 7}' ;;
+  3) echo '{"metric": "metric_a", "value": 10}'; echo '{"metric": "metric_b", "value": 3}' ;;
+  4) echo '{"metric": "metric_a", "value": 10}'; echo '{"metric": "metric_b", "value": 7}' ;;
+esac
+TSEOF
+chmod +x /tmp/tie_stage.sh
+
+cat > /tmp/tie_pipeline_c.yaml << 'TPCEOF'
+name: tie-pipeline-c
+version: "1.0"
+parameters:
+  z:
+    type: grid
+    values: [1, 2, 3, 4]
+stages:
+  - name: compute
+    command: "/tmp/tie_stage.sh"
+    env:
+      Z: "${z}"
+    metrics:
+      - name: metric_a
+        objective: maximize
+      - name: metric_b
+        objective: minimize
+TPCEOF
+
+cat > /tmp/tie_pipeline_d.yaml << 'TPDEOF'
+name: tie-pipeline-d
+version: "1.0"
+parameters:
+  w:
+    type: grid
+    values: [1]
+stages:
+  - name: compute
+    command: "echo '{\"metric\": \"metric_a\", \"value\": 8}' && echo '{\"metric\": \"metric_b\", \"value\": 5}'"
+    metrics:
+      - name: metric_a
+        objective: maximize
+      - name: metric_b
+        objective: minimize
+TPDEOF
+
+./mlpipe run /tmp/tie_pipeline_c.yaml 2>/dev/null
+./mlpipe run /tmp/tie_pipeline_d.yaml 2>/dev/null
+
+COMP_TIE=$(./mlpipe compare /tmp/tie_pipeline_c.yaml /tmp/tie_pipeline_d.yaml 2>/dev/null)
+COMP_TIE_EXIT=$?
+if [ $COMP_TIE_EXIT -eq 0 ]; then pass "compare: tie test exits 0"; else fail "compare: tie test exits 0 (exit=$COMP_TIE_EXIT)"; fi
+
+COMP_TIE_TAU=$(echo "$COMP_TIE" | jq '.correlations.metric_a_vs_metric_b.kendall_tau')
+TAU_TIE_OK=$(echo "$COMP_TIE_TAU" | awk '{if ($1 > -0.001 && $1 < 0.001) print "yes"; else print "no"}')
+if [ "$TAU_TIE_OK" = "yes" ]; then pass "compare: Kendall tau-b with ties = 0.0"; else fail "compare: Kendall tau-b with ties = 0.0 (got $COMP_TIE_TAU)"; fi
+
+COMP_TIE_RHO=$(echo "$COMP_TIE" | jq '.correlations.metric_a_vs_metric_b.spearman_rho')
+RHO_TIE_OK=$(echo "$COMP_TIE_RHO" | awk '{if ($1 > 0.09 && $1 < 0.11) print "yes"; else print "no"}')
+if [ "$RHO_TIE_OK" = "yes" ]; then pass "compare: Spearman rho with ties ~0.1"; else fail "compare: Spearman rho with ties ~0.1 (got $COMP_TIE_RHO)"; fi
+
+DEPTH_TIE_Z3=$(echo "$COMP_TIE" | jq '[.experiments[] | select(.id == "exp_z=3")] | .[0].dominance_depth')
+if [ "$DEPTH_TIE_Z3" = "0" ]; then pass "compare: tie test exp_z=3 depth=0"; else fail "compare: tie test exp_z=3 depth=0 (got $DEPTH_TIE_Z3)"; fi
+
+DEPTH_TIE_Z2=$(echo "$COMP_TIE" | jq '[.experiments[] | select(.id == "exp_z=2")] | .[0].dominance_depth')
+if [ "$DEPTH_TIE_Z2" = "2" ]; then pass "compare: tie test exp_z=2 depth=2"; else fail "compare: tie test exp_z=2 depth=2 (got $DEPTH_TIE_Z2)"; fi
+
+# --- Correlation with n < 3 ---
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+
+cat > /tmp/small_stage_1.sh << 'SS1EOF'
+#!/bin/bash
+echo '{"metric": "metric_a", "value": 1}'
+echo '{"metric": "metric_b", "value": 2}'
+SS1EOF
+chmod +x /tmp/small_stage_1.sh
+
+cat > /tmp/small_stage_2.sh << 'SS2EOF'
+#!/bin/bash
+echo '{"metric": "metric_a", "value": 3}'
+echo '{"metric": "metric_b", "value": 4}'
+SS2EOF
+chmod +x /tmp/small_stage_2.sh
+
+cat > /tmp/small_pipeline_1.yaml << 'SP1EOF'
+name: small-pipe-1
+version: "1.0"
+parameters:
+  p:
+    type: grid
+    values: [1]
+stages:
+  - name: run
+    command: "/tmp/small_stage_1.sh"
+    env:
+      P: "${p}"
+    metrics:
+      - name: metric_a
+        objective: maximize
+      - name: metric_b
+        objective: minimize
+SP1EOF
+
+cat > /tmp/small_pipeline_2.yaml << 'SP2EOF'
+name: small-pipe-2
+version: "1.0"
+parameters:
+  q:
+    type: grid
+    values: [1]
+stages:
+  - name: run
+    command: "/tmp/small_stage_2.sh"
+    env:
+      Q: "${q}"
+    metrics:
+      - name: metric_a
+        objective: maximize
+      - name: metric_b
+        objective: minimize
+SP2EOF
+
+./mlpipe run /tmp/small_pipeline_1.yaml 2>/dev/null
+./mlpipe run /tmp/small_pipeline_2.yaml 2>/dev/null
+
+COMP_SMALL=$(./mlpipe compare /tmp/small_pipeline_1.yaml /tmp/small_pipeline_2.yaml 2>/dev/null)
+SMALL_RHO=$(echo "$COMP_SMALL" | jq '.correlations.metric_a_vs_metric_b.spearman_rho')
+SMALL_TAU=$(echo "$COMP_SMALL" | jq '.correlations.metric_a_vs_metric_b.kendall_tau')
+SMALL_N=$(echo "$COMP_SMALL" | jq '.correlations.metric_a_vs_metric_b.n')
+
+if [ "$SMALL_N" = "2" ]; then pass "compare: small n=2"; else fail "compare: small n=2 (got $SMALL_N)"; fi
+if [ "$SMALL_RHO" = "null" ]; then pass "compare: Spearman null when n<3"; else fail "compare: Spearman null when n<3 (got $SMALL_RHO)"; fi
+if [ "$SMALL_TAU" = "null" ]; then pass "compare: Kendall null when n<3"; else fail "compare: Kendall null when n<3 (got $SMALL_TAU)"; fi
+
+# --- Cross-pipeline compare with real pipelines ---
+
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+
+./mlpipe run pipelines/text_sentiment.yaml 2>/dev/null
+./mlpipe run pipelines/image_classifier.yaml 2>/dev/null
+
+COMP_REAL=$(./mlpipe compare pipelines/text_sentiment.yaml pipelines/image_classifier.yaml 2>/dev/null)
+COMP_REAL_EXIT=$?
+if [ $COMP_REAL_EXIT -eq 0 ]; then pass "compare: real pipelines exits 0"; else fail "compare: real pipelines exits 0 (exit=$COMP_REAL_EXIT)"; fi
+
+REAL_SM_COUNT=$(echo "$COMP_REAL" | jq '.shared_metrics | length')
+if [ "$REAL_SM_COUNT" = "6" ]; then pass "compare: 6 shared metrics across real pipelines"; else fail "compare: 6 shared metrics across real pipelines (got $REAL_SM_COUNT)"; fi
+
+REAL_TOTAL=$(echo "$COMP_REAL" | jq '.summary.total_experiments')
+if [ "$REAL_TOTAL" = "16" ]; then pass "compare: 16 total experiments"; else fail "compare: 16 total experiments (got $REAL_TOTAL)"; fi
+
+REAL_CORR_COUNT=$(echo "$COMP_REAL" | jq '.correlations | keys | length')
+if [ "$REAL_CORR_COUNT" = "15" ]; then pass "compare: 15 correlation pairs"; else fail "compare: 15 correlation pairs (got $REAL_CORR_COUNT)"; fi
+
+# ===== SWEEP TESTS (Round 3) =====
+
+# --- Sweep error cases ---
+
+SWEEP_ERR1=$(./mlpipe sweep 2>&1)
+if [ $? -ne 0 ]; then pass "sweep: no args exits 1"; else fail "sweep: no args exits 1"; fi
+
+SWEEP_ERR2=$(./mlpipe sweep pipelines/image_classifier.yaml --metric nonexistent_metric --param learning_rate 2>&1)
+if [ $? -ne 0 ]; then pass "sweep: invalid metric exits 1"; else fail "sweep: invalid metric exits 1"; fi
+if echo "$SWEEP_ERR2" | grep -qi "not found\|not.*found"; then pass "sweep: invalid metric error message"; else fail "sweep: invalid metric error message"; fi
+
+SWEEP_ERR3=$(./mlpipe sweep pipelines/image_classifier.yaml --metric train_loss --param nonexistent_param 2>&1)
+if [ $? -ne 0 ]; then pass "sweep: invalid param exits 1"; else fail "sweep: invalid param exits 1"; fi
+if echo "$SWEEP_ERR3" | grep -qi "not found\|not.*found"; then pass "sweep: invalid param error message"; else fail "sweep: invalid param error message"; fi
+
+# --- Main sweep test: image_classifier train_loss by learning_rate ---
+# Uses the experiments already run above for the compare test
+# 12 experiments, 3 groups by learning_rate (0.001, 0.01, 0.1), 4 per group
+
+SWEEP=$(./mlpipe sweep pipelines/image_classifier.yaml --metric train_loss --param learning_rate 2>/dev/null)
+SWEEP_EXIT=$?
+if [ $SWEEP_EXIT -eq 0 ]; then pass "sweep: exits 0"; else fail "sweep: exits 0 (exit=$SWEEP_EXIT, out=$SWEEP)"; fi
+
+# Basic structure
+SWEEP_PARAM=$(echo "$SWEEP" | jq -r '.parameter')
+if [ "$SWEEP_PARAM" = "learning_rate" ]; then pass "sweep: parameter field correct"; else fail "sweep: parameter field correct (got $SWEEP_PARAM)"; fi
+
+SWEEP_METRIC=$(echo "$SWEEP" | jq -r '.metric')
+if [ "$SWEEP_METRIC" = "train_loss" ]; then pass "sweep: metric field correct"; else fail "sweep: metric field correct (got $SWEEP_METRIC)"; fi
+
+SWEEP_OBJ=$(echo "$SWEEP" | jq -r '.objective')
+if [ "$SWEEP_OBJ" = "minimize" ]; then pass "sweep: objective field correct"; else fail "sweep: objective field correct (got $SWEEP_OBJ)"; fi
+
+# Groups
+SWEEP_GROUPS=$(echo "$SWEEP" | jq '.groups | length')
+if [ "$SWEEP_GROUPS" = "3" ]; then pass "sweep: 3 groups"; else fail "sweep: 3 groups (got $SWEEP_GROUPS)"; fi
+
+# Groups sorted alphabetically: "0.001", "0.01", "0.1"
+SWEEP_G0_VAL=$(echo "$SWEEP" | jq -r '.groups[0].value')
+SWEEP_G1_VAL=$(echo "$SWEEP" | jq -r '.groups[1].value')
+SWEEP_G2_VAL=$(echo "$SWEEP" | jq -r '.groups[2].value')
+if [ "$SWEEP_G0_VAL" = "0.001" ] && [ "$SWEEP_G1_VAL" = "0.01" ] && [ "$SWEEP_G2_VAL" = "0.1" ]; then
+    pass "sweep: groups sorted alphabetically by value"
+else
+    fail "sweep: groups sorted alphabetically by value (got $SWEEP_G0_VAL, $SWEEP_G1_VAL, $SWEEP_G2_VAL)"
+fi
+
+# Group counts (4 per group)
+SWEEP_G0_COUNT=$(echo "$SWEEP" | jq '.groups[0].count')
+SWEEP_G1_COUNT=$(echo "$SWEEP" | jq '.groups[1].count')
+SWEEP_G2_COUNT=$(echo "$SWEEP" | jq '.groups[2].count')
+if [ "$SWEEP_G0_COUNT" = "4" ] && [ "$SWEEP_G1_COUNT" = "4" ] && [ "$SWEEP_G2_COUNT" = "4" ]; then
+    pass "sweep: all groups have count=4"
+else
+    fail "sweep: all groups have count=4 (got $SWEEP_G0_COUNT, $SWEEP_G1_COUNT, $SWEEP_G2_COUNT)"
+fi
+
+# Group means (LR=0.001: 0.533, LR=0.01: 0.623, LR=0.1: 1.523)
+SWEEP_G0_MEAN=$(echo "$SWEEP" | jq '.groups[0].mean')
+G0_MEAN_OK=$(echo "$SWEEP_G0_MEAN" | awk '{if ($1 > 0.532 && $1 < 0.534) print "yes"; else print "no"}')
+if [ "$G0_MEAN_OK" = "yes" ]; then pass "sweep: LR=0.001 mean ~0.533"; else fail "sweep: LR=0.001 mean ~0.533 (got $SWEEP_G0_MEAN)"; fi
+
+SWEEP_G1_MEAN=$(echo "$SWEEP" | jq '.groups[1].mean')
+G1_MEAN_OK=$(echo "$SWEEP_G1_MEAN" | awk '{if ($1 > 0.622 && $1 < 0.624) print "yes"; else print "no"}')
+if [ "$G1_MEAN_OK" = "yes" ]; then pass "sweep: LR=0.01 mean ~0.623"; else fail "sweep: LR=0.01 mean ~0.623 (got $SWEEP_G1_MEAN)"; fi
+
+SWEEP_G2_MEAN=$(echo "$SWEEP" | jq '.groups[2].mean')
+G2_MEAN_OK=$(echo "$SWEEP_G2_MEAN" | awk '{if ($1 > 1.522 && $1 < 1.524) print "yes"; else print "no"}')
+if [ "$G2_MEAN_OK" = "yes" ]; then pass "sweep: LR=0.1 mean ~1.523"; else fail "sweep: LR=0.1 mean ~1.523 (got $SWEEP_G2_MEAN)"; fi
+
+# Group stds (all ~0.0343 sample std)
+SWEEP_G0_STD=$(echo "$SWEEP" | jq '.groups[0].std')
+G0_STD_OK=$(echo "$SWEEP_G0_STD" | awk '{if ($1 > 0.034 && $1 < 0.035) print "yes"; else print "no"}')
+if [ "$G0_STD_OK" = "yes" ]; then pass "sweep: LR=0.001 std ~0.0343"; else fail "sweep: LR=0.001 std ~0.0343 (got $SWEEP_G0_STD)"; fi
+
+# Group min/max for LR=0.001: min=0.492, max=0.574
+SWEEP_G0_MIN=$(echo "$SWEEP" | jq '.groups[0].min')
+G0_MIN_OK=$(echo "$SWEEP_G0_MIN" | awk '{if ($1 > 0.491 && $1 < 0.493) print "yes"; else print "no"}')
+if [ "$G0_MIN_OK" = "yes" ]; then pass "sweep: LR=0.001 min ~0.492"; else fail "sweep: LR=0.001 min ~0.492 (got $SWEEP_G0_MIN)"; fi
+
+SWEEP_G0_MAX=$(echo "$SWEEP" | jq '.groups[0].max')
+G0_MAX_OK=$(echo "$SWEEP_G0_MAX" | awk '{if ($1 > 0.573 && $1 < 0.575) print "yes"; else print "no"}')
+if [ "$G0_MAX_OK" = "yes" ]; then pass "sweep: LR=0.001 max ~0.574"; else fail "sweep: LR=0.001 max ~0.574 (got $SWEEP_G0_MAX)"; fi
+
+# ANOVA F-statistic (~1020.5)
+SWEEP_F=$(echo "$SWEEP" | jq '.anova_f')
+F_NOT_NULL=$(echo "$SWEEP_F" | awk '{if ($1 != "null") print "yes"; else print "no"}')
+if [ "$F_NOT_NULL" = "yes" ]; then pass "sweep: anova_f is not null"; else fail "sweep: anova_f is not null (got $SWEEP_F)"; fi
+
+F_OK=$(echo "$SWEEP_F" | awk '{if ($1 > 1019 && $1 < 1022) print "yes"; else print "no"}')
+if [ "$F_OK" = "yes" ]; then pass "sweep: anova_f ~1020.5"; else fail "sweep: anova_f ~1020.5 (got $SWEEP_F)"; fi
+
+# Best value (minimize → lowest mean → "0.001")
+SWEEP_BEST=$(echo "$SWEEP" | jq -r '.best_value')
+if [ "$SWEEP_BEST" = "0.001" ]; then pass "sweep: best_value=0.001 (minimize)"; else fail "sweep: best_value=0.001 (minimize) (got $SWEEP_BEST)"; fi
+
+# Effect size (~28.89)
+SWEEP_ES=$(echo "$SWEEP" | jq '.effect_size')
+ES_NOT_NULL=$(echo "$SWEEP_ES" | awk '{if ($1 != "null") print "yes"; else print "no"}')
+if [ "$ES_NOT_NULL" = "yes" ]; then pass "sweep: effect_size is not null"; else fail "sweep: effect_size is not null (got $SWEEP_ES)"; fi
+
+ES_OK=$(echo "$SWEEP_ES" | awk '{if ($1 > 28.5 && $1 < 29.2) print "yes"; else print "no"}')
+if [ "$ES_OK" = "yes" ]; then pass "sweep: effect_size ~28.89"; else fail "sweep: effect_size ~28.89 (got $SWEEP_ES)"; fi
+
+# --- Sweep with single-value parameter (F and effect_size should be null) ---
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+
+cat > /tmp/single_stage.sh << 'SSEOF'
+#!/bin/bash
+V=$((V_PARAM * 10))
+echo "{\"metric\": \"val\", \"value\": $V}"
+SSEOF
+chmod +x /tmp/single_stage.sh
+
+cat > /tmp/single_group_pipeline.yaml << 'SGEOF'
+name: single-group-test
+version: "1.0"
+parameters:
+  v_param:
+    type: grid
+    values: [1]
+  other:
+    type: grid
+    values: [1, 2, 3]
+stages:
+  - name: run
+    command: "/tmp/single_stage.sh"
+    env:
+      V_PARAM: "${v_param}"
+    metrics:
+      - name: val
+        objective: maximize
+SGEOF
+
+./mlpipe run /tmp/single_group_pipeline.yaml 2>/dev/null
+SWEEP_SINGLE=$(./mlpipe sweep /tmp/single_group_pipeline.yaml --metric val --param v_param 2>/dev/null)
+SWEEP_SINGLE_EXIT=$?
+if [ $SWEEP_SINGLE_EXIT -eq 0 ]; then pass "sweep: single group exits 0"; else fail "sweep: single group exits 0"; fi
+
+SINGLE_GROUPS=$(echo "$SWEEP_SINGLE" | jq '.groups | length')
+if [ "$SINGLE_GROUPS" = "1" ]; then pass "sweep: single group has 1 group"; else fail "sweep: single group has 1 group (got $SINGLE_GROUPS)"; fi
+
+SINGLE_F=$(echo "$SWEEP_SINGLE" | jq '.anova_f')
+if [ "$SINGLE_F" = "null" ]; then pass "sweep: anova_f null when K<2"; else fail "sweep: anova_f null when K<2 (got $SINGLE_F)"; fi
+
+SINGLE_ES=$(echo "$SWEEP_SINGLE" | jq '.effect_size')
+if [ "$SINGLE_ES" = "null" ]; then pass "sweep: effect_size null when K<2"; else fail "sweep: effect_size null when K<2 (got $SINGLE_ES)"; fi
+
+# --- Sweep on text_sentiment train_loss by embedding_dim ---
+rm -rf /app/.mlpipe /app/models /app/reports /app/data/validated /app/data/features.bin
+./mlpipe run pipelines/text_sentiment.yaml 2>/dev/null
+
+SWEEP_TS=$(./mlpipe sweep pipelines/text_sentiment.yaml --metric train_loss --param embedding_dim 2>/dev/null)
+SWEEP_TS_EXIT=$?
+if [ $SWEEP_TS_EXIT -eq 0 ]; then pass "sweep: text_sentiment exits 0"; else fail "sweep: text_sentiment exits 0 (exit=$SWEEP_TS_EXIT)"; fi
+
+SWEEP_TS_GROUPS=$(echo "$SWEEP_TS" | jq '.groups | length')
+if [ "$SWEEP_TS_GROUPS" = "2" ]; then pass "sweep: text_sentiment 2 groups by embedding_dim"; else fail "sweep: text_sentiment 2 groups by embedding_dim (got $SWEEP_TS_GROUPS)"; fi
+
+# Groups: "128" and "256"
+SWEEP_TS_G0=$(echo "$SWEEP_TS" | jq -r '.groups[0].value')
+SWEEP_TS_G1=$(echo "$SWEEP_TS" | jq -r '.groups[1].value')
+if [ "$SWEEP_TS_G0" = "128" ] && [ "$SWEEP_TS_G1" = "256" ]; then
+    pass "sweep: text_sentiment groups sorted (128, 256)"
+else
+    fail "sweep: text_sentiment groups sorted (got $SWEEP_TS_G0, $SWEEP_TS_G1)"
+fi
+
+# Each group has 2 experiments
+SWEEP_TS_G0_COUNT=$(echo "$SWEEP_TS" | jq '.groups[0].count')
+SWEEP_TS_G1_COUNT=$(echo "$SWEEP_TS" | jq '.groups[1].count')
+if [ "$SWEEP_TS_G0_COUNT" = "2" ] && [ "$SWEEP_TS_G1_COUNT" = "2" ]; then
+    pass "sweep: text_sentiment 2 per group"
+else
+    fail "sweep: text_sentiment 2 per group (got $SWEEP_TS_G0_COUNT, $SWEEP_TS_G1_COUNT)"
+fi
+
+# Group 128 mean: (0.598+0.618)/2 = 0.608, Group 256 mean: (0.726+0.746)/2 = 0.736
+SWEEP_TS_G0_MEAN=$(echo "$SWEEP_TS" | jq '.groups[0].mean')
+TS_G0_MEAN_OK=$(echo "$SWEEP_TS_G0_MEAN" | awk '{if ($1 > 0.607 && $1 < 0.609) print "yes"; else print "no"}')
+if [ "$TS_G0_MEAN_OK" = "yes" ]; then pass "sweep: emb=128 mean ~0.608"; else fail "sweep: emb=128 mean ~0.608 (got $SWEEP_TS_G0_MEAN)"; fi
+
+# best_value for minimize: "128" (lower mean)
+SWEEP_TS_BEST=$(echo "$SWEEP_TS" | jq -r '.best_value')
+if [ "$SWEEP_TS_BEST" = "128" ]; then pass "sweep: text_sentiment best_value=128"; else fail "sweep: text_sentiment best_value=128 (got $SWEEP_TS_BEST)"; fi
+
+# F should be non-null (K=2, N=4 > K)
+SWEEP_TS_F=$(echo "$SWEEP_TS" | jq '.anova_f')
+if [ "$SWEEP_TS_F" != "null" ]; then pass "sweep: text_sentiment anova_f non-null"; else fail "sweep: text_sentiment anova_f non-null"; fi
+
+# ===== FINAL RESULTS =====
+echo ""
+echo "=============================="
+TOTAL=$((PASS + FAIL))
+echo "Results: $PASS passed, $FAIL failed out of $TOTAL tests"
+echo "=============================="
+
+mkdir -p /logs/verifier
+if [ $FAIL -eq 0 ]; then
+    echo "1.0" > /logs/verifier/reward.txt
+else
+    echo "0.0" > /logs/verifier/reward.txt
+fi

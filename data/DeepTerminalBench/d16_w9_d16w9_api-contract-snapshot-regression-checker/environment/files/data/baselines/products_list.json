@@ -1,0 +1,202 @@
+{
+  "page": 1,
+  "per_page": 20,
+  "products": [
+    {
+      "category": "Electronics",
+      "id": 1,
+      "in_stock": true,
+      "name": "Wireless Mouse",
+      "price": 29.99,
+      "sku": "WM-001",
+      "tags": [
+        "ergonomic",
+        "usb",
+        "wireless"
+      ]
+    },
+    {
+      "category": "Electronics",
+      "id": 2,
+      "in_stock": true,
+      "name": "Mechanical Keyboard",
+      "price": 89.95,
+      "sku": "MK-002",
+      "tags": [
+        "gaming",
+        "mechanical",
+        "rgb"
+      ]
+    },
+    {
+      "category": "Electronics",
+      "id": 3,
+      "in_stock": true,
+      "name": "USB-C Hub",
+      "price": 45.5,
+      "sku": "UH-003",
+      "tags": [
+        "hdmi",
+        "hub",
+        "usb-c"
+      ]
+    },
+    {
+      "category": "Furniture",
+      "id": 4,
+      "in_stock": true,
+      "name": "Monitor Stand",
+      "price": 34.99,
+      "sku": "MS-004",
+      "tags": [
+        "adjustable",
+        "desk",
+        "ergonomic"
+      ]
+    },
+    {
+      "category": "Electronics",
+      "id": 5,
+      "in_stock": false,
+      "name": "Webcam HD",
+      "price": 59.99,
+      "sku": "WC-005",
+      "tags": [
+        "hd",
+        "microphone",
+        "webcam"
+      ]
+    },
+    {
+      "category": "Furniture",
+      "id": 6,
+      "in_stock": true,
+      "name": "Desk Lamp LED",
+      "price": 42.0,
+      "sku": "DL-006",
+      "tags": [
+        "adjustable",
+        "desk",
+        "led"
+      ]
+    },
+    {
+      "category": "Accessories",
+      "id": 7,
+      "in_stock": true,
+      "name": "Laptop Sleeve 15in",
+      "price": 24.99,
+      "sku": "LS-007",
+      "tags": [
+        "laptop",
+        "protective",
+        "sleeve"
+      ]
+    },
+    {
+      "category": "Electronics",
+      "id": 8,
+      "in_stock": true,
+      "name": "Wireless Charger",
+      "price": 19.99,
+      "sku": "WC-008",
+      "tags": [
+        "charger",
+        "qi",
+        "wireless"
+      ]
+    },
+    {
+      "category": "Accessories",
+      "id": 9,
+      "in_stock": true,
+      "name": "Cable Organizer",
+      "price": 12.5,
+      "sku": "CO-009",
+      "tags": [
+        "cable",
+        "desk",
+        "organizer"
+      ]
+    },
+    {
+      "category": "Electronics",
+      "id": 10,
+      "in_stock": true,
+      "name": "Noise Cancelling Headphones",
+      "price": 149.99,
+      "sku": "NC-010",
+      "tags": [
+        "bluetooth",
+        "noise-cancelling",
+        "over-ear"
+      ]
+    },
+    {
+      "category": "Furniture",
+      "id": 11,
+      "in_stock": true,
+      "name": "Ergonomic Chair",
+      "price": 299.0,
+      "sku": "EC-011",
+      "tags": [
+        "ergonomic",
+        "mesh",
+        "office"
+      ]
+    },
+    {
+      "category": "Accessories",
+      "id": 12,
+      "in_stock": false,
+      "name": "Mouse Pad XL",
+      "price": 15.99,
+      "sku": "MP-012",
+      "tags": [
+        "extended",
+        "gaming",
+        "mousepad"
+      ]
+    },
+    {
+      "category": "Electronics",
+      "id": 13,
+      "in_stock": true,
+      "name": "USB Microphone",
+      "price": 79.5,
+      "sku": "UM-013",
+      "tags": [
+        "microphone",
+        "streaming",
+        "usb"
+      ]
+    },
+    {
+      "category": "Furniture",
+      "id": 14,
+      "in_stock": true,
+      "name": "Standing Desk Converter",
+      "price": 189.99,
+      "sku": "SD-014",
+      "tags": [
+        "adjustable",
+        "ergonomic",
+        "standing"
+      ]
+    },
+    {
+      "category": "Electronics",
+      "id": 15,
+      "in_stock": true,
+      "name": "Bluetooth Speaker",
+      "price": 39.99,
+      "sku": "BS-015",
+      "tags": [
+        "bluetooth",
+        "portable",
+        "speaker"
+      ]
+    }
+  ],
+  "total": 15
+}

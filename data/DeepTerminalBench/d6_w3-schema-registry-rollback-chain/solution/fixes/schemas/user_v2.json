@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "name": "user_profile",
+  "fields": {
+    "id": {
+      "type": "string",
+      "required": true
+    },
+    "full_name": {
+      "type": "string",
+      "required": true,
+      "aliases": ["name"]
+    },
+    "timezone": {
+      "type": "string",
+      "required": false,
+      "deprecated": true,
+      "default": "UTC"
+    },
+    "email": {
+      "type": "string",
+      "required": false,
+      "deprecated": true
+    }
+  }
+}

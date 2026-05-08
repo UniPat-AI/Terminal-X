@@ -1,0 +1,97 @@
+{
+  "id": "expense_chain",
+  "name": "Expense Approval Chain",
+  "nodes": [
+    {
+      "id": "manager",
+      "name": "Direct Manager",
+      "type": "approver"
+    },
+    {
+      "id": "parallel_review",
+      "name": "Finance and Compliance Review",
+      "type": "parallel",
+      "branches": [
+        {
+          "id": "finance_branch",
+          "nodes": [
+            {
+              "id": "finance_analyst",
+              "name": "Finance Analyst",
+              "type": "approver"
+            },
+            {
+              "id": "finance_director",
+              "name": "Finance Director",
+              "type": "approver",
+              "escalation": {
+                "type": "auto_approve",
+                "reason": "Finance director auto-approved after timeout"
+              }
+            }
+          ]
+        },
+        {
+          "id": "compliance_branch",
+          "nodes": [
+            {
+              "id": "compliance_officer",
+              "name": "Compliance Officer",
+              "type": "approver"
+            }
+          ]
+        },
+        {
+          "id": "legal_branch",
+          "nodes": [
+            {
+              "id": "legal_reviewer",
+              "name": "Legal Reviewer",
+              "type": "approver",
+              "escalation": {
+                "type": "delegate",
+                "delegate_to": "legal_backup",
+                "delegate_name": "Legal Backup Reviewer"
+              }
+            }
+          ]
+        }
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "cfo",
+      "name": "CFO Final Approval",
+      "type": "approver",
+      "escalation": {
+        "type": "reject",
+        "reason": "CFO did not respond, auto-rejected"
+      }
+    }
+  ],
+  "decisions": {
+    "manager:exp_001": "approved",
+    "finance_analyst:exp_001": "approved",
+    "finance_director:exp_001": "approved",
+    "compliance_officer:exp_001": "approved",
+    "legal_reviewer:exp_001": "pending",
+    "legal_backup:exp_001": "approved",
+    "cfo:exp_001": "approved",
+
+    "manager:exp_002": "approved",
+    "finance_analyst:exp_002": "approved",
+    "finance_director:exp_002": "pending",
+    "compliance_officer:exp_002": "rejected",
+    "legal_reviewer:exp_002": "approved",
+    "cfo:exp_002": "approved",
+
+    "manager:exp_003": "rejected",
+
+    "manager:exp_004": "approved",
+    "finance_analyst:exp_004": "approved",
+    "finance_director:exp_004": "approved",
+    "compliance_officer:exp_004": "rejected",
+    "legal_reviewer:exp_004": "rejected",
+    "cfo:exp_004": "approved"
+  }
+}

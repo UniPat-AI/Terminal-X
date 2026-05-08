@@ -1,0 +1,145 @@
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/users", "status": "200"}, "value": 0.038244, "timestamp": 1700000000.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/orders"}, "value": 374, "timestamp": 1700000000.0}
+{"name": "http_errors_total", "labels": {"method": "GET", "path": "/api/users", "status": "500"}, "value": 3, "timestamp": 1700000000.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 551059443, "timestamp": 1700000000.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "1"}, "value": 0.6555, "timestamp": 1700000000.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/search", "status": "200"}, "value": 0.064444, "timestamp": 1700000010.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/orders", "status": "400"}, "value": 0.091099, "timestamp": 1700000020.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 161, "timestamp": 1700000020.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/search", "status": "200"}, "value": 0.068483, "timestamp": 1700000030.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 541086685, "timestamp": 1700000030.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/orders", "status": "200"}, "value": 0.052357, "timestamp": 1700000040.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 162, "timestamp": 1700000040.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "1"}, "value": 0.7759, "timestamp": 1700000040.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/products", "status": "200"}, "value": 0.058229, "timestamp": 1700000050.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/search", "status": "201"}, "value": 0.008431, "timestamp": 1700000060.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 171, "timestamp": 1700000060.0}
+{"name": "http_errors_total", "labels": {"method": "POST", "path": "/api/users", "status": "500"}, "value": 1, "timestamp": 1700000060.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 551479387, "timestamp": 1700000060.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/health", "status": "500"}, "value": 0.04539, "timestamp": 1700000070.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/search", "status": "500"}, "value": 0.012294, "timestamp": 1700000080.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/orders"}, "value": 392, "timestamp": 1700000080.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "1"}, "value": 0.072, "timestamp": 1700000080.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/products", "status": "201"}, "value": 7.011979, "timestamp": 1700000090.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 560733840, "timestamp": 1700000090.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/health", "status": "200"}, "value": 0.055995, "timestamp": 1700000100.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 175, "timestamp": 1700000100.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/orders", "status": "500"}, "value": 0.105869, "timestamp": 1700000110.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/search", "status": "200"}, "value": 0.081053, "timestamp": 1700000120.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/users"}, "value": 381, "timestamp": 1700000120.0}
+{"name": "http_errors_total", "labels": {"method": "POST", "path": "/api/users", "status": "500"}, "value": 5, "timestamp": 1700000120.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 564838961, "timestamp": 1700000120.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "1"}, "value": 0.9355, "timestamp": 1700000120.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/health", "status": "500"}, "value": 0.148449, "timestamp": 1700000130.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/products", "status": "200"}, "value": 0.116848, "timestamp": 1700000140.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 189, "timestamp": 1700000140.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/products", "status": "400"}, "value": 0.011796, "timestamp": 1700000150.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 583688266, "timestamp": 1700000150.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/orders", "status": "500"}, "value": 0.060554, "timestamp": 1700000160.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/users"}, "value": 391, "timestamp": 1700000160.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "0"}, "value": 0.4599, "timestamp": 1700000160.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "DELETE", "path": "/api/orders", "status": "400"}, "value": 0.038501, "timestamp": 1700000170.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/search", "status": "200"}, "value": 0.088363, "timestamp": 1700000180.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 201, "timestamp": 1700000180.0}
+{"name": "http_errors_total", "labels": {"method": "POST", "path": "/api/users", "status": "500"}, "value": 4, "timestamp": 1700000180.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 612610385, "timestamp": 1700000180.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/orders", "status": "200"}, "value": 0.015455, "timestamp": 1700000190.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/orders", "status": "201"}, "value": 0.119228, "timestamp": 1700000200.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/users"}, "value": 395, "timestamp": 1700000200.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "1"}, "value": 0.6965, "timestamp": 1700000200.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/health", "status": "400"}, "value": 0.149426, "timestamp": 1700000210.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 624236164, "timestamp": 1700000210.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/search", "status": "500"}, "value": 0.474325, "timestamp": 1700000220.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/orders"}, "value": 422, "timestamp": 1700000220.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/products", "status": "201"}, "value": 0.066345, "timestamp": 1700000230.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/products", "status": "200"}, "value": 4.356844, "timestamp": 1700000240.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/users"}, "value": 401, "timestamp": 1700000240.0}
+{"name": "http_errors_total", "labels": {"method": "POST", "path": "/api/users", "status": "500"}, "value": 4, "timestamp": 1700000240.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 645440993, "timestamp": 1700000240.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "3"}, "value": 0.4949, "timestamp": 1700000240.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/search", "status": "200"}, "value": 0.02462, "timestamp": 1700000250.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/search", "status": "200"}, "value": 0.004883, "timestamp": 1700000260.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 207, "timestamp": 1700000260.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/orders", "status": "200"}, "value": 0.131945, "timestamp": 1700000270.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 665088750, "timestamp": 1700000270.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/health", "status": "400"}, "value": 0.146742, "timestamp": 1700000280.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/orders"}, "value": 430, "timestamp": 1700000280.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "1"}, "value": 0.1828, "timestamp": 1700000280.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/orders", "status": "200"}, "value": 0.142134, "timestamp": 1700000290.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/search", "status": "400"}, "value": 0.245309, "timestamp": 1700000300.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 211, "timestamp": 1700000300.0}
+{"name": "http_errors_total", "labels": {"method": "POST", "path": "/api/users", "status": "500"}, "value": 5, "timestamp": 1700000300.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 684761591, "timestamp": 1700000300.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/products", "status": "200"}, "value": 0.10141, "timestamp": 1700000310.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "DELETE", "path": "/api/search", "status": "200"}, "value": 0.03869, "timestamp": 1700000320.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 227, "timestamp": 1700000320.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "0"}, "value": 0.8534, "timestamp": 1700000320.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/users", "status": "200"}, "value": 0.036057, "timestamp": 1700000330.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 689102849, "timestamp": 1700000330.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/users", "status": "200"}, "value": 0.010713, "timestamp": 1700000340.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/users"}, "value": 416, "timestamp": 1700000340.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/products", "status": "500"}, "value": 0.037225, "timestamp": 1700000350.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "DELETE", "path": "/api/orders", "status": "400"}, "value": 0.109056, "timestamp": 1700000360.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/orders"}, "value": 438, "timestamp": 1700000360.0}
+{"name": "http_errors_total", "labels": {"method": "GET", "path": "/api/users", "status": "500"}, "value": 2, "timestamp": 1700000360.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 713407155, "timestamp": 1700000360.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "0"}, "value": 0.7506, "timestamp": 1700000360.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "DELETE", "path": "/api/orders", "status": "200"}, "value": 0.12151, "timestamp": 1700000370.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/users", "status": "201"}, "value": 0.054436, "timestamp": 1700000380.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/users"}, "value": 423, "timestamp": 1700000380.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "DELETE", "path": "/api/users", "status": "200"}, "value": 0.147656, "timestamp": 1700000390.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 735162142, "timestamp": 1700000390.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/health", "status": "200"}, "value": 0.120488, "timestamp": 1700000400.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/orders"}, "value": 447, "timestamp": 1700000400.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "1"}, "value": 0.2083, "timestamp": 1700000400.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/orders", "status": "201"}, "value": 0.068395, "timestamp": 1700000410.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/products", "status": "200"}, "value": 0.131424, "timestamp": 1700000420.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/orders"}, "value": 404, "timestamp": 1700000420.0}
+{"name": "http_errors_total", "labels": {"method": "POST", "path": "/api/users", "status": "500"}, "value": 4, "timestamp": 1700000420.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 736549938, "timestamp": 1700000420.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "DELETE", "path": "/api/search", "status": "400"}, "value": 0.098517, "timestamp": 1700000430.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/users", "status": "201"}, "value": 1.830702, "timestamp": 1700000440.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/orders"}, "value": 448, "timestamp": 1700000440.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "3"}, "value": 0.0952, "timestamp": 1700000440.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "DELETE", "path": "/api/orders", "status": "200"}, "value": 1.818315, "timestamp": 1700000450.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 732240470, "timestamp": 1700000450.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "DELETE", "path": "/api/products", "status": "500"}, "value": 2.710844, "timestamp": 1700000460.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/orders"}, "value": 410, "timestamp": 1700000460.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "DELETE", "path": "/api/orders", "status": "200"}, "value": 0.03422, "timestamp": 1700000470.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/products", "status": "400"}, "value": 0.088458, "timestamp": 1700000480.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 231, "timestamp": 1700000480.0}
+{"name": "http_errors_total", "labels": {"method": "GET", "path": "/api/users", "status": "500"}, "value": 5, "timestamp": 1700000480.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 741285053, "timestamp": 1700000480.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "1"}, "value": 0.8757, "timestamp": 1700000480.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/users", "status": "400"}, "value": 0.233621, "timestamp": 1700000490.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/orders", "status": "400"}, "value": 0.141356, "timestamp": 1700000500.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/orders"}, "value": 459, "timestamp": 1700000500.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/search", "status": "201"}, "value": 0.093668, "timestamp": 1700000510.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 765876451, "timestamp": 1700000510.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/products", "status": "200"}, "value": 0.107996, "timestamp": 1700000520.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 244, "timestamp": 1700000520.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "0"}, "value": 0.4608, "timestamp": 1700000520.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/health", "status": "201"}, "value": 0.097534, "timestamp": 1700000530.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/users", "status": "400"}, "value": 0.093932, "timestamp": 1700000540.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/orders"}, "value": 412, "timestamp": 1700000540.0}
+{"name": "http_errors_total", "labels": {"method": "POST", "path": "/api/users", "status": "500"}, "value": 4, "timestamp": 1700000540.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 778370554, "timestamp": 1700000540.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/users", "status": "200"}, "value": 0.076871, "timestamp": 1700000550.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/users", "status": "400"}, "value": 0.220986, "timestamp": 1700000560.0}
+{"name": "http_requests_total", "labels": {"method": "POST", "path": "/api/users"}, "value": 261, "timestamp": 1700000560.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-01", "cpu": "3"}, "value": 0.6508, "timestamp": 1700000560.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/search", "status": "500"}, "value": 4.514161, "timestamp": 1700000570.0}
+{"name": "memory_usage_bytes", "labels": {"instance": "web-01"}, "value": 774637662, "timestamp": 1700000570.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "PUT", "path": "/api/users", "status": "200"}, "value": 0.201943, "timestamp": 1700000580.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/orders"}, "value": 426, "timestamp": 1700000580.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/products", "status": "200"}, "value": 0.033173, "timestamp": 1700000590.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/users"}, "value": 5, "timestamp": 1700000650.0}
+{"name": "http_requests_total", "labels": {"method": "GET", "path": "/api/users"}, "value": 18, "timestamp": 1700000660.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/broken"}, "value": "NaN", "timestamp": 1700000700.0}
+{"name": "cpu_utilization", "labels": {"instance": "web-02", "cpu": "0"}, "value": "NaN", "timestamp": 1700000710.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "POST", "path": "/api/timeout"}, "value": "+Inf", "timestamp": 1700000720.0}
+{"name": "http_request_duration_seconds", "labels": {}, "value": 0.042, "timestamp": 1700000730.0}
+{"name": "http_requests_total", "labels": {}, "value": 999, "timestamp": 1700000740.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/users?name=\"john\""}, "value": 0.234, "timestamp": 1700000750.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "C:\\logs\\access"}, "value": 0.056, "timestamp": 1700000760.0}
+{"name": "http_request_duration_seconds", "labels": {"method": "GET", "path": "/api/line\nnewline"}, "value": 0.078, "timestamp": 1700000770.0}

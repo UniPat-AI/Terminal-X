@@ -1,0 +1,68 @@
+{
+    "histogram_boundaries": {
+        "http_request_duration_seconds": [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0]
+    },
+    "sliding_windows": [60, 300, 900],
+    "slo_targets": [
+        {
+            "name": "request_latency_p99",
+            "metric": "http_request_duration_seconds",
+            "type": "percentile",
+            "percentile": 99,
+            "threshold": 0.5,
+            "operator": "<=",
+            "description": "99th percentile request latency must be <= 500ms"
+        },
+        {
+            "name": "request_latency_p50",
+            "metric": "http_request_duration_seconds",
+            "type": "percentile",
+            "percentile": 50,
+            "threshold": 0.1,
+            "operator": "<=",
+            "description": "50th percentile request latency must be <= 100ms"
+        },
+        {
+            "name": "error_rate",
+            "metric": "http_errors_total",
+            "type": "ratio",
+            "numerator_labels": {},
+            "denominator_metric": "http_requests_total",
+            "denominator_labels": {},
+            "threshold": 0.05,
+            "operator": "<=",
+            "description": "Error rate must be <= 5%"
+        },
+        {
+            "name": "memory_ceiling",
+            "metric": "memory_usage_bytes",
+            "type": "max_value",
+            "threshold": 1073741824,
+            "operator": "<=",
+            "description": "Memory usage must stay under 1GB"
+        },
+        {
+            "name": "nonexistent_metric_slo",
+            "metric": "nonexistent_metric",
+            "type": "percentile",
+            "percentile": 99,
+            "threshold": 1.0,
+            "operator": "<=",
+            "description": "SLO on a metric that does not exist"
+        }
+    ],
+    "cardinality_limits": {
+        "default": 1000,
+        "http_request_duration_seconds": 50,
+        "http_requests_total": 50,
+        "http_errors_total": 50,
+        "memory_usage_bytes": 20,
+        "cpu_utilization": 20
+    },
+    "export": {
+        "prometheus_file": "/app/output/metrics.prom",
+        "json_file": "/app/output/metrics.json",
+        "slo_report_file": "/app/output/slo_report.json",
+        "cardinality_report_file": "/app/output/cardinality_report.json"
+    }
+}

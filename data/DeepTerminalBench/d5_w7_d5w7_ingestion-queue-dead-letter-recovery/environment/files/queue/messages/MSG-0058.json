@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0058",
+  "event_type": "system_alert",
+  "timestamp": "2025-01-15T09:55:00Z",
+  "priority": "1",
+  "data": {
+    "alert": "network_latency",
+    "source": "router-05",
+    "latency_ms": 450
+  }
+}

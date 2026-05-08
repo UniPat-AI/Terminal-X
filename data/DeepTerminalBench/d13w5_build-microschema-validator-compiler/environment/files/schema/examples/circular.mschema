@@ -1,0 +1,10 @@
+// Circular reference test - this should fail compilation
+type NodeA {
+    name: string required;
+    ref: NodeB required;
+}
+
+type NodeB {
+    value: int required;
+    ref: NodeA required;
+}

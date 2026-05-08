@@ -1,0 +1,18 @@
+{
+  "by_category": [
+    {
+      "category": "Accessories",
+      "valuation": 13747.0
+    },
+    {
+      "category": "Electronics",
+      "valuation": 45117.35
+    },
+    {
+      "category": "Furniture",
+      "valuation": 21488.55
+    }
+  ],
+  "currency": "USD",
+  "total_valuation": 80352.9
+}

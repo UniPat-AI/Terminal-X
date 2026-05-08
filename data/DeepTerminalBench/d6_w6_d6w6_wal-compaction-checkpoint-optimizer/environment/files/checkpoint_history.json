@@ -1,0 +1,52 @@
+[
+  {
+    "checkpoint_id": "ckpt_001",
+    "timestamp": 1709280600,
+    "lsn_start": 1,
+    "lsn_end": 120,
+    "duration_ms": 1567,
+    "pages_flushed": 78,
+    "dirty_pages": 87,
+    "io_bytes": 319488
+  },
+  {
+    "checkpoint_id": "ckpt_002",
+    "timestamp": 1709281200,
+    "lsn_start": 121,
+    "lsn_end": 280,
+    "duration_ms": 1841,
+    "pages_flushed": 78,
+    "dirty_pages": 97,
+    "io_bytes": 319488
+  },
+  {
+    "checkpoint_id": "ckpt_003",
+    "timestamp": 1709281800,
+    "lsn_start": 281,
+    "lsn_end": 450,
+    "duration_ms": 889,
+    "pages_flushed": 79,
+    "dirty_pages": 102,
+    "io_bytes": 323584
+  },
+  {
+    "checkpoint_id": "ckpt_004",
+    "timestamp": 1709282400,
+    "lsn_start": 451,
+    "lsn_end": 620,
+    "duration_ms": 2134,
+    "pages_flushed": 82,
+    "dirty_pages": 111,
+    "io_bytes": 335872
+  },
+  {
+    "checkpoint_id": "ckpt_005",
+    "timestamp": 1709283000,
+    "lsn_start": 621,
+    "lsn_end": 770,
+    "duration_ms": 1852,
+    "pages_flushed": 69,
+    "dirty_pages": 98,
+    "io_bytes": 282624
+  }
+]

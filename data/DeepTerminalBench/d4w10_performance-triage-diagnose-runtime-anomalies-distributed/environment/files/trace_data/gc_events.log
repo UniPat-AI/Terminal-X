@@ -1,0 +1,81 @@
+[2026-02-10 18:00:44.790+08:00] GC type=MINOR heap_before=562mb heap_after=507mb pause_ms=78 cause=Ergonomics
+[2026-02-10 10:01:23.751Z] GC type=MINOR heap_before=521mb heap_after=441mb pause_ms=32 cause=Ergonomics
+[2026-02-10 10:01:50.312Z] GC type=MINOR heap_before=584mb heap_after=528mb pause_ms=24 cause=Metadata GC Threshold
+[2026-02-10 10:01:51.706Z] GC type=MINOR heap_before=713mb heap_after=665mb pause_ms=16 cause=Ergonomics
+[2026-02-10 10:02:42.704] GC type=MAJOR heap_before=679mb heap_after=502mb pause_ms=340 cause=Metadata GC Threshold
+[2026-02-10 18:02:54.536+08:00] GC type=MAJOR heap_before=721mb heap_after=543mb pause_ms=181 cause=G1 Humongous Allocation
+[2026-02-10 18:03:18.103+08:00] GC type=MINOR heap_before=534mb heap_after=502mb pause_ms=29 cause=Ergonomics
+[2026-02-10 10:03:51.184Z] GC type=MINOR heap_before=709mb heap_after=669mb pause_ms=62 cause=Allocation Failure
+[2026-02-10 10:04:30.344Z] GC type=MINOR heap_before=594mb heap_after=527mb pause_ms=11 cause=Ergonomics
+[2026-02-10 10:05:00.811] GC type=MAJOR heap_before=714mb heap_after=673mb pause_ms=405 cause=Allocation Failure
+[2026-02-10 10:05:04.150] GC type=MINOR heap_before=747mb heap_after=702mb pause_ms=292 cause=Allocation Failure
+[2026-02-10 10:05:05.368] GC type=MAJOR heap_before=738mb heap_after=698mb pause_ms=382 cause=G1 Humongous Allocation
+[2026-02-10 10:05:16.096Z] GC type=MINOR heap_before=560mb heap_after=531mb pause_ms=22 cause=Metadata GC Threshold
+[2026-02-10 18:05:54.499+08:00] GC type=MINOR heap_before=578mb heap_after=539mb pause_ms=9 cause=Ergonomics
+[2026-02-10 10:06:06.464Z] GC type=MINOR heap_before=701mb heap_after=665mb pause_ms=46 cause=System.gc()
+[2026-02-10 10:06:16.872Z] GC type=MAJOR heap_before=681mb heap_after=564mb pause_ms=183 cause=System.gc()
+[2026-02-10 18:06:17.325+08:00] GC type=MINOR heap_before=651mb heap_after=583mb pause_ms=45 cause=G1 Humongous Allocation
+[2026-02-10 18:06:30.328+08:00] GC type=MINOR heap_before=611mb heap_after=590mb pause_ms=44 cause=System.gc()
+[2026-02-10 10:06:48.701] GC type=MINOR heap_before=599mb heap_after=572mb pause_ms=11 cause=System.gc()
+[2026-02-10 18:06:57.559+08:00] GC type=MINOR heap_before=621mb heap_after=562mb pause_ms=23 cause=Allocation Failure
+[2026-02-10 10:07:07.671] GC type=MAJOR heap_before=527mb heap_after=346mb pause_ms=131 cause=Metadata GC Threshold
+[2026-02-10 10:07:43.033] GC type=MAJOR heap_before=677mb heap_after=525mb pause_ms=213 cause=System.gc()
+[2026-02-10 10:08:12.586Z] GC type=MINOR heap_before=648mb heap_after=570mb pause_ms=47 cause=G1 Humongous Allocation
+[2026-02-10 10:09:59.888] GC type=MAJOR heap_before=630mb heap_after=465mb pause_ms=463 cause=Allocation Failure
+[2026-02-10 10:10:45.563Z] GC type=MINOR heap_before=547mb heap_after=479mb pause_ms=60 cause=Metadata GC Threshold
+[2026-02-10 10:10:46.496] GC type=MINOR heap_before=627mb heap_after=575mb pause_ms=63 cause=Ergonomics
+[2026-02-10 18:11:56.631+08:00] GC type=MAJOR heap_before=598mb heap_after=442mb pause_ms=122 cause=System.gc()
+[2026-02-10 18:12:13.690+08:00] GC type=MAJOR heap_before=541mb heap_after=428mb pause_ms=185 cause=System.gc()
+[2026-02-10 10:12:31.910] GC type=MINOR heap_before=560mb heap_after=489mb pause_ms=43 cause=Allocation Failure
+[2026-02-10 10:12:51.596Z] GC type=MINOR heap_before=614mb heap_after=591mb pause_ms=41 cause=System.gc()
+[2026-02-10 10:13:01.080Z] GC type=MINOR heap_before=572mb heap_after=496mb pause_ms=60 cause=G1 Humongous Allocation
+[2026-02-10 18:13:15.676+08:00] GC type=MINOR heap_before=626mb heap_after=551mb pause_ms=18 cause=Allocation Failure
+[2026-02-10 10:13:24.672] GC type=MINOR heap_before=648mb heap_after=595mb pause_ms=34 cause=G1 Humongous Allocation
+[2026-02-10 10:13:25.762] GC type=MINOR heap_before=638mb heap_after=575mb pause_ms=50 cause=Metadata GC Threshold
+[2026-02-10 10:13:37.268Z] GC type=MINOR heap_before=595mb heap_after=548mb pause_ms=21 cause=System.gc()
+[2026-02-10 18:14:02.310+08:00] GC type=MAJOR heap_before=674mb heap_after=480mb pause_ms=240 cause=System.gc()
+[2026-02-10 10:15:01.534Z] GC type=MINOR heap_before=701mb heap_after=682mb pause_ms=166 cause=G1 Humongous Allocation
+[2026-02-10 10:15:02.737] GC type=MAJOR heap_before=733mb heap_after=712mb pause_ms=232 cause=G1 Humongous Allocation
+[2026-02-10 18:15:05.596+08:00] GC type=MINOR heap_before=758mb heap_after=713mb pause_ms=240 cause=G1 Humongous Allocation
+[2026-02-10 10:15:21.482Z] GC type=MINOR heap_before=609mb heap_after=542mb pause_ms=73 cause=System.gc()
+[2026-02-10 10:15:26.458] GC type=MAJOR heap_before=541mb heap_after=405mb pause_ms=405 cause=Allocation Failure
+[2026-02-10 10:16:24.572Z] GC type=MINOR heap_before=594mb heap_after=533mb pause_ms=78 cause=System.gc()
+[2026-02-10 10:16:34.196] GC type=MINOR heap_before=525mb heap_after=464mb pause_ms=54 cause=G1 Humongous Allocation
+[2026-02-10 10:17:08.714] GC type=MINOR heap_before=571mb heap_after=508mb pause_ms=55 cause=G1 Humongous Allocation
+[2026-02-10 10:17:40.138] GC type=MINOR heap_before=552mb heap_after=518mb pause_ms=32 cause=Metadata GC Threshold
+[2026-02-10 10:17:56.638] GC type=MINOR heap_before=521mb heap_after=487mb pause_ms=14 cause=Allocation Failure
+[2026-02-10 18:18:30.134+08:00] GC type=MINOR heap_before=646mb heap_after=589mb pause_ms=74 cause=System.gc()
+[2026-02-10 18:18:46.411+08:00] GC type=MINOR heap_before=536mb heap_after=482mb pause_ms=61 cause=Metadata GC Threshold
+[2026-02-10 10:18:47.389] GC type=MINOR heap_before=718mb heap_after=662mb pause_ms=24 cause=System.gc()
+[2026-02-10 10:19:02.761Z] GC type=MAJOR heap_before=517mb heap_after=339mb pause_ms=236 cause=Ergonomics
+[2026-02-10 10:19:09.630] GC type=MINOR heap_before=587mb heap_after=550mb pause_ms=60 cause=Metadata GC Threshold
+[2026-02-10 18:19:21.627+08:00] GC type=MINOR heap_before=667mb heap_after=633mb pause_ms=8 cause=Metadata GC Threshold
+[2026-02-10 18:19:28.409+08:00] GC type=MINOR heap_before=557mb heap_after=491mb pause_ms=46 cause=G1 Humongous Allocation
+[2026-02-10 18:20:16.549+08:00] GC type=MINOR heap_before=684mb heap_after=636mb pause_ms=63 cause=Allocation Failure
+[2026-02-10 10:20:46.246Z] GC type=MINOR heap_before=554mb heap_after=475mb pause_ms=37 cause=Metadata GC Threshold
+[2026-02-10 10:21:11.948Z] GC type=MINOR heap_before=600mb heap_after=559mb pause_ms=19 cause=Metadata GC Threshold
+[2026-02-10 18:21:20.309+08:00] GC type=MINOR heap_before=638mb heap_after=567mb pause_ms=12 cause=Metadata GC Threshold
+[2026-02-10 18:22:25.254+08:00] GC type=MINOR heap_before=542mb heap_after=496mb pause_ms=18 cause=Ergonomics
+[2026-02-10 10:23:22.946] GC type=MINOR heap_before=601mb heap_after=554mb pause_ms=51 cause=Metadata GC Threshold
+[2026-02-10 10:24:19.022] GC type=MINOR heap_before=640mb heap_after=601mb pause_ms=47 cause=G1 Humongous Allocation
+[2026-02-10 10:24:31.750] GC type=MINOR heap_before=705mb heap_after=640mb pause_ms=62 cause=Metadata GC Threshold
+[2026-02-10 10:24:55.787Z] GC type=MAJOR heap_before=734mb heap_after=611mb pause_ms=160 cause=System.gc()
+[2026-02-10 10:25:03.890Z] GC type=MINOR heap_before=750mb heap_after=707mb pause_ms=361 cause=Allocation Failure
+[2026-02-10 18:25:04.574+08:00] GC type=MINOR heap_before=789mb heap_after=752mb pause_ms=312 cause=G1 Humongous Allocation
+[2026-02-10 10:25:05.584] GC type=MAJOR heap_before=724mb heap_after=695mb pause_ms=315 cause=G1 Humongous Allocation
+[2026-02-10 18:25:05.844+08:00] GC type=MAJOR heap_before=688mb heap_after=538mb pause_ms=413 cause=Ergonomics
+[2026-02-10 10:25:06.192] GC type=MAJOR heap_before=778mb heap_after=728mb pause_ms=420 cause=Allocation Failure
+[2026-02-10 10:25:08.019Z] GC type=MAJOR heap_before=746mb heap_after=701mb pause_ms=183 cause=G1 Humongous Allocation
+[2026-02-10 10:25:41.609] GC type=MINOR heap_before=586mb heap_after=548mb pause_ms=55 cause=System.gc()
+[2026-02-10 10:25:51.209] GC type=MINOR heap_before=686mb heap_after=611mb pause_ms=67 cause=Metadata GC Threshold
+[2026-02-10 10:26:07.645] GC type=MINOR heap_before=696mb heap_after=648mb pause_ms=55 cause=Metadata GC Threshold
+[2026-02-10 10:26:17.148Z] GC type=MINOR heap_before=650mb heap_after=595mb pause_ms=73 cause=Allocation Failure
+[2026-02-10 10:26:24.847Z] GC type=MINOR heap_before=695mb heap_after=648mb pause_ms=42 cause=Ergonomics
+[2026-02-10 10:26:35.192] GC type=MINOR heap_before=662mb heap_after=641mb pause_ms=39 cause=Ergonomics
+[2026-02-10 10:26:56.713] GC type=MINOR heap_before=626mb heap_after=565mb pause_ms=6 cause=Allocation Failure
+[2026-02-10 18:29:26.141+08:00] GC type=MINOR heap_before=661mb heap_after=583mb pause_ms=22 cause=G1 Humongous Allocation
+[2026-02-10 10:29:35.468Z] GC type=MINOR heap_before=687mb heap_after=618mb pause_ms=10 cause=Ergonomics
+[2026-02-10 18:29:37.123+08:00] GC type=MINOR heap_before=584mb heap_after=510mb pause_ms=6 cause=G1 Humongous Allocation
+[2026-02-10 18:29:39.148+08:00] GC type=MINOR heap_before=712mb heap_after=666mb pause_ms=44 cause=Metadata GC Threshold
+[2026-02-10 18:29:57.251+08:00] GC type=MAJOR heap_before=685mb heap_after=514mb pause_ms=298 cause=Ergonomics
+[2026-02-10 18:29:59.396+08:00] GC type=MINOR heap_before=641mb heap_after=607mb pause_ms=24 cause=Metadata GC Threshold

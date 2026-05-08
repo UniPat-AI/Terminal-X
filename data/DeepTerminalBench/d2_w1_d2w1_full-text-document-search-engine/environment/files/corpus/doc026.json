@@ -1,0 +1,13 @@
+{
+  "id": "doc026",
+  "title": "Python Async Programming",
+  "body": "Asynchronous programming in Python uses asyncio for concurrent I/O operations. Coroutines defined with async/await handle non-blocking operations. Event loops schedule and execute coroutines. aiohttp provides async HTTP client and server. asyncpg offers async PostgreSQL access. Task groups manage concurrent coroutine execution. Proper error handling prevents silent failures in async code.",
+  "author": "Bob Martinez",
+  "tags": [
+    "python",
+    "async",
+    "concurrency"
+  ],
+  "year": 2024,
+  "category": "programming"
+}

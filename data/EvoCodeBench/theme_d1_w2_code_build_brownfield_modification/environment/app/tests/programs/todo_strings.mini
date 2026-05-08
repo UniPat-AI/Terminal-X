@@ -1,0 +1,7 @@
+// TODO: String escape sequences
+// The lexer should handle \n \t \\ \" in string literals
+print "hello\nworld";
+print "tab\there";
+print "back\\slash";
+print "say \"hi\"";
+print "multi\n\tindented";

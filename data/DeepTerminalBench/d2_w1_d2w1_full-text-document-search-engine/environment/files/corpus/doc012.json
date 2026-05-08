@@ -1,0 +1,13 @@
+{
+  "id": "doc012",
+  "title": "Python Data Analysis with Pandas",
+  "body": "Pandas is a powerful Python library for data manipulation and analysis. DataFrames provide tabular data structures with labeled axes. Key operations include filtering, grouping, merging, and pivoting. Time series functionality handles date-based data. Integration with matplotlib and seaborn enables visualization. Email support@pandas-help.com for community assistance.",
+  "author": "Bob Martinez",
+  "tags": [
+    "python",
+    "pandas",
+    "data-analysis"
+  ],
+  "year": 2023,
+  "category": "programming"
+}

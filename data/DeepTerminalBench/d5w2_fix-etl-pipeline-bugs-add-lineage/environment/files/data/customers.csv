@@ -1,0 +1,201 @@
+customer_id,name,email,age,balance,city,zip_code,phone,product_code,country_code,address,created_at
+1,Diana Smith,diana.smith_1@example.com,33,7391.07,  Phoenix  ,11395,007-555-1520,ABC-123,US,  224 Main St  ,2021-09-20
+2,Alice Jackson,alice.jackson_2@example.com,59,4253.25,Chicago,00851,003-555-7924,DEF-456,CA,  160 Main St  ,2021-06-04
+3,Charlie Anderson,charlie.anderson_3@example.com,72,2718.76,Houston,70284,002-555-7201,ABC-123,DE,  301 Main St  ,2024-06-19
+4,Grace Johnson,grace.johnson_4@example.com,,2964.94,Los Angeles,13238,007-555-5554,GHI-101,FR,  855 Main St  ,2022-03-12
+5,Leo Davis,leo.davis_5@example.com,62,6515.55,  Los Angeles  ,70010,004-555-3677,GHI-101,AU,  277 Main St  ,2024-04-22
+6,José García,jose.garcia_6@example.com,45,5234.50,Houston,00456,001-555-1234,ABC-123,US,456 Oak Ave,2023-06-15
+7,Eve Davis,eve.davis_7@example.com,52,5887.40,  Houston  ,47447,004-555-3266,JKL-202,AU,  94 Main St  ,2020-02-05
+8,Frank Anderson,frank.anderson_8@example.com,42,9961.60,  Phoenix  ,01504,002-555-9797,DEF-456,JP,  657 Main St  ,2022-02-10
+9,Noah Brown,noah.brown_9@example.com,79,7224.84,  San Antonio  ,23416,009-555-2743,DEF-456,JP,  655 Main St  ,2024-10-07
+10,Eve Taylor,eve.taylor_10@example.com,52,9232.10,  Phoenix  ,42487,008-555-1319,ABC-123,CA,  900 Main St  ,2022-04-02
+11,François Dupont,francois.dupont_11@example.com,38,7890.00,Chicago,60601,001-555-5678,DEF-456,FR,789 Elm St,2024-01-20
+12,Grace Jackson,grace.jackson_12@example.com,62,3185.99,  Philadelphia  ,48944,008-555-9479,GHI-101,US,  254 Main St  ,2021-02-11
+13,Alice White,alice.white_13@example.com,55,802.83,  Los Angeles  ,08834,001-555-6413,ABC-123,DE,  244 Main St  ,2022-11-16
+14,Grace Jackson,grace.jackson_14@example.com,77,5804.50,Houston,53354,004-555-2545,ABC-123,FR,  442 Main St  ,2022-07-14
+15,Olivia Smith,olivia.smith_15@example.com,80,700.07,  San Antonio  ,14322,004-555-4139,XYZ-789,DE,  460 Main St  ,2021-07-06
+16,Müller Hans,muller.hans_16@example.com,52,3456.78,Phoenix,85001,001-555-9012,GHI-101,DE,321 Pine Rd,2022-11-30
+17,Peter Thomas,peter.thomas_17@example.com,43,1729.91,Houston,34760,008-555-5673,GHI-101,FR,  981 Main St  ,2024-11-23
+18,Peter Brown,peter.brown_18@example.com,31,5833.88,  Philadelphia  ,41104,001-555-1821,JKL-202,AU,  515 Main St  ,2024-03-02
+19,Quinn Johnson,quinn.johnson_19@example.com,22,6784.60,New York,74668,004-555-1651,JKL-202,US,  430 Main St  ,2024-10-17
+20,Kate Wilson,kate.wilson_20@example.com,63,2729.58,Philadelphia,39321,008-555-6180,ABC-123,US,  470 Main St  ,2024-10-04
+21,Charlie Jackson,JOSE.GARCIA_6@EXAMPLE.COM,34,3555.19,Los Angeles,48434,005-555-3584,GHI-101,JP,  557 Main St  ,2022-10-26
+22,Quinn Smith,quinn.smith_22@example.com,53,6667.55,  Los Angeles  ,34664,002-555-2753,JKL-202,UK,  279 Main St  ,2022-10-07
+23,Kate Davis,kate.davis_23@example.com,72,4936.47,  San Antonio  ,06658,002-555-7939,DEF-456,US,  4 Main St  ,2022-03-21
+24,Ivy Brown,ivy.brown_24@example.com,53,5652.98,Philadelphia,19536,009-555-1590,DEF-456,DE,  566 Main St  ,2021-07-05
+25,Bob Wilson,bob.wilson_25@example.com,77,8620.96,  Los Angeles  ,89399,004-555-2684,DEF-456,JP,  574 Main St  ,2023-10-24
+26,Eve Davis,eve.davis_26@example.com,80,1852.82,Los Angeles,96542,006-555-7745,XYZ-789,CA,  164 Main St  ,2020-07-28
+27,Bob Thomas,bob.thomas_27@example.com,70,3561.62,  San Antonio  ,29831,004-555-1387,XYZ-789,AU,  337 Main St  ,2022-02-25
+28,Ivy Taylor,ivy.taylor_28@example.com,43,8452.25,New York,15118,005-555-3925,JKL-202,CA,  40 Main St  ,2020-10-14
+29,Leo Taylor,leo.taylor_29@example.com,80,3913.43,  Chicago  ,05817,007-555-1027,JKL-202,JP,  552 Main St  ,2021-06-14
+30,Charlie Taylor,charlie.taylor_30@example.com,60,7225.57,Chicago,87410,007-555-6344,GHI-101,FR,  303 Main St  ,2024-03-07
+31,Noah Anderson,noah.anderson_31@example.com,75,5734.14,San Antonio,00053,005-555-5700,XYZ-789,AU,  805 Main St  ,2024-10-21
+32,Kate Thomas,kate.thomas_32@example.com,61,4784.54,  San Antonio  ,96463,003-555-2389,DEF-456,DE,  680 Main St  ,2024-06-03
+33,Henry Wilson,henry.wilson_33@example.com,30,557.52,  Phoenix  ,09545,008-555-7790,JKL-202,UK,  736 Main St  ,2023-08-13
+34,Henry Brown,henry.brown_34@example.com,18,8618.36,  San Antonio  ,55724,004-555-3881,JKL-202,AU,  52 Main St  ,2024-04-28
+35,Diana Thomas,diana.thomas_35@example.com,47,9880.14,  San Antonio  ,58008,009-555-7991,JKL-202,AU,  919 Main St  ,2021-12-28
+36,Peter Thomas,peter.thomas_36@example.com,33,2845.38,  Houston  ,82149,004-555-5499,GHI-101,US,  731 Main St  ,2022-04-09
+37,Kate Taylor,kate.taylor_37@example.com,23,2389.49,  Philadelphia  ,28043,002-555-7797,GHI-101,CA,  556 Main St  ,2023-07-02
+38,Grace Anderson,grace.anderson_38@example.com,67,6985.68,  San Antonio  ,75456,007-555-8814,ABC-123,CA,  306 Main St  ,2023-07-18
+39,Rosa White,rosa.white_39@example.com,49,4414.78,Chicago,87670,007-555-3704,GHI-101,UK,  638 Main St  ,2024-01-13
+40,Sam White,sam.white_40@example.com,23,1443.42,New York,34099,007-555-6363,XYZ-789,AU,  335 Main St  ,2022-07-09
+41,Noah Wilson,noah.wilson_41@example.com,48,,  Chicago  ,29389,002-555-1659,ABC-123,UK,  205 Main St  ,2020-10-05
+42,Henry Brown,henry.brown_42@example.com,25,2257.85,  San Antonio  ,48351,003-555-2876,XYZ-789,CA,  111 Main St  ,2024-01-10
+43,Sam Anderson,sam.anderson_43@example.com,63,5961.77,  Los Angeles  ,13356,005-555-2983,JKL-202,JP,  43 Main St  ,2022-09-14
+44,Leo Johnson,leo.johnson_44@example.com,39,,Houston,13833,007-555-6934,GHI-101,FR,  157 Main St  ,2023-03-24
+45,Quinn Wilson,quinn.wilson_45@example.com,76,4886.63,Philadelphia,77656,005-555-6280,XYZ-789,JP,  958 Main St  ,2020-05-15
+46,Henry Thomas,henry.thomas_46@example.com,60,384.13,  Los Angeles  ,63904,004-555-6813,DEF-456,CA,  287 Main St  ,2024-12-09
+47,Rosa Smith,rosa.smith_47@example.com,30,7228.74,San Antonio,31499,008-555-9041,GHI-101,JP,  18 Main St  ,2020-05-08
+48,Mia Davis,mia.davis_48@example.com,55,5579.38,Philadelphia,72140,006-555-6764,GHI-101,CA,  314 Main St  ,2022-04-04
+49,Grace Taylor,grace.taylor_49@example.com,52,6932.62,Philadelphia,63464,005-555-9595,JKL-202,CA,  103 Main St  ,2021-05-08
+50,Leo Brown,leo.brown_50@example.com,63,2815.68,  Phoenix  ,38290,003-555-9042,ABC-123,JP,  13 Main St  ,2024-05-16
+51,Peter Thomas,peter.thomas_51@example.com,79,9416.53,San Antonio,08564,007-555-9056,ABC-123,DE,  645 Main St  ,2020-03-05
+52,Sam Wilson,sam.wilson_52@example.com,33,7667.99,  San Antonio  ,81057,004-555-9561,GHI-101,AU,  931 Main St  ,2023-05-28
+53,Sam Anderson,sam.anderson_53@example.com,57,9605.08,San Antonio,27235,004-555-5335,ABC-123,UK,  246 Main St  ,2021-09-03
+54,Frank Smith,frank.smith_54@example.com,62,2983.47,Philadelphia,37056,008-555-2166,XYZ-789,CA,  807 Main St  ,2024-11-26
+55,Grace Anderson,grace.anderson_55@example.com,32,9093.27,  New York  ,07816,003-555-6039,JKL-202,FR,  845 Main St  ,2024-05-15
+56,Diana Thomas,diana.thomas_56@example.com,62,2795.24,  Houston  ,10543,001-555-8078,DEF-456,DE,  257 Main St  ,2020-02-08
+57,Sam White,sam.white_57@example.com,66,2768.16,San Antonio,22962,008-555-9502,GHI-101,CA,  186 Main St  ,2024-07-21
+58,Peter Johnson,peter.johnson_58@example.com,44,6734.32,  Chicago  ,53955,008-555-5722,GHI-101,JP,  779 Main St  ,2024-01-15
+59,Charlie Taylor,charlie.taylor_59@example.com,25,4101.33,  New York  ,86200,009-555-8569,GHI-101,US,  193 Main St  ,2024-06-20
+60,Peter Thomas,peter.thomas_60@example.com,31,1397.03,Philadelphia,63532,002-555-1472,JKL-202,JP,  246 Main St  ,2021-05-18
+61,Alice Jackson,alice.jackson_61@example.com,32,9138.01,New York,84896,003-555-9165,DEF-456,DE,  723 Main St  ,2022-07-27
+62,Peter Thomas,peter.thomas_62@example.com,53,1987.04,  Philadelphia  ,17892,002-555-5526,GHI-101,CA,  957 Main St  ,2024-05-27
+63,Alice Wilson,alice.wilson_63@example.com,71,9989.13,Los Angeles,58529,009-555-8935,DEF-456,CA,  566 Main St  ,2024-07-15
+64,Kate Davis,kate.davis_64@example.com,33,2412.27,  New York  ,41704,008-555-7246,GHI-101,FR,  812 Main St  ,2021-08-02
+65,Eve Jackson,eve.jackson_65@example.com,39,8754.48,Phoenix,59890,001-555-3361,GHI-101,JP,  671 Main St  ,2021-02-16
+66,Ivy Taylor,ivy.taylor_66@example.com,43,8532.48,  San Antonio  ,69942,007-555-6188,GHI-101,JP,  555 Main St  ,2020-10-03
+67,Henry Wilson,henry.wilson_67@example.com,65,9785.54,  Philadelphia  ,13173,008-555-3725,DEF-456,US,  48 Main St  ,2022-01-10
+68,Leo Taylor,leo.taylor_68@example.com,33,5702.69,  Los Angeles  ,22946,002-555-7267,JKL-202,FR,  247 Main St  ,2023-10-05
+69,Henry Thomas,henry.thomas_69@example.com,47,193.03,  Chicago  ,88815,009-555-3588,ABC-123,AU,  968 Main St  ,2022-10-10
+70,Noah Wilson,noah.wilson_70@example.com,37,3908.46,Los Angeles,49986,006-555-5847,DEF-456,US,  850 Main St  ,2023-05-01
+71,Sam Smith,sam.smith_71@example.com,65,9051.14,San Antonio,30162,006-555-4588,XYZ-789,DE,  257 Main St  ,2021-11-04
+72,Bob Wilson,bob.wilson_72@example.com,20,7350.36,Chicago,42823,007-555-3877,XYZ-789,UK,  806 Main St  ,2024-06-17
+73,Quinn Wilson,quinn.wilson_73@example.com,34,9447.46,  Chicago  ,97853,006-555-2886,GHI-101,US,  145 Main St  ,2021-11-24
+74,Mia Jackson,mia.jackson_74@example.com,68,2718.14,Chicago,88188,005-555-7242,DEF-456,US,  692 Main St  ,2021-08-01
+75,Tina Jackson,tina.jackson_75@example.com,57,725.85,  Philadelphia  ,39608,007-555-2911,XYZ-789,US,  969 Main St  ,2020-05-16
+76,Diana Johnson,diana.johnson_76@example.com,52,4591.07,  Philadelphia  ,91289,009-555-7866,JKL-202,FR,  745 Main St  ,2021-07-21
+77,Diana Thomas,diana.thomas_77@example.com,78,423.89,Houston,58287,004-555-6942,ABC-123,FR,  377 Main St  ,2024-11-12
+78,Bob Anderson,bob.anderson_78@example.com,79,8495.53,Philadelphia,27801,001-555-1828,DEF-456,UK,  129 Main St  ,2024-04-03
+79,Rosa Davis,rosa.davis_79@example.com,70,3352.74,Phoenix,00371,005-555-3370,XYZ-789,DE,  257 Main St  ,2021-02-22
+80,Alice Brown,alice.brown_80@example.com,,2455.52,Los Angeles,34782,001-555-3076,GHI-101,DE,  117 Main St  ,2020-08-15
+81,Leo Jackson,leo.jackson_81@example.com,46,9459.61,San Antonio,86363,009-555-5941,GHI-101,FR,  988 Main St  ,2020-01-16
+82,Mia Anderson,mia.anderson_82@example.com,49,4491.27,  Chicago  ,79730,003-555-2076,XYZ-789,CA,  640 Main St  ,2024-09-23
+83,Kate Anderson,kate.anderson_83@example.com,51,5104.96,San Antonio,91983,002-555-4522,GHI-101,AU,  910 Main St  ,2021-07-11
+84,Olivia Anderson,olivia.anderson_84@example.com,24,3193.98,Los Angeles,90023,008-555-2099,ABC-123,JP,  88 Main St  ,2020-07-04
+85,Leo Brown,leo.brown_85@example.com,55,5660.67,  Houston  ,46346,007-555-1842,DEF-456,DE,  320 Main St  ,2022-02-19
+86,Quinn Davis,quinn.davis_86@example.com,48,1171.36,  Chicago  ,15058,005-555-4705,GHI-101,JP,  575 Main St  ,2024-10-22
+87,Rosa Smith,rosa.smith_87@example.com,60,2747.73,Philadelphia,99930,005-555-6567,DEF-456,US,  186 Main St  ,2021-10-22
+88,Mia Johnson,mia.johnson_88@example.com,58,1008.40,  Houston  ,55028,008-555-6585,XYZ-789,CA,  320 Main St  ,2022-10-20
+89,Charlie Smith,charlie.smith_89@example.com,66,6772.29,Philadelphia,55576,008-555-8242,GHI-101,CA,  221 Main St  ,2024-02-12
+90,Noah Johnson,noah.johnson_90@example.com,61,5316.65,Los Angeles,51807,001-555-1125,XYZ-789,CA,  969 Main St  ,2021-03-25
+91,Ivy Wilson,ivy.wilson_91@example.com,18,4363.48,Phoenix,92231,004-555-9196,JKL-202,JP,  685 Main St  ,2022-02-13
+92,Bob Anderson,bob.anderson_92@example.com,,8634.89,  Phoenix  ,53008,007-555-5743,ABC-123,AU,  22 Main St  ,2022-03-26
+93,Tina Thomas,tina.thomas_93@example.com,76,4423.45,Houston,77184,007-555-9584,ABC-123,AU,  892 Main St  ,2022-12-11
+94,Henry Taylor,henry.taylor_94@example.com,22,1228.86,  San Antonio  ,45793,006-555-3419,XYZ-789,US,  150 Main St  ,2022-04-06
+95,Tina Brown,tina.brown_95@example.com,59,9517.79,  Houston  ,98886,008-555-6295,DEF-456,UK,  451 Main St  ,2020-08-15
+96,Jack Wilson,jack.wilson_96@example.com,40,3173.04,New York,48331,005-555-2257,ABC-123,DE,  609 Main St  ,2024-07-15
+97,Sam Jackson,sam.jackson_97@example.com,65,4552.36,  Philadelphia  ,24672,006-555-8792,JKL-202,UK,  981 Main St  ,2020-08-04
+98,Kate Johnson,kate.johnson_98@example.com,29,7105.45,  Phoenix  ,68517,003-555-6962,DEF-456,CA,  397 Main St  ,2023-06-22
+99,Tina Smith,tina.smith_99@example.com,59,3363.94,  Houston  ,37243,005-555-3463,DEF-456,US,  597 Main St  ,2021-06-10
+100,Mia Brown,mia.brown_100@example.com,78,5633.33,  Chicago  ,16750,009-555-2531,GHI-101,DE,  371 Main St  ,2020-06-10
+101,Frank Davis,frank.davis_101@example.com,67,2342.78,New York,38770,002-555-9317,JKL-202,JP,  757 Main St  ,2024-01-22
+102,Kate White,kate.white_102@example.com,42,1890.38,  Phoenix  ,21697,008-555-1715,GHI-101,CA,  693 Main St  ,2021-08-20
+103,Jack Thomas,jack.thomas_103@example.com,33,8105.38,San Antonio,25430,006-555-8218,GHI-101,JP,  289 Main St  ,2023-09-17
+104,Noah Brown,noah.brown_104@example.com,69,8742.72,Houston,48655,009-555-2680,JKL-202,JP,  128 Main St  ,2022-02-25
+105,Frank Wilson,frank.wilson_105@example.com,50,4430.98,  Los Angeles  ,59130,006-555-1436,GHI-101,US,  406 Main St  ,2024-06-08
+106,Mia Johnson,mia.johnson_106@example.com,19,1080.92,  Chicago  ,19142,003-555-1627,DEF-456,JP,  484 Main St  ,2021-12-16
+107,Olivia White,olivia.white_107@example.com,,2633.65,  Phoenix  ,95320,009-555-7934,ABC-123,JP,  296 Main St  ,2021-05-04
+108,Bob Davis,bob.davis_108@example.com,68,721.79,  Houston  ,78215,009-555-1269,JKL-202,DE,  248 Main St  ,2021-05-14
+109,Alice White,alice.white_109@example.com,54,6677.28,Chicago,08870,009-555-9914,JKL-202,JP,  520 Main St  ,2024-01-13
+110,Peter Smith,peter.smith_110@example.com,80,7498.43,New York,45193,004-555-2698,JKL-202,FR,  775 Main St  ,2022-03-02
+111,Leo Jackson,leo.jackson_111@example.com,59,7813.51,Philadelphia,62722,003-555-3209,ABC-123,FR,  795 Main St  ,2023-01-10
+112,Grace Smith,grace.smith_112@example.com,74,9340.37,  San Antonio  ,71176,008-555-5150,ABC-123,JP,  663 Main St  ,2021-05-12
+113,Bob Taylor,bob.taylor_113@example.com,69,8905.92,  Houston  ,44438,003-555-9129,GHI-101,CA,  947 Main St  ,2024-05-26
+114,Charlie Anderson,charlie.anderson_114@example.com,56,1886.52,New York,10494,006-555-5843,DEF-456,AU,  618 Main St  ,2023-03-23
+115,Olivia Taylor,olivia.taylor_115@example.com,64,3590.34,  Chicago  ,83816,001-555-2229,GHI-101,CA,  526 Main St  ,2021-01-05
+116,Tina Thomas,tina.thomas_116@example.com,,7807.30,Houston,74349,001-555-3513,GHI-101,CA,  381 Main St  ,2023-02-19
+117,Eve Jackson,eve.jackson_117@example.com,38,2571.16,Philadelphia,24385,008-555-9482,GHI-101,DE,  121 Main St  ,2022-05-23
+118,Olivia Davis,olivia.davis_118@example.com,36,9986.43,Los Angeles,09706,008-555-3828,GHI-101,US,  830 Main St  ,2022-11-12
+119,Charlie Jackson,charlie.jackson_119@example.com,75,1659.30,  Philadelphia  ,83584,003-555-6922,JKL-202,UK,  125 Main St  ,2021-03-08
+120,Peter Smith,peter.smith_120@example.com,54,8056.25,  Phoenix  ,11300,002-555-6067,GHI-101,FR,  737 Main St  ,2023-09-14
+121,Noah White,noah.white_121@example.com,80,834.23,Phoenix,45156,003-555-3981,XYZ-789,AU,  515 Main St  ,2020-02-17
+122,Eve Wilson,eve.wilson_122@example.com,38,2332.16,  Phoenix  ,37230,002-555-5105,XYZ-789,FR,  980 Main St  ,2024-05-05
+123,Jack White,jack.white_123@example.com,50,5958.90,  Los Angeles  ,86341,006-555-1674,ABC-123,US,  47 Main St  ,2024-05-21
+124,Grace White,grace.white_124@example.com,58,8901.07,  Philadelphia  ,39596,008-555-5012,GHI-101,CA,  465 Main St  ,2020-12-02
+125,Frank Thomas,frank.thomas_125@example.com,47,6105.94,Philadelphia,41853,006-555-7532,XYZ-789,JP,  380 Main St  ,2024-09-04
+126,Kate Davis,kate.davis_126@example.com,35,1494.69,Houston,80658,007-555-5067,XYZ-789,JP,  336 Main St  ,2024-12-11
+127,Grace Brown,grace.brown_127@example.com,50,8802.85,New York,51543,009-555-8491,XYZ-789,UK,  598 Main St  ,2022-01-02
+128,Jack Thomas,jack.thomas_128@example.com,71,4758.81,  San Antonio  ,14089,007-555-3194,DEF-456,FR,  375 Main St  ,2023-06-02
+129,Mia Smith,mia.smith_129@example.com,30,2957.16,Houston,72070,005-555-2946,XYZ-789,US,  404 Main St  ,2022-06-18
+130,Leo Brown,leo.brown_130@example.com,50,498.52,Philadelphia,43652,008-555-9508,GHI-101,UK,  621 Main St  ,2024-03-11
+131,Tina Taylor,tina.taylor_131@example.com,57,3062.42,San Antonio,66809,009-555-9025,JKL-202,CA,  487 Main St  ,2020-06-11
+132,Diana Anderson,diana.anderson_132@example.com,68,8733.78,  Phoenix  ,62205,005-555-4728,ABC-123,DE,  492 Main St  ,2021-09-21
+133,Tina Anderson,tina.anderson_133@example.com,61,5768.45,  Los Angeles  ,02482,008-555-6139,GHI-101,UK,  423 Main St  ,2021-07-17
+134,Tina Thomas,tina.thomas_134@example.com,65,7087.17,  Phoenix  ,42604,008-555-9609,GHI-101,CA,  980 Main St  ,2021-08-18
+135,Kate Jackson,kate.jackson_135@example.com,67,6839.38,  Chicago  ,79963,008-555-4150,XYZ-789,CA,  572 Main St  ,2022-04-10
+136,Jack Davis,jack.davis_136@example.com,49,3553.15,  San Antonio  ,94589,005-555-5715,ABC-123,DE,  693 Main St  ,2024-07-13
+137,Leo Brown,leo.brown_137@example.com,36,882.39,  Philadelphia  ,33612,008-555-4505,XYZ-789,JP,  552 Main St  ,2022-09-23
+138,Ivy Brown,ivy.brown_138@example.com,65,2500.33,  Phoenix  ,29579,004-555-1860,ABC-123,AU,  339 Main St  ,2023-02-22
+139,Eve Smith,eve.smith_139@example.com,80,4128.38,  Houston  ,62580,004-555-5706,DEF-456,CA,  662 Main St  ,2020-02-21
+140,Sam Davis,sam.davis_140@example.com,64,469.25,  Houston  ,23040,001-555-7504,GHI-101,UK,  960 Main St  ,2022-01-01
+141,Jack White,jack.white_141@example.com,77,2917.16,  Phoenix  ,68723,008-555-3198,JKL-202,AU,  280 Main St  ,2021-02-11
+142,Frank Thomas,frank.thomas_142@example.com,63,7392.52,  Phoenix  ,88395,004-555-3875,JKL-202,JP,  655 Main St  ,2023-07-17
+143,Kate Johnson,kate.johnson_143@example.com,24,1492.06,Los Angeles,00895,005-555-7284,XYZ-789,AU,  772 Main St  ,2022-06-10
+144,Sam White,sam.white_144@example.com,,6958.41,New York,61000,005-555-3616,GHI-101,FR,  515 Main St  ,2022-12-04
+145,Jack Taylor,jack.taylor_145@example.com,32,4834.00,Phoenix,48971,007-555-9998,GHI-101,JP,  551 Main St  ,2021-04-22
+146,Tina Johnson,tina.johnson_146@example.com,51,873.22,  New York  ,71781,009-555-4312,JKL-202,DE,  154 Main St  ,2021-06-28
+147,Quinn Thomas,quinn.thomas_147@example.com,31,4939.40,  Houston  ,07292,008-555-3161,JKL-202,AU,  468 Main St  ,2024-01-18
+148,Olivia Wilson,olivia.wilson_148@example.com,43,129.85,New York,05936,007-555-6644,ABC-123,DE,  62 Main St  ,2020-08-02
+149,Jack Anderson,jack.anderson_149@example.com,26,9785.50,  Houston  ,49081,007-555-8348,GHI-101,AU,  83 Main St  ,2024-03-21
+150,Leo Johnson,leo.johnson_150@example.com,52,1360.74,  San Antonio  ,00455,001-555-5888,GHI-101,FR,  737 Main St  ,2024-07-18
+151,Mia Davis,mia.davis_151@example.com,40,1965.96,  San Antonio  ,14790,001-555-7868,JKL-202,JP,  959 Main St  ,2020-04-07
+152,Charlie Johnson,charlie.johnson_152@example.com,46,7062.53,Philadelphia,05798,007-555-8191,XYZ-789,DE,  223 Main St  ,2020-03-17
+153,Jack Davis,jack.davis_153@example.com,64,5817.00,  San Antonio  ,42030,004-555-5944,XYZ-789,FR,  534 Main St  ,2021-07-10
+154,Ivy Smith,ivy.smith_154@example.com,55,9124.62,  Houston  ,72856,008-555-1768,DEF-456,FR,  688 Main St  ,2023-09-11
+155,Noah Anderson,noah.anderson_155@example.com,42,5425.49,Los Angeles,39418,003-555-8586,ABC-123,DE,  423 Main St  ,2023-09-17
+156,Eve Anderson,eve.anderson_156@example.com,31,882.80,Chicago,12119,009-555-4120,ABC-123,CA,  387 Main St  ,2024-10-02
+157,Charlie Davis,charlie.davis_157@example.com,55,5632.62,San Antonio,43642,005-555-1251,XYZ-789,UK,  986 Main St  ,2020-12-25
+158,Peter Davis,peter.davis_158@example.com,63,9159.75,  San Antonio  ,37101,007-555-8639,JKL-202,FR,  368 Main St  ,2022-05-12
+159,Quinn Thomas,quinn.thomas_159@example.com,69,4747.96,  Los Angeles  ,48589,006-555-7781,ABC-123,DE,  885 Main St  ,2021-12-05
+160,Alice Wilson,alice.wilson_160@example.com,55,4234.02,Chicago,30149,007-555-5026,GHI-101,DE,  671 Main St  ,2022-05-25
+161,Peter Thomas,peter.thomas_161@example.com,64,1775.73,  Houston  ,24123,009-555-1962,JKL-202,US,  860 Main St  ,2020-11-02
+162,Alice Anderson,alice.anderson_162@example.com,58,7100.98,Phoenix,59770,006-555-1990,JKL-202,FR,  683 Main St  ,2024-08-22
+163,Peter Smith,peter.smith_163@example.com,,217.32,  Chicago  ,70220,005-555-1280,JKL-202,JP,  715 Main St  ,2023-03-04
+164,Diana Jackson,diana.jackson_164@example.com,30,2598.94,San Antonio,52022,002-555-7112,GHI-101,AU,  579 Main St  ,2021-12-08
+165,Jack Johnson,jack.johnson_165@example.com,72,413.68,Houston,72443,008-555-1919,ABC-123,FR,  176 Main St  ,2020-08-28
+166,Noah Taylor,noah.taylor_166@example.com,72,8958.43,  Los Angeles  ,27710,008-555-5441,ABC-123,US,  701 Main St  ,2022-09-19
+167,Bob Brown,bob.brown_167@example.com,38,,Los Angeles,98599,007-555-2260,DEF-456,UK,  578 Main St  ,2021-10-27
+168,Mia Jackson,mia.jackson_168@example.com,66,7925.93,  New York  ,65639,006-555-1879,ABC-123,AU,  238 Main St  ,2020-06-20
+169,Tina White,tina.white_169@example.com,67,6377.82,  Houston  ,64304,004-555-6829,JKL-202,AU,  443 Main St  ,2021-11-19
+170,Mia Johnson,mia.johnson_170@example.com,36,7159.77,Los Angeles,49807,003-555-7383,DEF-456,CA,  110 Main St  ,2020-01-10
+171,Olivia Taylor,olivia.taylor_171@example.com,24,1955.18,Phoenix,67166,007-555-2692,ABC-123,US,  363 Main St  ,2024-02-20
+172,Tina Taylor,tina.taylor_172@example.com,18,3939.22,Phoenix,31816,009-555-3778,GHI-101,UK,  143 Main St  ,2022-05-09
+173,Peter Brown,peter.brown_173@example.com,45,3067.55,  Chicago  ,32990,004-555-9123,JKL-202,DE,  201 Main St  ,2023-02-05
+174,Jack Smith,jack.smith_174@example.com,39,3860.91,  Houston  ,43874,007-555-3230,DEF-456,CA,  618 Main St  ,2021-08-11
+175,Frank Anderson,frank.anderson_175@example.com,36,6365.73,  San Antonio  ,31775,006-555-7161,DEF-456,JP,  805 Main St  ,2023-06-04
+176,Sam Davis,sam.davis_176@example.com,52,7699.42,Philadelphia,60505,004-555-8183,DEF-456,JP,  710 Main St  ,2020-07-22
+177,Peter Brown,peter.brown_177@example.com,33,1626.02,Houston,09694,008-555-8851,JKL-202,AU,  548 Main St  ,2024-12-14
+178,Rosa Smith,rosa.smith_178@example.com,41,8141.74,  New York  ,14335,004-555-6816,XYZ-789,FR,  628 Main St  ,2020-10-21
+179,Mia Taylor,mia.taylor_179@example.com,45,1076.20,Philadelphia,67999,009-555-4621,GHI-101,CA,  401 Main St  ,2023-11-19
+180,Quinn Brown,quinn.brown_180@example.com,19,3024.78,  New York  ,15213,003-555-6707,DEF-456,CA,  467 Main St  ,2021-09-16
+181,Leo Thomas,leo.thomas_181@example.com,64,3257.20,San Antonio,93163,002-555-1370,DEF-456,FR,  112 Main St  ,2021-12-08
+182,Quinn Brown,quinn.brown_182@example.com,39,9588.78,Houston,82543,003-555-4053,GHI-101,AU,  30 Main St  ,2024-04-15
+183,Sam Anderson,sam.anderson_183@example.com,63,2855.61,  San Antonio  ,08200,002-555-9796,XYZ-789,CA,  334 Main St  ,2021-08-04
+184,Ivy Thomas,ivy.thomas_184@example.com,58,3947.53,New York,45603,006-555-8501,JKL-202,UK,  834 Main St  ,2022-10-19
+185,Charlie Brown,charlie.brown_185@example.com,33,1912.14,  Phoenix  ,50916,007-555-3258,JKL-202,AU,  434 Main St  ,2021-08-21
+186,Rosa Brown,rosa.brown_186@example.com,49,1952.28,  Phoenix  ,07026,006-555-1157,GHI-101,UK,  200 Main St  ,2023-09-17
+187,Peter Anderson,peter.anderson_187@example.com,44,4494.13,Phoenix,04044,004-555-5785,ABC-123,CA,  231 Main St  ,2024-05-06
+188,Olivia White,olivia.white_188@example.com,67,5156.98,  Chicago  ,71186,006-555-9880,ABC-123,JP,  737 Main St  ,2023-09-07
+189,Noah Johnson,noah.johnson_189@example.com,59,3047.32,  Houston  ,34447,006-555-2425,GHI-101,JP,  121 Main St  ,2021-04-26
+190,Sam Taylor,sam.taylor_190@example.com,57,1743.22,Los Angeles,27124,001-555-6747,JKL-202,CA,  612 Main St  ,2024-03-11
+191,Jack Wilson,jack.wilson_191@example.com,78,9856.33,  New York  ,17771,007-555-1971,DEF-456,JP,  672 Main St  ,2021-12-28
+192,Eve Davis,eve.davis_192@example.com,38,7638.59,  Houston  ,18634,005-555-7786,GHI-101,AU,  78 Main St  ,2020-07-17
+193,Ivy Taylor,ivy.taylor_193@example.com,49,124.48,  Philadelphia  ,12208,008-555-6869,ABC-123,JP,  548 Main St  ,2023-04-14
+194,Grace Thomas,grace.thomas_194@example.com,71,5518.37,San Antonio,63614,006-555-1793,ABC-123,US,  642 Main St  ,2023-01-04
+195,Frank Thomas,frank.thomas_195@example.com,79,9957.37,  Philadelphia  ,39566,003-555-5489,ABC-123,FR,  370 Main St  ,2022-02-12
+196,Frank Smith,frank.smith_196@example.com,37,7576.80,New York,92235,002-555-1017,XYZ-789,AU,  80 Main St  ,2021-10-08
+197,Quinn Thomas,quinn.thomas_197@example.com,,8189.38,  Houston  ,90968,003-555-8826,ABC-123,UK,  393 Main St  ,2020-12-26
+198,Diana Johnson,diana.johnson_198@example.com,74,3888.94,  San Antonio  ,17451,003-555-2120,JKL-202,DE,  9 Main St  ,2024-11-06
+199,Olivia Taylor,olivia.taylor_199@example.com,58,9206.95,  Houston  ,28474,002-555-2646,XYZ-789,JP,  127 Main St  ,2024-12-13
+200,Leo Anderson,leo.anderson_200@example.com,26,6481.74,Phoenix,78644,005-555-1439,DEF-456,UK,  531 Main St  ,2024-09-07

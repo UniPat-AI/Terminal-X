@@ -1,0 +1,13 @@
+{
+  "id": "doc018",
+  "title": "CI/CD Pipeline Best Practices",
+  "body": "Continuous integration and continuous deployment pipelines automate software delivery. Build stages compile code and run unit tests. Integration testing verifies component interactions. Static analysis catches code quality issues. Artifact management stores versioned build outputs. Blue-green and canary deployment strategies reduce release risk. Pipeline-as-code keeps CI/CD configuration version controlled.",
+  "author": "Henry Zhang",
+  "tags": [
+    "devops",
+    "cicd",
+    "automation"
+  ],
+  "year": 2023,
+  "category": "devops"
+}

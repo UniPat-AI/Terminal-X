@@ -1,0 +1,4 @@
+[2026-02-23 00:01:00] INFO: Starting backup job incr_20260223_000000 for service app-data
+[2026-02-23 00:01:00] INFO: Backup type: incremental, parent: incr_20260222_120000
+[2026-02-23 01:01:00] WARN: Backup job incr_20260223_000000 timed out after 3600s
+[2026-02-23 01:01:00] WARN: Partial data may remain on backup volume.

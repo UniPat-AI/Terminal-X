@@ -1,0 +1,82 @@
+version = "1.0"
+
+[metadata]
+name = "deterministic-data-pipeline-go"
+version = "1.0.0"
+difficulty = "hard"
+category = "data-engineering-reproducibility"
+
+[metadata.multiround]
+num_rounds = 15
+
+[[metadata.multiround.rounds]]
+round = 1
+change_types = ["extension"]
+
+[[metadata.multiround.rounds]]
+round = 2
+change_types = ["extension"]
+
+[[metadata.multiround.rounds]]
+round = 3
+change_types = ["extension", "correction"]
+
+[[metadata.multiround.rounds]]
+round = 4
+change_types = ["extension"]
+
+[[metadata.multiround.rounds]]
+round = 5
+change_types = ["extension", "conflict"]
+
+[[metadata.multiround.rounds]]
+round = 6
+change_types = ["extension"]
+
+[[metadata.multiround.rounds]]
+round = 7
+change_types = ["extension", "correction"]
+
+[[metadata.multiround.rounds]]
+round = 8
+change_types = ["extension"]
+
+[[metadata.multiround.rounds]]
+round = 9
+change_types = ["extension"]
+
+[[metadata.multiround.rounds]]
+round = 10
+change_types = ["extension", "conflict"]
+
+[[metadata.multiround.rounds]]
+round = 11
+change_types = ["extension"]
+
+[[metadata.multiround.rounds]]
+round = 12
+change_types = ["extension", "correction"]
+
+[[metadata.multiround.rounds]]
+round = 13
+change_types = ["extension"]
+
+[[metadata.multiround.rounds]]
+round = 14
+change_types = ["extension"]
+
+[[metadata.multiround.rounds]]
+round = 15
+change_types = ["extension", "conflict"]
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

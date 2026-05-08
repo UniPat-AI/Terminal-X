@@ -1,0 +1,14 @@
+{
+  "id": "doc007",
+  "title": "Web Application Security Fundamentals",
+  "body": "Web security involves protecting applications from threats like SQL injection, cross-site scripting (XSS), and cross-site request forgery (CSRF). Input validation, parameterized queries, and output encoding are essential defenses. HTTPS encrypts data in transit. The OWASP Top 10 provides a standard awareness document for web application security risks.",
+  "author": "Grace Park",
+  "tags": [
+    "security",
+    "web",
+    "owasp",
+    "vulnerabilities"
+  ],
+  "year": 2023,
+  "category": "security"
+}

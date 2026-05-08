@@ -1,0 +1,10 @@
+{
+  "name": "target_16",
+  "type": "binary",
+  "sources": [
+    "source_files/module_4/service_6.py",
+    "source_files/module_4/service_7.py",
+    "source_files/module_4/service_8.py"
+  ],
+  "dependencies": ["target_11", "target_14"]
+}

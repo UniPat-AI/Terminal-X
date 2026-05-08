@@ -1,0 +1,12 @@
+{
+  "event_id": "evt-0035",
+  "event_type": "metric",
+  "event_timestamp": "2025-01-15T09:35:00Z",
+  "priority": 4,
+  "source_system": "data_collector",
+  "data": {
+    "metric": "disk_iops",
+    "value": 15200,
+    "host": "storage-01"
+  }
+}

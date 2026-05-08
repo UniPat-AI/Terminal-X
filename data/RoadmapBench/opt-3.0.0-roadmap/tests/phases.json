@@ -1,0 +1,35 @@
+{
+  "phases": [
+    {
+      "name": "Phase 1: Unified Distribution Classes",
+      "weight": 2,
+      "test_file": "test_01_distributions.py",
+      "description": "FloatDistribution and IntDistribution replacing 5 legacy distribution types"
+    },
+    {
+      "name": "Phase 2: Quasi-Monte Carlo Sampler",
+      "weight": 1,
+      "test_file": "test_02_qmc_sampler.py",
+      "description": "QMCSampler with Sobol and Halton low-discrepancy sequences"
+    },
+    {
+      "name": "Phase 3: NSGA-II Crossover Operators",
+      "weight": 3,
+      "test_file": "test_03_nsgaii_crossover.py",
+      "description": "6 crossover operators (Uniform, BLXAlpha, SBX, SPX, UNDX, VSBX) with NSGAIISampler integration"
+    },
+    {
+      "name": "Phase 4: TPE Constrained Optimization",
+      "weight": 2,
+      "test_file": "test_04_tpe_constraints.py",
+      "description": "constraints_func parameter for TPESampler with constraint-aware sampling"
+    },
+    {
+      "name": "Phase 5: Visualization Enhancements",
+      "weight": 1,
+      "test_file": "test_05_visualization.py",
+      "description": "Constraint-aware Pareto-front plots and multi-study optimization history"
+    }
+  ],
+  "total_weight": 9
+}

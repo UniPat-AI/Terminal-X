@@ -1,0 +1,14 @@
+{
+  "id": "doc005",
+  "title": "TCP/IP Networking Essentials",
+  "body": "The TCP/IP protocol suite forms the backbone of internet communication. TCP provides reliable, ordered delivery of data streams between applications. IP handles addressing and routing of packets across networks. The model consists of four layers: link, internet, transport, and application. Understanding socket programming is essential for network application development.",
+  "author": "Eve Johnson",
+  "tags": [
+    "networking",
+    "tcp",
+    "ip",
+    "protocols"
+  ],
+  "year": 2021,
+  "category": "networking"
+}

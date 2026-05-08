@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0021",
+  "event_type": "metric",
+  "event_timestamp": "2025-01-15T11:50:35Z",
+  "priority": 4,
+  "source_system": "monitoring_agent",
+  "data": {
+    "key": "value_21",
+    "host": "srv-07"
+  }
+}

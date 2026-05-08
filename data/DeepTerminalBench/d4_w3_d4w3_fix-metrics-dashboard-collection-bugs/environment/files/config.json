@@ -1,0 +1,81 @@
+{
+  "reference_time": 1700010000,
+  "alert_rules": [
+    {
+      "name": "high_cpu",
+      "metric": "cpu_usage_percent|service=api-gateway",
+      "type": "threshold",
+      "stat": "avg",
+      "operator": ">",
+      "value": 80.0,
+      "severity": "warning"
+    },
+    {
+      "name": "high_error_rate",
+      "metric": "error_rate|service=payment-service",
+      "type": "threshold",
+      "stat": "max",
+      "operator": ">",
+      "value": 0.10,
+      "severity": "critical"
+    },
+    {
+      "name": "disk_space_warning",
+      "metric": "disk_usage_percent|service=data-processor",
+      "type": "threshold",
+      "stat": "max",
+      "operator": ">",
+      "value": 75.0,
+      "severity": "warning"
+    },
+    {
+      "name": "request_rate_spike",
+      "metric": "http_requests_total|method=GET,path=/api/users,service=api-gateway",
+      "type": "rate_change",
+      "operator": ">",
+      "value": 5.0,
+      "severity": "warning"
+    },
+    {
+      "name": "missing_health_check",
+      "metric": "health_check_status|service=auth-service",
+      "type": "absent",
+      "for_seconds": 300,
+      "severity": "critical"
+    }
+  ],
+  "dashboard_panels": [
+    {
+      "type": "sparkline",
+      "title": "CPU Usage (api-gateway)",
+      "metric": "cpu_usage_percent",
+      "label_key": "service=api-gateway",
+      "width": 30,
+      "height": 6
+    },
+    {
+      "type": "sparkline",
+      "title": "Batch Size (data-processor)",
+      "metric": "batch_size",
+      "label_key": "service=data-processor",
+      "width": 30,
+      "height": 6
+    },
+    {
+      "type": "status",
+      "title": "Service Health",
+      "metrics": [
+        "cpu_usage_percent",
+        "memory_usage_mb",
+        "disk_usage_percent"
+      ],
+      "thresholds": {"warning": 70, "critical": 90}
+    },
+    {
+      "type": "topn",
+      "title": "Top Metrics by Average",
+      "metric_prefix": "",
+      "n": 5
+    }
+  ]
+}

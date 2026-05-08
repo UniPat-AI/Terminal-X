@@ -1,0 +1,24 @@
+{
+  "services": {
+    "service_a": {
+      "name": "API Gateway",
+      "type": "gateway",
+      "dependencies": ["service_b", "service_c"]
+    },
+    "service_b": {
+      "name": "Order Service",
+      "type": "backend",
+      "dependencies": ["service_c", "service_d"]
+    },
+    "service_c": {
+      "name": "Payment Service",
+      "type": "backend",
+      "dependencies": ["service_d"]
+    },
+    "service_d": {
+      "name": "Database Service",
+      "type": "database",
+      "dependencies": []
+    }
+  }
+}

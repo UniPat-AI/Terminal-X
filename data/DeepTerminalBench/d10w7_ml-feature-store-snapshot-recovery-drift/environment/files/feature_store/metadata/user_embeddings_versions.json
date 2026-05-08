@@ -1,0 +1,123 @@
+[
+  {
+    "group_name": "user_embeddings",
+    "version_id": "v1",
+    "timestamp": "2025-12-01T00:00:00",
+    "timestamp_epoch": 1764518400,
+    "row_count": 50,
+    "schema_hash": "23aa40e03677d12a",
+    "status": "complete",
+    "columns": [
+      {
+        "name": "user_id",
+        "type": "int"
+      },
+      {
+        "name": "embedding_dim_0",
+        "type": "float"
+      },
+      {
+        "name": "embedding_dim_1",
+        "type": "float"
+      },
+      {
+        "name": "embedding_dim_2",
+        "type": "float"
+      },
+      {
+        "name": "embedding_dim_3",
+        "type": "float"
+      },
+      {
+        "name": "model_version",
+        "type": "str"
+      },
+      {
+        "name": "computed_epoch",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "group_name": "user_embeddings",
+    "version_id": "v2",
+    "timestamp": "2025-12-08T00:00:00",
+    "timestamp_epoch": 1765123200,
+    "row_count": 55,
+    "schema_hash": "23aa40e03677d12a",
+    "status": "complete",
+    "columns": [
+      {
+        "name": "user_id",
+        "type": "int"
+      },
+      {
+        "name": "embedding_dim_0",
+        "type": "float"
+      },
+      {
+        "name": "embedding_dim_1",
+        "type": "float"
+      },
+      {
+        "name": "embedding_dim_2",
+        "type": "float"
+      },
+      {
+        "name": "embedding_dim_3",
+        "type": "float"
+      },
+      {
+        "name": "model_version",
+        "type": "str"
+      },
+      {
+        "name": "computed_epoch",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "group_name": "user_embeddings",
+    "version_id": "v3",
+    "timestamp": "2025-12-15T00:00:00",
+    "timestamp_epoch": 1765728000,
+    "row_count": 55,
+    "schema_hash": "3504cca2fab5b887",
+    "status": "complete",
+    "columns": [
+      {
+        "name": "user_id",
+        "type": "int"
+      },
+      {
+        "name": "embedding_dim_0",
+        "type": "float"
+      },
+      {
+        "name": "embedding_dim_1",
+        "type": "float"
+      },
+      {
+        "name": "embedding_dim_2",
+        "type": "float"
+      },
+      {
+        "name": "embedding_dim_3",
+        "type": "float"
+      },
+      {
+        "name": "model_version",
+        "type": "str"
+      },
+      {
+        "name": "computed_epoch",
+        "type": "int"
+      },
+      {
+        "name": "embedding_dim_4",
+        "type": "float"
+      }
+    ]
+  }
+]

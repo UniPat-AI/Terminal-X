@@ -1,0 +1,83 @@
+states = ["off", "standby", "heating", "cooling", "fan_only", "malfunction"]
+initial_state = "off"
+terminal_states = ["malfunction"]
+
+[[transitions]]
+from = "off"
+event = "power_on"
+to = "standby"
+action = "initialize"
+
+[[transitions]]
+from = "standby"
+event = "set_heat"
+to = "heating"
+action = "start_heater"
+guard = "temp_below_target"
+
+[[transitions]]
+from = "standby"
+event = "set_cool"
+to = "cooling"
+action = "start_compressor"
+guard = "temp_above_target"
+
+[[transitions]]
+from = "standby"
+event = "set_fan"
+to = "fan_only"
+action = "start_fan"
+
+[[transitions]]
+from = "heating"
+event = "target_reached"
+to = "standby"
+action = "stop_heater"
+
+[[transitions]]
+from = "cooling"
+event = "target_reached"
+to = "standby"
+action = "stop_compressor"
+
+[[transitions]]
+from = "fan_only"
+event = "stop_fan"
+to = "standby"
+action = "stop_fan_motor"
+
+[[transitions]]
+from = "heating"
+event = "overheat"
+to = "malfunction"
+action = "emergency_shutdown"
+
+[[transitions]]
+from = "cooling"
+event = "compressor_fail"
+to = "malfunction"
+action = "log_failure"
+
+[[transitions]]
+from = "standby"
+event = "power_off"
+to = "off"
+action = "shutdown"
+
+[[transitions]]
+from = "heating"
+event = "power_off"
+to = "off"
+action = "emergency_stop"
+
+[[transitions]]
+from = "cooling"
+event = "power_off"
+to = "off"
+action = "emergency_stop"
+
+[[transitions]]
+from = "fan_only"
+event = "power_off"
+to = "off"
+action = "stop_and_shutdown"

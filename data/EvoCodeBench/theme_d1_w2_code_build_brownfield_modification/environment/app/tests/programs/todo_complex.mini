@@ -1,0 +1,50 @@
+// TODO: Complex interaction - precedence + nested calls + strings combined
+fn max(a, b) {
+    if (a > b) {
+        return a;
+    }
+    return b;
+}
+
+fn min(a, b) {
+    if (a < b) {
+        return a;
+    }
+    return b;
+}
+
+fn abs(x) {
+    if (x < 0) {
+        return 0 - x;
+    }
+    return x;
+}
+
+fn clamp(val, lo, hi) {
+    return min(max(val, lo), hi);
+}
+
+// Test precedence in function results
+let x = max(3, 5) + min(10, 2);
+print x;
+
+// Comparison with function call results
+// max(3,5) + min(10,2) == 7 should be (max(3,5) + min(10,2)) == 7
+if (max(3, 5) + min(10, 2) == 7) {
+    print 1;
+} else {
+    print 0;
+}
+
+// Nested calls with arithmetic in args
+print clamp(15, 0, 10);
+print clamp(max(3, 7) + 5, 0, 20);
+print abs(min(5, 3) - max(8, 10));
+
+// String concatenation
+let greeting = "hello" + " " + "world";
+print greeting;
+
+// Mixed expressions
+let result = max(abs(0 - 5), abs(0 - 3));
+print result;

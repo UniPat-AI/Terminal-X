@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "plr-1.35.0-roadmap"
+description = "Implement unordered concatenation, array expression evaluation, rolling rank, value extraction, column name replacement, and struct unnesting enhancements"
+category    = "software_engineering"
+difficulty  = "medium"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__plr-1.35.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

@@ -1,0 +1,88 @@
+{
+  "service": "audit-logs",
+  "backup_type": "incremental",
+  "base_backup": "full_20260220_060000",
+  "chain": [
+    {
+      "backup_id": "full_20260220_060000",
+      "type": "full",
+      "timestamp": "2026-02-20T06:00:00Z",
+      "size_bytes": 1073741824,
+      "checksum_sha256": "abcd1234ef567890abcd1234ef567890abcd1234ef567890abcd1234ef567890",
+      "parent_id": null,
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260221_060000",
+      "type": "incremental",
+      "timestamp": "2026-02-21T06:00:00Z",
+      "size_bytes": 209715200,
+      "checksum_sha256": "bcde2345fa678901bcde2345fa678901bcde2345fa678901bcde2345fa678901",
+      "parent_id": "full_20260220_060000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260222_060000",
+      "type": "incremental",
+      "timestamp": "2026-02-22T06:00:00Z",
+      "size_bytes": 188743680,
+      "checksum_sha256": "cdef3456ab789012cdef3456ab789012cdef3456ab789012cdef3456ab789012",
+      "parent_id": "incr_20260221_060000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260222_060000",
+      "type": "incremental",
+      "timestamp": "2026-02-22T18:00:00Z",
+      "size_bytes": 167772160,
+      "checksum_sha256": "ef01234567890abcdef01234567890abcdef01234567890abcdef01234567890",
+      "parent_id": "incr_20260221_060000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260223_060000",
+      "type": "incremental",
+      "timestamp": "2026-02-23T06:00:00Z",
+      "size_bytes": 220200960,
+      "checksum_sha256": "def04567bc890123def04567bc890123def04567bc890123def04567bc890123",
+      "parent_id": "incr_20260222_060000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260224_060000",
+      "type": "incremental",
+      "timestamp": "2026-02-24T06:00:00Z",
+      "size_bytes": 199229440,
+      "checksum_sha256": "efab5678cd901234efab5678cd901234efab5678cd901234efab5678cd901234",
+      "parent_id": "incr_20260223_060000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "full_20260225_060000",
+      "type": "full",
+      "timestamp": "2026-02-25T06:00:00Z",
+      "size_bytes": 1207959552,
+      "checksum_sha256": "fabc6789de012345fabc6789de012345fabc6789de012345fabc6789de012345",
+      "parent_id": null,
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260226_060000",
+      "type": "incremental",
+      "timestamp": "2026-02-26T06:00:00Z",
+      "size_bytes": 230686720,
+      "checksum_sha256": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
+      "parent_id": "full_20260225_060000",
+      "status": "valid"
+    },
+    {
+      "backup_id": "incr_20260227_060000",
+      "type": "incremental",
+      "timestamp": "2026-02-27T06:00:00Z",
+      "size_bytes": 241172480,
+      "checksum_sha256": "1234abcdef5678901234abcdef5678901234abcdef5678901234abcdef567890",
+      "parent_id": "incr_20260226_060000",
+      "status": "valid"
+    }
+  ]
+}

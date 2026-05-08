@@ -1,0 +1,14 @@
+// multi_b.src - Second file of cross-file analysis pair
+// Tests: whole-program analysis, cross-file call graph
+
+fn transform(a: int, b: int) -> int {
+    let tmp = a + b;
+    return tmp * 2;
+}
+
+fn main_logic(x: int) -> int {
+    let step1 = transform(x, 5);
+    let step2 = transform(step1, 10);
+    let unused_result = 42;
+    return step2;
+}

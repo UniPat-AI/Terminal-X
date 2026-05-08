@@ -1,0 +1,34 @@
+[
+  {
+    "id": "proj1",
+    "name": "Alpha Platform",
+    "description": "Main platform project",
+    "ownerId": "user1",
+    "status": "active",
+    "tasks": [
+      {"id": "task1", "title": "Setup CI/CD", "assigneeId": "user2", "status": "done"},
+      {"id": "task2", "title": "Write API docs", "assigneeId": "user1", "status": "in_progress"}
+    ]
+  },
+  {
+    "id": "proj2",
+    "name": "Beta Service",
+    "description": "Microservice for beta features",
+    "ownerId": "user2",
+    "status": "active",
+    "tasks": [
+      {"id": "task3", "title": "Implement auth", "assigneeId": "user2", "status": "in_progress"},
+      {"id": "task4", "title": "Add logging", "assigneeId": "user3", "status": "todo"}
+    ]
+  },
+  {
+    "id": "proj3",
+    "name": "Gamma Analytics",
+    "description": "Data analytics dashboard",
+    "ownerId": "user3",
+    "status": "planning",
+    "tasks": [
+      {"id": "task5", "title": "Design schema", "assigneeId": "user3", "status": "todo"}
+    ]
+  }
+]

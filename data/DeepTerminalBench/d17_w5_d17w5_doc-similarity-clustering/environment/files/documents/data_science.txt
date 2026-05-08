@@ -1,0 +1,7 @@
+Data science combines statistics programming and domain knowledge to extract insights from data. Statistical analysis includes hypothesis testing confidence intervals and regression analysis. Exploratory data analysis uses visualization techniques to understand data distributions and relationships.
+
+Machine learning applications in data science include predictive modeling recommendation systems and anomaly detection. Classification and clustering algorithms group similar data points together. Natural language processing enables text mining sentiment analysis and information extraction from unstructured data.
+
+Data preprocessing involves cleaning transforming and normalizing raw data for analysis. Handling missing values outlier detection and feature scaling are critical preprocessing steps. Data pipelines automate the flow of data from collection through transformation to analysis and reporting.
+
+Big data technologies process large volumes of data using distributed computing frameworks. Apache Spark provides in memory processing for batch and stream data. Data warehouses store historical data for business intelligence and analytical queries. ETL processes extract transform and load data between different systems.

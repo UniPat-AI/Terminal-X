@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "id": "sst_pre_003",
+    "level": 0,
+    "created_at": 1700000003.0,
+    "entry_count": 10,
+    "min_key": "account:1001",
+    "max_key": "session:abc123"
+  },
+  "entries": [
+    {"key": "account:1001", "value": "{\"name\":\"Alice\",\"balance\":5500}"},
+    {"key": "account:1003", "value": "__TOMBSTONE__"},
+    {"key": "cache:page:home", "value": "<html>cached</html>"},
+    {"key": "cache:page:login", "value": "<html>login</html>"},
+    {"key": "config:timeout", "value": "60"},
+    {"key": "log:error:001", "value": "__TOMBSTONE__"},
+    {"key": "metric:cpu", "value": "45.8"},
+    {"key": "metric:network", "value": "120.5"},
+    {"key": "queue:job:001", "value": "{\"type\":\"email\",\"status\":\"pending\"}"},
+    {"key": "session:abc123", "value": "__TOMBSTONE__"}
+  ]
+}

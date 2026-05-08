@@ -1,0 +1,66 @@
+timestamp,level,service,message,extra_data
+2026-01-05T08:00:00,INFO,batch_processor,Batch processor started,
+2026-01-05T08:01:00,INFO,batch_processor,Loading job queue from database,
+2026-01-05T08:02:00,INFO,batch_processor,Found 24 pending jobs,"{""queue_size"": 24}"
+2026-01-05T08:03:00,INFO,batch_processor,Processing job batch_001: data_import,"{""job_id"": ""batch_001""}"
+2026-01-05T08:04:00,INFO,batch_processor,Importing 5000 records from CSV source,
+2026-01-05T08:05:00,WARN,batch_processor,Skipped 12 malformed records in import,"{""skipped"": 12}"
+2026-01-05T08:06:00,INFO,batch_processor,Job batch_001 completed: 4988 records imported,
+2026-01-05T08:07:00,INFO,batch_processor,Processing job batch_002: data_export,"{""job_id"": ""batch_002""}"
+2026-01-05T08:08:00,ERROR,batch_processor,Connection timeout to database server db01,
+2026-01-05T08:09:00,ERROR,batch_processor,Connection timeout to database server db01,
+2026-01-05T08:10:00,ERROR,batch_processor,Connection timeout to database server db01,
+2026-01-05T08:11:00,ERROR,batch_processor,Job batch_002 failed: database unavailable,"{""job_id"": ""batch_002""}"
+2026-01-05T08:12:00,INFO,batch_processor,Retrying job batch_002 (attempt 2/3),
+2026-01-05T08:13:00,INFO,batch_processor,Database connection restored,
+2026-01-05T08:14:00,INFO,batch_processor,Job batch_002 completed on retry,
+2026-01-05T08:15:00,INFO,batch_processor,Processing job batch_003: report_generation,"{""job_id"": ""batch_003""}"
+2026-01-05T08:16:00,INFO,batch_processor,Generating monthly sales report,
+2026-01-05T08:17:00,INFO,batch_processor,Report generated: 45 pages,
+2026-01-05T08:18:00,INFO,batch_processor,Processing job batch_004: email_campaign,"{""job_id"": ""batch_004""}"
+2026-01-05T08:19:00,WARN,batch_processor,Email rate limit approaching (85/100 per minute),
+2026-01-05T08:20:00,INFO,batch_processor,Throttling email sends to 50/min,
+2026-01-05T08:21:00,INFO,batch_processor,Job batch_004 completed: 1200 emails sent,
+2026-01-05T08:22:00,INFO,batch_processor,Processing job batch_005: data_cleanup,"{""job_id"": ""batch_005""}"
+2026-01-05T08:23:00,INFO,batch_processor,Archiving records older than 90 days,
+2026-01-05T08:24:00,INFO,batch_processor,Archived 8432 records to cold storage,
+2026-01-05T08:25:00,INFO,batch_processor,Processing job batch_006: inventory_sync,"{""job_id"": ""batch_006""}"
+2026-01-05T08:26:00,ERROR,batch_processor,API rate limit exceeded for inventory service,
+2026-01-05T08:27:00,WARN,batch_processor,Backing off for 60 seconds,
+2026-01-05T08:28:00,INFO,batch_processor,Resuming inventory sync after backoff,
+2026-01-05T08:29:00,INFO,batch_processor,Job batch_006 completed: 340 items synced,
+2026-01-05T08:30:00,INFO,batch_processor,Processing job batch_007: image_processing,"{""job_id"": ""batch_007""}"
+2026-01-05T08:31:00,INFO,batch_processor,Resizing 200 product images,
+2026-01-05T08:32:00,WARN,batch_processor,"Image processing slow: GPU not available, using CPU",
+2026-01-05T08:33:00,INFO,batch_processor,"Job batch_007 completed (took 12min, expected 3min)",
+2026-01-05T08:34:00,INFO,batch_processor,Processing job batch_008: audit_log_rotation,"{""job_id"": ""batch_008""}"
+2026-01-05T08:35:00,INFO,batch_processor,Rotating audit logs older than 30 days,
+2026-01-05T08:36:00,INFO,batch_processor,Compressed 12 log files (saved 4.2GB),
+2026-01-05T08:37:00,INFO,batch_processor,Processing job batch_009: cache_warmup,"{""job_id"": ""batch_009""}"
+2026-01-05T08:38:00,INFO,batch_processor,Pre-loading 500 popular product pages,
+2026-01-05T08:39:00,ERROR,batch_processor,Cache warmup failed: Redis connection refused,
+2026-01-05T08:40:00,ERROR,batch_processor,Connection timeout to database server db01,
+2026-01-05T08:41:00,WARN,batch_processor,Falling back to database queries (no cache),
+2026-01-05T08:42:00,INFO,batch_processor,Processing job batch_010: data_validation,"{""job_id"": ""batch_010""}"
+2026-01-05T08:43:00,INFO,batch_processor,Validating 15000 customer records,
+2026-01-05T08:44:00,WARN,batch_processor,Found 23 records with invalid email format,"{""invalid"": 23}"
+2026-01-05T08:45:00,WARN,batch_processor,Found 5 records with duplicate phone numbers,"{""duplicates"": 5}"
+2026-01-05T08:46:00,INFO,batch_processor,Validation report saved to /app/output/validation.json,
+2026-01-05T08:47:00,INFO,batch_processor,Processing job batch_011: notification_dispatch,"{""job_id"": ""batch_011""}"
+2026-01-05T08:48:00,INFO,batch_processor,Dispatching 350 push notifications,
+2026-01-05T08:49:00,ERROR,batch_processor,Push notification service timeout for 12 devices,
+2026-01-05T08:50:00,INFO,batch_processor,Job batch_011 completed with 12 failures,
+2026-01-05T08:51:00,INFO,batch_processor,Processing job batch_012: metrics_aggregation,"{""job_id"": ""batch_012""}"
+2026-01-05T08:52:00,INFO,batch_processor,Aggregating hourly metrics for 50 services,
+2026-01-05T08:53:00,INFO,batch_processor,Metrics written to time-series database,
+2026-01-05T08:54:00,INFO,batch_processor,Job batch_012 completed,
+2026-01-05T08:55:00,INFO,batch_processor,"All jobs processed. Summary: 12 total, 10 success, 2 failed",
+2026-01-05T08:56:00,INFO,batch_processor,Next batch run scheduled for 09:00,
+2026-01-05T08:57:00,INFO,batch_processor,"Worker thread pool: 4 active, 8 idle",
+2026-01-05T08:58:00,INFO,batch_processor,Memory usage: 1.2GB / 4GB (30%),
+2026-01-05T08:59:00,INFO,batch_processor,CPU usage: 45% average over last hour,
+2026-01-05T09:00:00,INFO,batch_processor,"Disk I/O: 234 MB read, 89 MB written",
+2026-01-05T09:01:00,INFO,batch_processor,"Network I/O: 567 MB in, 123 MB out",
+2026-01-05T09:02:00,INFO,batch_processor,Batch processor entering idle mode,
+2026-01-05T09:03:00,INFO,batch_processor,Heartbeat sent to monitoring service,
+2026-01-05T09:04:00,INFO,batch_processor,"Idle check completed, no new jobs",

@@ -1,0 +1,16 @@
+{
+  "category": "Electronics",
+  "created_at": "2024-01-15T10:30:00",
+  "description": "Ergonomic wireless mouse with USB receiver",
+  "id": 1,
+  "in_stock": true,
+  "name": "Wireless Mouse",
+  "price": 29.99,
+  "sku": "WM-001",
+  "tags": [
+    "ergonomic",
+    "usb",
+    "wireless"
+  ],
+  "updated_at": "2024-06-01T14:20:00"
+}

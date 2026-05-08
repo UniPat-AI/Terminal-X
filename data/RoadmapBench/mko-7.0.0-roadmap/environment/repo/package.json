@@ -1,0 +1,144 @@
+{
+  "name": "@mikro-orm/root",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "version": "6.0.0",
+  "description": "TypeScript ORM for Node.js based on Data Mapper, Unit of Work and Identity Map patterns. Supports MongoDB, MySQL, PostgreSQL and SQLite databases as well as usage with vanilla JavaScript.",
+  "main": "dist/index.js",
+  "typings": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/mikro-orm/mikro-orm.git"
+  },
+  "funding": "https://github.com/sponsors/b4nan",
+  "keywords": [
+    "orm",
+    "mongo",
+    "mongodb",
+    "mysql",
+    "mariadb",
+    "postgresql",
+    "sqlite",
+    "sqlite3",
+    "ts",
+    "typescript",
+    "js",
+    "javascript",
+    "entity",
+    "ddd",
+    "mikro-orm",
+    "unit-of-work",
+    "data-mapper",
+    "identity-map"
+  ],
+  "author": "Martin Adámek",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/mikro-orm/mikro-orm/issues"
+  },
+  "homepage": "https://mikro-orm.io",
+  "scripts": {
+    "prepare": "husky",
+    "clean": "yarn workspaces foreach -Ap run clean",
+    "build": "yarn workspaces foreach -Ap --topological-dev run build",
+    "publish:prod": "lerna publish from-package --contents dist --force-publish",
+    "release:prod": "yarn build && yarn publish:prod",
+    "publish:next": "lerna publish from-package --contents dist --dist-tag next-v6 --force-publish",
+    "release:next": "lerna run compile && yarn publish:next",
+    "release:pin-versions": "lerna run copy -- -- --pin-versions",
+    "test": "jest",
+    "test:fast": "jest --testPathIgnorePatterns=/tests/features/schema-generator/",
+    "clean-tests": "rimraf temp tests/generated-entities",
+    "tsc-check-tests": "tsc --noEmit --project tests/tsconfig.json",
+    "coverage": "yarn clean-tests && yarn test --coverage",
+    "lint": "eslint \"packages/**/*.ts\" \"tests/**/*.ts\""
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint \"packages/**/*.ts\" \"tests/**/*.ts\" --fix"
+    ]
+  },
+  "renovate": {
+    "extends": [
+      "config:base",
+      ":preserveSemverRanges",
+      ":semanticCommitTypeAll(chore)"
+    ],
+    "semanticCommits": "enabled",
+    "separateMajorMinor": false,
+    "dependencyDashboard": false,
+    "packageRules": [
+      {
+        "matchUpdateTypes": [
+          "patch",
+          "minor"
+        ],
+        "groupName": "patch/minor dependencies",
+        "groupSlug": "all-non-major",
+        "automerge": true,
+        "automergeType": "branch"
+      }
+    ],
+    "schedule": [
+      "every weekday"
+    ],
+    "ignoreDeps": [
+      "mysql",
+      "@docusaurus/*",
+      "@apify/docusaurus-plugin-typedoc-api",
+      "ts-jest",
+      "typedoc"
+    ]
+  },
+  "engines": {
+    "node": ">= 18.12.0",
+    "yarn": ">=3.2.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "20.4.2",
+    "@commitlint/config-conventional": "20.4.2",
+    "@eslint/js": "^9.39.3",
+    "@mikro-orm/mongo-highlighter": "1.0.0",
+    "@mikro-orm/sql-highlighter": "1.0.1",
+    "@side/jest-runtime": "^1.1.0",
+    "@stylistic/eslint-plugin-ts": "^4.4.1",
+    "@types/esprima": "4.0.6",
+    "@types/fs-extra": "11.0.4",
+    "@types/jest": "29.5.14",
+    "@types/node": "24.11.0",
+    "@types/pg": "8.18.0",
+    "@types/semver": "^7.7.1",
+    "@types/sqlstring": "2.3.2",
+    "@types/uuid": "11.0.0",
+    "bson": "^6.10.4",
+    "conditional-type-checks": "1.0.6",
+    "eslint": "9.39.3",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-unicorn": "62.0.0",
+    "eslint-plugin-unused-imports": "4.4.1",
+    "fs-extra": "11.3.3",
+    "gen-esm-wrapper": "1.1.3",
+    "globals": "^16.5.0",
+    "guid-typescript": "1.0.9",
+    "husky": "9.1.7",
+    "jest": "29.7.0",
+    "lerna": "9.0.5",
+    "lint-staged": "16.3.0",
+    "mongodb": "6.21.0",
+    "mongodb-memory-server-core": "11.0.1",
+    "rimraf": "6.1.3",
+    "ts-jest": "29.2.0",
+    "ts-node": "10.9.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.56.1",
+    "uuid": "11.1.0"
+  },
+  "packageManager": "yarn@4.12.0"
+}

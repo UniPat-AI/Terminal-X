@@ -1,0 +1,19 @@
+[package]
+name = libstore
+version = 1.3.0
+type = library
+
+[deps]
+deps = libbase,libcrypto
+
+[build]
+command = make
+test_command = make test
+output = build/libstore.a
+
+[meta]
+description = Persistent key-value store \
+    with integrity verification \
+    and crash recovery support
+tags = storage,persistence,\
+    kv,transactions

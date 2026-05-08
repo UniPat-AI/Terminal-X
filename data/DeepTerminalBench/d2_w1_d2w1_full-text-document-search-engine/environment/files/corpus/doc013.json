@@ -1,0 +1,13 @@
+{
+  "id": "doc013",
+  "title": "PostgreSQL Advanced Features",
+  "body": "PostgreSQL offers advanced features including JSON/JSONB support, full-text search, window functions, and common table expressions (CTEs). Partitioning improves query performance on large tables. Extensions like PostGIS add geospatial capabilities. WAL (Write-Ahead Logging) ensures durability. Vacuum processes reclaim storage from dead tuples.",
+  "author": "Carol Williams",
+  "tags": [
+    "database",
+    "postgresql",
+    "advanced"
+  ],
+  "year": 2024,
+  "category": "databases"
+}

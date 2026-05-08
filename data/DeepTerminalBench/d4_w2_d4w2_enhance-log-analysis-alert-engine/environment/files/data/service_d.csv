@@ -1,0 +1,28 @@
+timestamp,service,level,request_id,message
+2025-01-25T03:00:05+00:00,service_d,INFO,req-001,Database query executed: SELECT * FROM orders WHERE id=1001
+2025-01-25T03:00:14+00:00,service_d,INFO,req-002,Database query executed: SELECT * FROM payments WHERE order_id=2001
+2025-01-25T03:00:21+00:00,service_d,INFO,req-003,Database query executed: INSERT INTO orders VALUES (...)
+2025-01-25T03:01:06+00:00,service_d,INFO,req-004,Database query executed: SELECT * FROM inventory WHERE sku=ABC
+2025-01-25T03:01:34+00:00,service_d,INFO,req-005,Database query executed: UPDATE payments SET status=processing
+2025-01-25T03:01:50+00:00,service_d,WARN,,Connection pool usage at 85%
+2025-01-25T03:02:00+00:00,service_d,WARN,,Connection pool usage at 95%
+2025-01-25T03:02:03+00:00,service_d,ERROR,req-006,Lock wait timeout exceeded on table orders
+2025-01-25T03:02:04+00:00,service_d,ERROR,req-006,Transaction deadlock detected between connections 42 and 57
+2025-01-25T03:02:07+00:00,service_d,ERROR,req-007,Connection refused: max_connections reached (100/100)
+2025-01-25T03:02:09+00:00,service_d,ERROR,req-008,Connection refused: max_connections reached (100/100)
+2025-01-25T03:02:10+00:00,service_d,ERROR,,Replication lag critical: 45 seconds behind primary
+2025-01-25T03:02:12+00:00,service_d,ERROR,,Disk I/O wait at 98% - write operations stalled
+2025-01-25T03:02:14+00:00,service_d,ERROR,,Out of memory: cannot allocate sort buffer
+2025-01-25T03:02:15+00:00,service_d,ERROR,,Emergency: initiating connection pool reset
+2025-01-25T03:02:16+00:00,service_d,ERROR,,Dropping all idle connections
+2025-01-25T03:02:17+00:00,service_d,ERROR,,Forcefully terminating long-running queries
+2025-01-25T03:02:18+00:00,service_d,ERROR,,Connection pool reset complete, 0 active connections
+2025-01-25T03:02:19+00:00,service_d,ERROR,,WAL writer stalled due to disk pressure
+2025-01-25T03:02:20+00:00,service_d,INFO,,Connection pool accepting new connections
+2025-01-25T03:02:25+00:00,service_d,INFO,,Connection pool stable at 10 active connections
+2025-01-25T03:03:00+00:00,service_d,INFO,req-013,Database query executed: SELECT 1 (health check)
+2025-01-25T03:03:15+00:00,service_d,INFO,req-014,Database query executed: SELECT * FROM orders WHERE id=1005
+2025-01-25T03:04:00+00:00,service_d,INFO,,Maintenance mode: starting backup
+2025-01-25T03:04:03+00:00,service_d,INFO,req-015,Database query executed: SELECT * FROM orders WHERE id=1006
+2025-01-25T03:04:05+00:00,service_d,INFO,req-015,Query returned 1 row in 20ms
+MALFORMED,CSV,LINE,MISSING,FIELDS,EXTRA

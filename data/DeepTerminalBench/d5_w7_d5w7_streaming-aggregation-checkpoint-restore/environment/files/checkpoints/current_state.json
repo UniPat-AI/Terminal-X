@@ -1,0 +1,11 @@
+{
+  "timestamp": "2025-11-15T10:17:00",
+  "status": "processing",
+  "streams": {
+    "web_clicks": {
+      "window_count": 3,
+      "last_processed": "evt_web_000079"
+    },
+    "api_calls": {
+      "window_count": 3,
+      "last_processed"

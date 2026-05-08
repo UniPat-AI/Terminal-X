@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "id": "sst_pre_001",
+    "level": 0,
+    "created_at": 1700000001.0,
+    "entry_count": 15,
+    "min_key": "account:1001",
+    "max_key": "config:timeout"
+  },
+  "entries": [
+    {"key": "account:1001", "value": "{\"name\":\"Alice\",\"balance\":5000}"},
+    {"key": "account:1002", "value": "{\"name\":\"Bob\",\"balance\":3200}"},
+    {"key": "account:1003", "value": "{\"name\":\"Charlie\",\"balance\":7800}"},
+    {"key": "account:1004", "value": "{\"name\":\"Diana\",\"balance\":1500}"},
+    {"key": "account:1005", "value": "{\"name\":\"Eve\",\"balance\":9100}"},
+    {"key": "config:max_conn", "value": "100"},
+    {"key": "config:max_retries", "value": "3"},
+    {"key": "config:port", "value": "8080"},
+    {"key": "config:timeout", "value": "30"}
+  ]
+}

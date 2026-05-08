@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+task_id = "d6w3_fix-btree-index-manager-bugs"
+title = "Fix B-Tree Index Manager Bugs"
+difficulty = "medium-hard"
+topics = [ "database", "storage", "btree", "bug-fix", "concurrency",]
+estimated_time_minutes = 50
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0

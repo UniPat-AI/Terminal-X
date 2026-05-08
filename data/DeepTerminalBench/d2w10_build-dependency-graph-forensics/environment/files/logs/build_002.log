@@ -1,0 +1,46 @@
+[2025-01-15 22:30:00] === Build started: incremental rebuild (timezone: UTC+8) ===
+[2025-01-15 22:30:01] make[1]: Entering directory '/app/project'
+[2025-01-15 22:30:02] make[2]: Entering directory '/app/project/core'
+[2025-01-15 22:30:03] gcc -c -Wall -O2 src/init.c -o obj/init.o
+[2025-01-15 22:30:04] gcc -c -Wall -O2 src/memory.c -o obj/memory.o
+[2025-01-15 22:30:05] make[2]: Leaving directory '/app/project/core'
+[2025-01-15 22:30:06] make[2]: Entering directory '/app/project/config'
+[2025-01-15 22:30:07] gcc -c -I../core/include -Wall -O2 src/parser.c -o obj/parser.o
+[2025-01-15 22:30:08] make[2]: Leaving directory '/app/project/config'
+[2025-01-15 22:30:09] make[2]: Entering directory '/app/project/utils'
+[2025-01-15 22:30:10] gcc -c -I../core/include -Wall -O2 src/strings.c -o obj/strings.o
+[2025-01-15 22:30:11] make[2]: Leaving directory '/app/project/utils'
+[2025-01-15 22:30:12] make[2]: Entering directory '/app/project/crypto'
+[2025-01-15 22:30:13] gcc -c -I../core/include -I../utils/include -I../auth/include -Wall -O2 src/cipher.c -o obj/cipher.o
+[2025-01-15 22:30:14] make[2]: Leaving directory '/app/project/crypto'
+[2025-01-15 22:30:15] make[2]: Entering directory '/app/project/auth'
+[2025-01-15 22:30:16] gcc -c -I../core/include -I../crypto/include -I../utils/include -Wall -O2 src/tokens.c -o obj/tokens.o
+[2025-01-15 22:30:17] make[2]: Leaving directory '/app/project/auth'
+[2025-01-15 22:30:18] make[2]: Entering directory '/app/project/network'
+[2025-01-15 22:30:19] gcc -c -I../core/include -I../utils/include -Wall -O2 src/socket.c -o obj/socket.o
+[2025-01-15 22:30:20] make[2]: Leaving directory '/app/project/network'
+[2025-01-15 22:30:21] make[2]: Entering directory '/app/project/logging_mod'
+[2025-01-15 22:30:22] gcc -c -I../core/include -I../config/include -Wall -O2 src/logger.c -o obj/logger.o
+[2025-01-15 22:30:23] make[2]: Leaving directory '/app/project/logging_mod'
+[2025-01-15 22:30:24] make[2]: Entering directory '/app/project/storage'
+[2025-01-15 22:30:25] gcc -c -I../core/include -I../config/include -Wall -O2 src/backend.c -o obj/backend.o
+[2025-01-15 22:30:26] make[2]: Leaving directory '/app/project/storage'
+[2025-01-15 22:30:27] make[2]: Entering directory '/app/project/scheduler'
+[2025-01-15 22:30:28] gcc -c -I../core/include -I../logging_mod/include -I../config/include -Wall -O2 src/worker.c -o obj/worker.o
+[2025-01-15 22:30:29] make[2]: Leaving directory '/app/project/scheduler'
+[2025-01-15 22:30:30] make[2]: Entering directory '/app/project/api'
+[2025-01-15 22:30:31] gcc -c -I../core/include -I../auth/include -I../storage/include -I../network/include -Wall -O2 src/routes.c -o obj/routes.o
+[2025-01-15 22:30:32] make[2]: Leaving directory '/app/project/api'
+[2025-01-15 22:30:33] make[2]: Entering directory '/app/project/plugins'
+[2025-01-15 22:30:34] gcc -c -I../core/include -I../api/include -I../config/include -Wall -O2 src/loader.c -o obj/loader.o
+[2025-01-15 22:30:35] make[2]: Leaving directory '/app/project/plugins'
+[2025-01-15 22:30:36] make[2]: Entering directory '/app/project/legacy_compat'
+[2025-01-15 22:30:37] gcc -c -I../core/include -I../utils/include -I../api/include -Wall -O2 src/wrapper.c -o obj/wrapper.o
+[2025-01-15 22:30:38] make[2]: Leaving directory '/app/project/legacy_compat'
+[2025-01-15 22:30:39] make[1]: Leaving directory '/app/project'
+[2025-01-15 22:30:40] === Build completed successfully ===
+[2025-01-15 22:30:41] NOTE: Library reorganization in progress.
+[2025-01-15 22:30:42] Moving libnetwork.a from network/lib/ to /app/project/lib/shared/libnetwork.a
+[2025-01-15 22:30:43] Moving libcrypto.a from crypto/lib/ to /app/project/lib/shared/libcrypto.a
+[2025-01-15 22:30:44] Moving libauth.a from auth/lib/ to /app/project/lib/shared/libauth.a
+[2025-01-15 22:30:45] Moving libstorage.a from storage/lib/ to /app/project/lib/shared/libstorage.a

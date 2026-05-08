@@ -1,0 +1,256 @@
+{
+  "api_name": "Inventory Management API",
+  "version": "2.1.0",
+  "base_url": "/api/v2",
+  "endpoints": {
+    "/api/v2/products": {
+      "method": "GET",
+      "description": "List all products with pagination",
+      "response_schema": {
+        "type": "object",
+        "required": ["products", "total", "page", "per_page"],
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "sku", "price", "category", "in_stock", "tags"],
+              "properties": {
+                "id": {"type": "integer"},
+                "name": {"type": "string"},
+                "sku": {"type": "string"},
+                "price": {"type": "number"},
+                "category": {"type": "string"},
+                "in_stock": {"type": "boolean"},
+                "tags": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
+          "total": {"type": "integer"},
+          "page": {"type": "integer"},
+          "per_page": {"type": "integer"}
+        }
+      }
+    },
+    "/api/v2/products/{id}": {
+      "method": "GET",
+      "description": "Get product detail by ID",
+      "response_schema": {
+        "type": "object",
+        "required": ["id", "name", "sku", "price", "category", "in_stock", "description", "tags", "created_at", "updated_at"],
+        "properties": {
+          "id": {"type": "integer"},
+          "name": {"type": "string"},
+          "sku": {"type": "string"},
+          "price": {"type": "number"},
+          "category": {"type": "string"},
+          "in_stock": {"type": "boolean"},
+          "description": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "created_at": {"type": "string"},
+          "updated_at": {"type": "string"}
+        }
+      }
+    },
+    "/api/v2/categories": {
+      "method": "GET",
+      "description": "List all categories with product counts",
+      "response_schema": {
+        "type": "object",
+        "required": ["categories"],
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "product_count", "total_value"],
+              "properties": {
+                "name": {"type": "string"},
+                "product_count": {"type": "integer"},
+                "total_value": {"type": "number"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/inventory/summary": {
+      "method": "GET",
+      "description": "Inventory summary with stock statistics",
+      "response_schema": {
+        "type": "object",
+        "required": ["total_products", "in_stock_count", "out_of_stock_count", "total_inventory_value", "average_price", "price_range"],
+        "properties": {
+          "total_products": {"type": "integer"},
+          "in_stock_count": {"type": "integer"},
+          "out_of_stock_count": {"type": "integer"},
+          "total_inventory_value": {"type": "number"},
+          "average_price": {"type": "number"},
+          "price_range": {
+            "type": "object",
+            "required": ["min", "max"],
+            "properties": {
+              "min": {"type": "number"},
+              "max": {"type": "number"}
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/search": {
+      "method": "GET",
+      "description": "Search products by query string",
+      "response_schema": {
+        "type": "object",
+        "required": ["query", "results", "total_matches"],
+        "properties": {
+          "query": {"type": "string"},
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "sku", "price", "relevance_score"],
+              "properties": {
+                "id": {"type": "integer"},
+                "name": {"type": "string"},
+                "sku": {"type": "string"},
+                "price": {"type": "number"},
+                "relevance_score": {"type": "number"}
+              }
+            }
+          },
+          "total_matches": {"type": "integer"}
+        }
+      }
+    },
+    "/api/v2/products/export": {
+      "method": "GET",
+      "description": "Export all products as a flat list",
+      "response_schema": {
+        "type": "object",
+        "required": ["export_format", "products", "generated_checksum"],
+        "properties": {
+          "export_format": {"type": "string"},
+          "products": {"type": "array"},
+          "generated_checksum": {"type": "string"}
+        }
+      }
+    },
+    "/api/v2/categories/{name}/products": {
+      "method": "GET",
+      "description": "List products in a specific category",
+      "response_schema": {
+        "type": "object",
+        "required": ["category", "products", "count"],
+        "properties": {
+          "category": {"type": "string"},
+          "products": {"type": "array"},
+          "count": {"type": "integer"}
+        }
+      }
+    },
+    "/api/v2/products/tags": {
+      "method": "GET",
+      "description": "List all unique tags across products",
+      "response_schema": {
+        "type": "object",
+        "required": ["tags", "total_tags"],
+        "properties": {
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "total_tags": {"type": "integer"}
+        }
+      }
+    },
+    "/api/v2/products/price-range": {
+      "method": "GET",
+      "description": "Get products within a price range",
+      "response_schema": {
+        "type": "object",
+        "required": ["min_price", "max_price", "products", "count"],
+        "properties": {
+          "min_price": {"type": "number"},
+          "max_price": {"type": "number"},
+          "products": {"type": "array"},
+          "count": {"type": "integer"}
+        }
+      }
+    },
+    "/api/v2/inventory/valuation": {
+      "method": "GET",
+      "description": "Inventory valuation breakdown by category",
+      "response_schema": {
+        "type": "object",
+        "required": ["total_valuation", "by_category", "currency"],
+        "properties": {
+          "total_valuation": {"type": "number"},
+          "by_category": {"type": "array"},
+          "currency": {"type": "string"}
+        }
+      }
+    },
+    "/api/v2/products/low-stock": {
+      "method": "GET",
+      "description": "List products with low or no stock",
+      "response_schema": {
+        "type": "object",
+        "required": ["products", "count"],
+        "properties": {
+          "products": {"type": "array"},
+          "count": {"type": "integer"}
+        }
+      }
+    },
+    "/api/v2/products/recently-updated": {
+      "method": "GET",
+      "description": "List recently updated products",
+      "response_schema": {
+        "type": "object",
+        "required": ["products", "count", "since"],
+        "properties": {
+          "products": {"type": "array"},
+          "count": {"type": "integer"},
+          "since": {"type": "string"}
+        }
+      }
+    },
+    "/api/v2/health": {
+      "method": "GET",
+      "description": "API health check",
+      "response_schema": {
+        "type": "object",
+        "required": ["status", "version", "endpoints_count"],
+        "properties": {
+          "status": {"type": "string"},
+          "version": {"type": "string"},
+          "endpoints_count": {"type": "integer"}
+        }
+      }
+    },
+    "/api/v2/products/duplicates": {
+      "method": "GET",
+      "description": "Find products with duplicate names or SKUs",
+      "response_schema": {
+        "type": "object",
+        "required": ["duplicate_groups", "total_duplicates"],
+        "properties": {
+          "duplicate_groups": {"type": "array"},
+          "total_duplicates": {"type": "integer"}
+        }
+      }
+    },
+    "/api/v2/inventory/report": {
+      "method": "GET",
+      "description": "Full inventory report with all statistics",
+      "response_schema": {
+        "type": "object",
+        "required": ["summary", "by_category", "stock_status", "report_id"],
+        "properties": {
+          "summary": {"type": "object"},
+          "by_category": {"type": "array"},
+          "stock_status": {"type": "object"},
+          "report_id": {"type": "string"}
+        }
+      }
+    }
+  }
+}

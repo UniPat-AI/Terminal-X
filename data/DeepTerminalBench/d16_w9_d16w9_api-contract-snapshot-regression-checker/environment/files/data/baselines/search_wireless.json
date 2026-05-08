@@ -1,0 +1,20 @@
+{
+  "query": "wireless",
+  "results": [
+    {
+      "id": 1,
+      "name": "Wireless Mouse",
+      "price": 29.99,
+      "relevance_score": 4.5,
+      "sku": "WM-001"
+    },
+    {
+      "id": 8,
+      "name": "Wireless Charger",
+      "price": 19.99,
+      "relevance_score": 4.5,
+      "sku": "WC-008"
+    }
+  ],
+  "total_matches": 2
+}

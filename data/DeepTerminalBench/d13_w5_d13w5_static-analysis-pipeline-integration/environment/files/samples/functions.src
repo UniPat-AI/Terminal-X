@@ -1,0 +1,23 @@
+// functions.src - Multi-function with call graph
+// Tests: inter-procedural reaching definitions, parameter usage
+
+fn add(a: int, b: int) -> int {
+    return a + b;
+}
+
+fn multiply(a: int, b: int) -> int {
+    let result = 0;
+    let i = 0;
+    while i < b {
+        result = add(result, a);
+        i = i + 1;
+    }
+    return result;
+}
+
+fn compute_all(x: int, y: int) -> int {
+    let sum = add(x, y);
+    let prod = multiply(x, y);
+    let unused_local = 100;
+    return sum + prod;
+}

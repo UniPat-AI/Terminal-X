@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "prm-5.0.0-roadmap"
+description = "Upgrade from 4.16.2 to 5.0.0: consolidate JSON protocol, remove deprecated features, rename schema engine"
+category    = "software_engineering"
+difficulty  = "medium"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__prm-5.0.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

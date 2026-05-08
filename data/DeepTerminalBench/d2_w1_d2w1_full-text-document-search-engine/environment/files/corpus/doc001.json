@@ -1,0 +1,13 @@
+{
+  "id": "doc001",
+  "title": "Introduction to Python Programming",
+  "body": "Python is a versatile programming language used for web development, data science, and automation. It features dynamic typing, garbage collection, and supports multiple paradigms including procedural, object-oriented, and functional programming. Python was created by Guido van Rossum and first released in 1991. Contact us at info@python-guide.org for more details.",
+  "author": "Alice Chen",
+  "tags": [
+    "python",
+    "programming",
+    "beginner"
+  ],
+  "year": 2023,
+  "category": "programming"
+}

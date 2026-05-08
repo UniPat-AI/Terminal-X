@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+task_id = "d10w7_feature-store-crash-recovery"
+title = "ML Feature Store Snapshot Recovery & Drift Detection"
+difficulty = "hard"
+topics = [ "machine-learning", "feature-store", "reliability", "recovery", "data-quality",]
+estimated_time_minutes = 90
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0

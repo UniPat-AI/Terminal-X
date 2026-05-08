@@ -1,0 +1,23 @@
+192.168.1.10 - - [25/Jan/2025:03:00:09 +0000] "POST /api/payment/process HTTP/1.1" 200 1234 "http://service_a/orders" "OrderService/1.0" request_id=req-001 trace_id=trace-A1
+192.168.1.10 - - [25/Jan/2025:03:00:20 +0000] "POST /api/payment/process HTTP/1.1" 200 890 "http://service_b/orders" "OrderService/1.0" request_id=req-003 trace_id=trace-A3
+192.168.1.10 - - [25/Jan/2025:03:01:11 +0000] "POST /api/payment/process HTTP/1.1" 200 1100 "http://service_b/orders" "OrderService/1.0" request_id=req-004 trace_id=trace-A4
+192.168.1.10 - - [25/Jan/2025:03:01:33 +0000] "POST /api/payment/charge HTTP/1.1" 200 900 "http://service_b/orders" "OrderService/1.0" request_id=req-005 trace_id=trace-A5
+192.168.1.10 - - [25/Jan/2025:03:02:06 +0000] "POST /api/payment/process HTTP/1.1" 500 234 "http://service_b/orders" "OrderService/1.0" request_id=req-006 trace_id=trace-A6
+192.168.1.10 - - [25/Jan/2025:03:02:08 +0000] "POST /api/payment/process HTTP/1.1" 500 234 "http://service_b/orders" "OrderService/1.0" request_id=req-007
+192.168.1.10 - - [25/Jan/2025:03:02:09 +0000] "POST /api/payment/process HTTP/1.1" 502 100 "http://service_b/orders" "OrderService/1.0" request_id=req-008
+192.168.1.10 - - [25/Jan/2025:03:02:11 +0000] "POST /api/payment/charge HTTP/1.1" 503 50 "http://service_a/gateway" "GatewayService/1.0" request_id=req-009
+192.168.1.10 - - [25/Jan/2025:03:02:13 +0000] "POST /api/payment/process HTTP/1.1" 500 234 "-" "OrderService/1.0" request_id=req-010
+BAD LOG LINE NOT APACHE FORMAT
+192.168.1.10 - - [25/Jan/2025:03:02:15 +0000] "POST /api/payment/refund HTTP/1.1" 500 234 "-" "OrderService/1.0" request_id=req-011
+192.168.1.10 - - [25/Jan/2025:03:02:17 +0000] "GET /api/payment/health HTTP/1.1" 503 50 "-" "HealthCheck/1.0"
+192.168.1.10 - - [25/Jan/2025:03:02:19 +0000] "POST /api/payment/process HTTP/1.1" 500 234 "-" "OrderService/1.0"
+192.168.1.10 - - [25/Jan/2025:03:02:21 +0000] "POST /api/payment/process HTTP/1.1" 500 234 "-" "OrderService/1.0"
+192.168.1.10 - - [25/Jan/2025:03:02:23 +0000] "POST /api/payment/charge HTTP/1.1" 500 234 "-" "OrderService/1.0"
+192.168.1.10 - - [25/Jan/2025:03:02:25 +0000] "POST /api/payment/refund HTTP/1.1" 500 234 "-" "OrderService/1.0"
+192.168.1.10 - - [25/Jan/2025:03:02:27 +0000] "POST /api/payment/validate HTTP/1.1" 500 234 "-" "OrderService/1.0"
+192.168.1.10 - - [25/Jan/2025:03:02:29 +0000] "POST /api/payment/cancel HTTP/1.1" 503 50 "-" "OrderService/1.0"
+192.168.1.10 - - [25/Jan/2025:03:02:31 +0000] "POST /api/payment/retry HTTP/1.1" 500 234 "-" "OrderService/1.0"
+192.168.1.10 - - [25/Jan/2025:03:02:33 +0000] "POST /api/payment/status HTTP/1.1" 503 50 "-" "OrderService/1.0"
+192.168.1.10 - - [25/Jan/2025:03:03:05 +0000] "GET /api/payment/health HTTP/1.1" 200 100 "-" "HealthCheck/1.0" request_id=req-013 trace_id=trace-A7
+192.168.1.10 - - [25/Jan/2025:03:03:30 +0000] "POST /api/payment/process HTTP/1.1" 200 1234 "http://service_b/orders" "OrderService/1.0" request_id=req-014
+192.168.1.10 - - [25/Jan/2025:03:04:05 +0000] "POST /api/payment/process HTTP/1.1" 200 1234 "http://service_b/orders" "OrderService/1.0" request_id=req-015 trace_id=trace-A8

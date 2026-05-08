@@ -1,0 +1,19 @@
+[metadata]
+task_id = "task_2"
+name = "Document Similarity Clustering Pipeline"
+difficulty = "hard"
+tags = ["data-structures", "algorithms", "tfidf", "minhash", "lsh", "union-find", "clustering", "python"]
+
+[verifier]
+timeout_sec = 1800
+num_runs = 1
+
+[agent]
+model = "claude-sonnet-4-20250514"
+max_tokens = 16000
+timeout_sec = 1800
+
+[environment]
+dockerfile = "environment/Dockerfile"
+cpus = 2
+memory = "4G"

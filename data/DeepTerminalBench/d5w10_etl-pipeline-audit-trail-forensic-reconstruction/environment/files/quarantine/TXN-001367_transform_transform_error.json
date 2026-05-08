@@ -1,0 +1,8 @@
+{
+  "record_id": "TXN-001367",
+  "source": "ecommerce",
+  "amount": 45085.3,
+  "stage": "transform",
+  "reason": "transform_error",
+  "quarantined_at": "2025-01-15T23:50:00Z"
+}

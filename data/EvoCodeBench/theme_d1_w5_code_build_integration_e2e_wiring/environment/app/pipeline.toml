@@ -1,0 +1,30 @@
+[pipeline]
+name = "sample-project"
+
+[[targets]]
+name = "compile-lib"
+command = "gcc -c -o build/lib.o src/lib.c"
+inputs = ["src/lib.c", "src/lib.h"]
+outputs = ["build/lib.o"]
+dependencies = []
+
+[[targets]]
+name = "compile-main"
+command = "gcc -c -o build/main.o src/main.c"
+inputs = ["src/main.c", "src/lib.h"]
+outputs = ["build/main.o"]
+dependencies = []
+
+[[targets]]
+name = "link"
+command = "gcc -o build/app build/lib.o build/main.o"
+inputs = ["build/lib.o", "build/main.o"]
+outputs = ["build/app"]
+dependencies = ["compile-lib", "compile-main"]
+
+[[targets]]
+name = "test"
+command = "./build/app --self-test"
+inputs = ["build/app"]
+outputs = []
+dependencies = ["link"]

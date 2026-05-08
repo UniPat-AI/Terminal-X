@@ -1,0 +1,11 @@
+{
+  "port": 9090,
+  "data_dir": "/app/data",
+  "model_storage_dir": "/app/data/models",
+  "inference_timeout_sec": 30,
+  "max_batch_size": 100,
+  "log_level": "info",
+  "webhook_timeout_sec": 5,
+  "metrics_retention_hours": 24,
+  "max_model_size_mb": 500
+}

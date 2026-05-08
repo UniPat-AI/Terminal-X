@@ -1,0 +1,13 @@
+{
+  "id": "doc009",
+  "title": "Docker Container Essentials",
+  "body": "Docker containers package applications with their dependencies for consistent deployment. Dockerfiles define container images through layered instructions. Docker Compose orchestrates multi-container applications. Images are stored in registries like Docker Hub. Container networking, volumes, and health checks are important operational concepts.",
+  "author": "Iris Wang",
+  "tags": [
+    "devops",
+    "docker",
+    "containers"
+  ],
+  "year": 2023,
+  "category": "devops"
+}

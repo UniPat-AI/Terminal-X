@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0081",
+  "event_type": "user_action",
+  "event_timestamp": "2025-01-15T08:52:09Z",
+  "priority": 1,
+  "source_system": "web_frontend",
+  "data": {
+    "key": "value_81",
+    "host": "srv-06"
+  }
+}

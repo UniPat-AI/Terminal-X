@@ -1,0 +1,12 @@
+{
+  "event_id": "evt-0018",
+  "event_type": "metric",
+  "event_timestamp": "2025-01-15T09:20:15Z",
+  "priority": 3,
+  "source_system": "monitoring_agent",
+  "data": {
+    "metric": "cpu_usage",
+    "value": 87.5,
+    "host": "web-03"
+  }
+}

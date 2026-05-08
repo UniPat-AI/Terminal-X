@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "tpl-5.1.0-roadmap"
+description = "Implement bulk task submission, move-only callable wrapper, type-safe feature flags, and clock fix"
+category    = "software_engineering"
+difficulty  = "medium"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__tpl-5.1.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

@@ -1,0 +1,4 @@
+[2026-02-23 00:01:00] INFO: Starting backup job incr_20260223_000000 for service db-primary
+[2026-02-23 00:01:00] INFO: Backup type: incremental, parent: incr_20260222_000000
+[2026-02-23 00:03:00] ERROR: Backup job incr_20260223_000000 FAILED: disk space exhausted on backup volume /mnt/backup-primary
+[2026-02-23 00:03:00] ERROR: Cleanup initiated. Partial data removed.

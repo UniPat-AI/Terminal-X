@@ -1,0 +1,8 @@
+{
+  "record_id": "TXN-001208",
+  "source": "pos",
+  "amount": 22989.67,
+  "stage": "transform",
+  "reason": "transform_error",
+  "quarantined_at": "2025-01-15T23:50:00Z"
+}

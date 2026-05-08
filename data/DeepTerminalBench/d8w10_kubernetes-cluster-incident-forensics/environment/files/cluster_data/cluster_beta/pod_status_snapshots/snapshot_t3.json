@@ -1,0 +1,82 @@
+[
+  {
+    "name": "order-service-4a5b6c7d8-ord01",
+    "namespace": "order-service",
+    "phase": "Running",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:12:25Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:12:25Z"}
+    ],
+    "containerStatuses": [
+      {"name": "order-service", "state": {"waiting": {"reason": "CrashLoopBackOff", "message": "back-off 5m0s restarting failed container"}}, "restartCount": 6, "ready": false}
+    ],
+    "nodeName": "node-beta-1",
+    "startTime": "2024-03-15T09:50:20Z",
+    "hostIP": "10.1.1.11",
+    "podIP": "10.1.3.15"
+  },
+  {
+    "name": "order-service-4a5b6c7d8-ord02",
+    "namespace": "order-service",
+    "phase": "Running",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:12:55Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:12:55Z"}
+    ],
+    "containerStatuses": [
+      {"name": "order-service", "state": {"waiting": {"reason": "CrashLoopBackOff", "message": "back-off 5m0s restarting failed container"}}, "restartCount": 5, "ready": false}
+    ],
+    "nodeName": "node-beta-1",
+    "startTime": "2024-03-15T09:50:25Z",
+    "hostIP": "10.1.1.11",
+    "podIP": "10.1.3.16"
+  },
+  {
+    "name": "order-service-4a5b6c7d8-ord03",
+    "namespace": "order-service",
+    "phase": "Running",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:18:25Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:18:25Z"}
+    ],
+    "containerStatuses": [
+      {"name": "order-service", "state": {"waiting": {"reason": "CrashLoopBackOff", "message": "back-off 2m0s restarting failed container"}}, "restartCount": 4, "ready": false}
+    ],
+    "nodeName": "node-beta-2",
+    "startTime": "2024-03-15T10:16:20Z",
+    "hostIP": "10.1.1.12",
+    "podIP": "10.1.3.27"
+  },
+  {
+    "name": "inventory-svc-3e4f5g6h7-inv01",
+    "namespace": "inventory",
+    "phase": "Running",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:13:25Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:13:25Z"}
+    ],
+    "containerStatuses": [
+      {"name": "inventory-svc", "state": {"running": {"startedAt": "2024-03-15T09:51:25Z"}}, "restartCount": 2, "ready": false}
+    ],
+    "nodeName": "node-beta-2",
+    "startTime": "2024-03-15T09:51:20Z",
+    "hostIP": "10.1.1.12",
+    "podIP": "10.1.3.25"
+  },
+  {
+    "name": "analytics-worker-2d3e4f5g6-aw01",
+    "namespace": "analytics",
+    "phase": "Running",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:20:25Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:20:25Z"}
+    ],
+    "containerStatuses": [
+      {"name": "analytics-worker", "state": {"running": {"startedAt": "2024-03-15T09:52:25Z"}}, "restartCount": 0, "ready": false}
+    ],
+    "nodeName": "node-beta-2",
+    "startTime": "2024-03-15T09:52:20Z",
+    "hostIP": "10.1.1.12",
+    "podIP": "10.1.4.10"
+  }
+]

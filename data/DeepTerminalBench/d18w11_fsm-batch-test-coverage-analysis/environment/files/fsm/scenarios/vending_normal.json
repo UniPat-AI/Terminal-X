@@ -1,0 +1,8 @@
+{
+  "description": "Normal purchase flow with stock",
+  "machine": "vending",
+  "events": ["insert_coin", "insert_coin", "select_item", "item_dispensed", "change_returned"],
+  "context": {"has_stock": true},
+  "expected_final_state": "idle",
+  "expected_trace": ["idle->accepting", "accepting->accepting", "accepting->dispensing", "dispensing->returning_change", "returning_change->idle"]
+}

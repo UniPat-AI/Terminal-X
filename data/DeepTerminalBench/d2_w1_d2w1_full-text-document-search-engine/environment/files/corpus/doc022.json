@@ -1,0 +1,13 @@
+{
+  "id": "doc022",
+  "title": "Distributed Systems and Consensus",
+  "body": "Distributed systems coordinate multiple networked computers to appear as a single coherent system. The CAP theorem states that a distributed system cannot simultaneously guarantee consistency, availability, and partition tolerance. Consensus algorithms like Raft and Paxos ensure agreement among nodes. Leader election, log replication, and failure detection are core mechanisms.",
+  "author": "Eve Johnson",
+  "tags": [
+    "networking",
+    "distributed",
+    "consensus"
+  ],
+  "year": 2024,
+  "category": "networking"
+}

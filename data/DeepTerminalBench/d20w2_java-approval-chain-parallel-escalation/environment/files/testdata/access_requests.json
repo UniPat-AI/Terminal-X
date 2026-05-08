@@ -1,0 +1,23 @@
+[
+  {
+    "request_id": "acc_001",
+    "requester": "eve",
+    "description": "Production database read access",
+    "amount": 0,
+    "metadata": {"system": "prod-db", "access_level": "read"}
+  },
+  {
+    "request_id": "acc_002",
+    "requester": "frank",
+    "description": "Admin panel access",
+    "amount": 0,
+    "metadata": {"system": "admin-panel", "access_level": "admin"}
+  },
+  {
+    "request_id": "acc_003",
+    "requester": "grace",
+    "description": "CI/CD pipeline access",
+    "amount": 0,
+    "metadata": {"system": "cicd", "access_level": "write"}
+  }
+]

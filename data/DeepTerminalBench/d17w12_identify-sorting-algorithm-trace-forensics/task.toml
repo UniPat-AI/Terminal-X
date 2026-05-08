@@ -1,0 +1,16 @@
+[metadata]
+name = "d17w12_identify-sorting-algorithm-trace-forensics"
+version = "1.0"
+category = "data-structures-algorithms"
+difficulty = "hard"
+timeout_sec = 600
+
+[verifier]
+type = "script"
+script = "tests/test.sh"
+
+[agent]
+type = "shell"
+
+[environment]
+dockerfile = "environment/Dockerfile"

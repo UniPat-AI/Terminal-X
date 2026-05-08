@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0054",
+  "event_type": "system_alert",
+  "event_timestamp": "2025-01-15T09:01:24Z",
+  "priority": 3,
+  "source_system": "data_collector",
+  "data": {
+    "key": "value_54",
+    "host": "srv-06"
+  }
+}

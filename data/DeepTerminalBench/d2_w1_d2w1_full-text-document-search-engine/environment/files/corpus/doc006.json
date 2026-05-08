@@ -1,0 +1,14 @@
+{
+  "id": "doc006",
+  "title": "HTTP and RESTful API Design",
+  "body": "HTTP is the foundation protocol for web communication. RESTful APIs use HTTP methods (GET, POST, PUT, DELETE) to perform CRUD operations on resources. Good API design includes proper status codes, versioning, pagination, and authentication. Rate limiting and caching improve performance. Visit https://restapi.dev/guide for best practices.",
+  "author": "Frank Lee",
+  "tags": [
+    "networking",
+    "http",
+    "rest",
+    "api"
+  ],
+  "year": 2022,
+  "category": "networking"
+}

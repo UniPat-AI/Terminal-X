@@ -1,0 +1,9 @@
+# Smoke pipeline used by new hires to verify their local build. Do not rely on
+# it in tests: the real pipelines live elsewhere and are passed in at runtime.
+input:
+  path: examples/orders.csv
+  format: csv
+stages: []
+output:
+  path: examples/orders.out.jsonl
+  format: jsonl

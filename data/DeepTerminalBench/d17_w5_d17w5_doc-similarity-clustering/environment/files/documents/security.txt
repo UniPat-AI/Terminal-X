@@ -1,0 +1,7 @@
+Information security protects data systems and networks from unauthorized access and threats. Encryption algorithms transform plaintext into ciphertext using cryptographic keys. Symmetric encryption like AES uses the same key for encryption and decryption while asymmetric encryption like RSA uses public private key pairs.
+
+Authentication verifies user identity through passwords biometrics or multi factor authentication. Authorization determines what authenticated users can access based on roles and permissions. Access control models include discretionary mandatory and role based access control systems.
+
+Network security defends against attacks like denial of service man in the middle and packet sniffing. Firewalls filter network traffic based on security rules. Intrusion detection systems monitor network activity for suspicious patterns and potential threats.
+
+Vulnerability assessment identifies weaknesses in systems software and configurations. Penetration testing simulates attacks to evaluate security effectiveness. Security incident response plans define procedures for detecting containing and recovering from security breaches. Security auditing reviews system logs and configurations for compliance.

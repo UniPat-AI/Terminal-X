@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "fyn-2.1.0-roadmap"
+description = "Upgrade from v2.0.4 to v2.1.0: implement RichText widget with Markdown parser, DocTabs container, CheckGroup widget, and data binding enhancements"
+category    = "software_engineering"
+difficulty  = "hard"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__fyn-2.1.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

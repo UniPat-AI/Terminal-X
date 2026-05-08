@@ -1,0 +1,14 @@
+{
+  "case_normalize_fields": ["name", "city", "address"],
+  "type_mappings": {
+    "customer_id": "integer",
+    "age": "nullable_integer",
+    "balance": "nullable_float",
+    "created_at": "datetime",
+    "email": "string",
+    "zip_code": "string",
+    "phone": "string",
+    "product_code": "string",
+    "country_code": "string"
+  }
+}

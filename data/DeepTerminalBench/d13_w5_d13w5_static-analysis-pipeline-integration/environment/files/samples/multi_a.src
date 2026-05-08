@@ -1,0 +1,12 @@
+// multi_a.src - First file of cross-file analysis pair
+// Tests: whole-program analysis across files
+
+fn helper(x: int) -> int {
+    return x * 2;
+}
+
+fn process(val: int) -> int {
+    let doubled = helper(val);
+    let extra = 10;
+    return doubled + extra;
+}

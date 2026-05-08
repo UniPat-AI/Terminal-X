@@ -1,0 +1,115 @@
+[
+  {
+    "timestamp": "2024-01-15T10:05:30.100Z",
+    "service": "api-gateway",
+    "level": "INFO",
+    "message": "Request received: GET /users",
+    "trace_id": "trace-001"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:30.200Z",
+    "service": "auth-service",
+    "level": "INFO",
+    "message": "Validating token for request",
+    "trace_id": "trace-001"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:31.000Z",
+    "service": "database-service",
+    "level": "ERROR",
+    "message": "Connection pool exhausted, cannot acquire connection",
+    "error_code": "CONN_POOL_EXHAUSTED",
+    "trace_id": "trace-002"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:31.500Z",
+    "service": "database-service",
+    "level": "FATAL",
+    "message": "Out of memory: heap allocation failed",
+    "error_code": "OOM"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:32.000Z",
+    "service": "user-service",
+    "level": "WARN",
+    "message": "Slow response from downstream database-service (>2000ms)",
+    "downstream": "database-service",
+    "trace_id": "trace-002"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:32.500Z",
+    "service": "user-service",
+    "level": "ERROR",
+    "message": "Failed to fetch user profile: database-service connection refused",
+    "error_code": "CONN_REFUSED",
+    "downstream": "database-service",
+    "trace_id": "trace-002"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:33.000Z",
+    "service": "api-gateway",
+    "level": "ERROR",
+    "message": "Upstream user-service returned 503",
+    "error_code": "UPSTREAM_503",
+    "downstream": "user-service",
+    "trace_id": "trace-002"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:33.500Z",
+    "service": "api-gateway",
+    "level": "WARN",
+    "message": "Circuit breaker triggered for user-service",
+    "downstream": "user-service"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:34.000Z",
+    "service": "notification-service",
+    "level": "ERROR",
+    "message": "Failed to send alert: email service timeout",
+    "error_code": "TIMEOUT",
+    "trace_id": "trace-003"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:34.500Z",
+    "service": "auth-service",
+    "level": "ERROR",
+    "message": "Token cache unavailable, falling back to database",
+    "error_code": "CACHE_MISS",
+    "trace_id": "trace-001"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:35.000Z",
+    "service": "auth-service",
+    "level": "ERROR",
+    "message": "Database connection failed during token validation",
+    "error_code": "CONN_REFUSED",
+    "downstream": "database-service",
+    "trace_id": "trace-001"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:29.000Z",
+    "service": "database-service",
+    "level": "WARN",
+    "message": "Connection pool usage at 90%"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:28.000Z",
+    "service": "database-service",
+    "level": "DEBUG",
+    "message": "Routine health check passed"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:36.000Z",
+    "service": "notification-service",
+    "level": "INFO",
+    "message": "Retry attempt 1 for alert delivery",
+    "trace_id": "trace-003"
+  },
+  {
+    "timestamp": "2024-01-15T10:05:30.300Z",
+    "service": "user-service",
+    "level": "INFO",
+    "message": "Processing user profile request",
+    "trace_id": "trace-002"
+  }
+]

@@ -1,0 +1,29 @@
+// Copyright © SixtyFPS GmbH <info@slint-ui.com>
+// SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-Slint-commercial
+
+HelloWorld := Window {
+    HorizontalLayout {
+        VerticalLayout {
+            HorizontalLayout {
+                height: 50%;
+                Rectangle {}
+            }
+        }
+    }
+}
+
+/*
+
+```cpp
+auto handle = HelloWorld::create();
+const HelloWorld &instance = *handle;
+slint_testing::send_mouse_click(&instance, 5., 5.);
+```
+
+
+```rust
+let instance = HelloWorld::new();
+slint_testing::send_mouse_click(&instance, 5., 5.);
+```
+
+*/

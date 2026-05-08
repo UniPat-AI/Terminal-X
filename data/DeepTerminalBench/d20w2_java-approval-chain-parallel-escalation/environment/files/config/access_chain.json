@@ -1,0 +1,70 @@
+{
+  "id": "access_chain",
+  "name": "System Access Approval Chain",
+  "nodes": [
+    {
+      "id": "team_lead",
+      "name": "Team Lead",
+      "type": "approver"
+    },
+    {
+      "id": "security_review",
+      "name": "Security and IT Review",
+      "type": "parallel",
+      "branches": [
+        {
+          "id": "security_branch",
+          "nodes": [
+            {
+              "id": "security_analyst",
+              "name": "Security Analyst",
+              "type": "approver",
+              "escalation": {
+                "type": "reject",
+                "reason": "Security review timed out, auto-rejected for safety"
+              }
+            }
+          ]
+        },
+        {
+          "id": "it_branch",
+          "nodes": [
+            {
+              "id": "it_admin",
+              "name": "IT Administrator",
+              "type": "approver"
+            }
+          ]
+        }
+      ],
+      "quorum": 2
+    },
+    {
+      "id": "ciso",
+      "name": "CISO Approval",
+      "type": "approver",
+      "escalation": {
+        "type": "delegate",
+        "delegate_to": "deputy_ciso",
+        "delegate_name": "Deputy CISO"
+      }
+    }
+  ],
+  "decisions": {
+    "team_lead:acc_001": "approved",
+    "security_analyst:acc_001": "approved",
+    "it_admin:acc_001": "approved",
+    "ciso:acc_001": "approved",
+
+    "team_lead:acc_002": "approved",
+    "security_analyst:acc_002": "pending",
+    "it_admin:acc_002": "approved",
+    "ciso:acc_002": "pending",
+    "deputy_ciso:acc_002": "approved",
+
+    "team_lead:acc_003": "approved",
+    "security_analyst:acc_003": "approved",
+    "it_admin:acc_003": "rejected",
+    "ciso:acc_003": "approved"
+  }
+}

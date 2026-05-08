@@ -1,0 +1,27 @@
+{
+  "title": "Batch CSV v1",
+  "columns": [
+    "row_id",
+    "user_id",
+    "action",
+    "amount",
+    "currency",
+    "timestamp"
+  ],
+  "required_columns": [
+    "row_id",
+    "user_id",
+    "action",
+    "amount",
+    "currency",
+    "timestamp"
+  ],
+  "column_types": {
+    "row_id": "integer",
+    "user_id": "string",
+    "action": "string",
+    "amount": "float",
+    "currency": "string",
+    "timestamp": "datetime"
+  }
+}

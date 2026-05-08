@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0042",
+  "event_type": "metric",
+  "event_timestamp": "2025-01-15T08:39:20Z",
+  "priority": 1,
+  "source_system": "alerting_engine",
+  "data": {
+    "key": "value_42",
+    "host": "srv-17"
+  }
+}

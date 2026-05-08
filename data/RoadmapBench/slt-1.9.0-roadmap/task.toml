@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "slt-1.9.0-roadmap"
+description = "Extend a GUI toolkit's Rust API with conversion traits, serde support for geometry types, and a backend selector builder"
+category    = "software_engineering"
+difficulty  = "medium"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 4000
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240
+docker_image = "hb__slt-1.9.0-roadmap"

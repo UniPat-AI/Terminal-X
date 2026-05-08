@@ -1,0 +1,52 @@
+{
+  "clusters": [
+    {
+      "name": "cluster_alpha",
+      "api_server": "https://alpha.k8s.internal:6443",
+      "region": "us-east-1",
+      "version": "1.28.4"
+    },
+    {
+      "name": "cluster_beta",
+      "api_server": "https://beta.k8s.internal:6443",
+      "region": "us-west-2",
+      "version": "1.28.4"
+    }
+  ],
+  "service_dependencies": [
+    {
+      "source_service": "order-service",
+      "source_namespace": "order-service",
+      "source_cluster": "cluster_beta",
+      "target_service": "payment-service",
+      "target_namespace": "payment",
+      "target_cluster": "cluster_alpha",
+      "protocol": "gRPC",
+      "port": 50051
+    },
+    {
+      "source_service": "frontend",
+      "source_namespace": "frontend",
+      "source_cluster": "cluster_alpha",
+      "target_service": "order-service",
+      "target_namespace": "order-service",
+      "target_cluster": "cluster_beta",
+      "protocol": "HTTP",
+      "port": 8080
+    },
+    {
+      "source_service": "inventory-svc",
+      "source_namespace": "inventory",
+      "source_cluster": "cluster_beta",
+      "target_service": "payment-service",
+      "target_namespace": "payment",
+      "target_cluster": "cluster_alpha",
+      "protocol": "gRPC",
+      "port": 50051
+    }
+  ],
+  "clock_offsets": {
+    "cluster_alpha": 0,
+    "cluster_beta": 25
+  }
+}

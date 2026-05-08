@@ -1,0 +1,501 @@
+transaction_id,customer_id,amount,currency,transaction_date,category,status,notes
+TXN-000001,14,1342.05,EUR,01/13/2024,Entertainment,refunded,Note for txn 1
+TXN-000002,14,802.51,EUR,23-Apr-2022,Electronics,cancelled,
+TXN-000003,153,1891.09,USD,15-Feb-2022,Electronics,pending,Note for txn 3
+TXN-000004,6,1462.55,EUR,09-Aug-2022,Education,refunded,Note for txn 4
+TXN-000005,124,1038.28,GBP,19-Jun-2022,Travel,cancelled,Note for txn 5
+TXN-000006,164,3983.36,GBP,16-Sep-2024,Travel,refunded,Note for txn 6
+TXN-000007,194,3229.03,GBP,16-Nov-2023,Clothing,refunded,Note for txn 7
+TXN-000008,101,4420.16,GBP,19-Jun-2022,Clothing,completed,
+TXN-000009,94,69.08,EUR,13-Sep-2024,Health,completed,Note for txn 9
+TXN-000010,127,4820.48,GBP,18-Aug-2022,Clothing,cancelled,Note for txn 10
+TXN-000011,119,225.43,USD,01-May-2023,Health,refunded,
+TXN-000012,163,2104.68,USD,17-Jun-2024,Electronics,completed,Note for txn 12
+TXN-000013,3,3979.69,EUR,07/01/2023,Food,cancelled,Note for txn 13
+TXN-000014,144,1677.48,EUR,03/14/2022,Health,pending,Note for txn 14
+TXN-000015,61,3721.85,GBP,09/10/2022,Health,refunded,
+TXN-000016,100,1845.60,GBP,17-Feb-2024,Clothing,cancelled,Note for txn 16
+TXN-000017,190,684.40,GBP,2024-12-24,Health,cancelled,Note for txn 17
+TXN-000018,199,146.15,GBP,17-Sep-2024,Clothing,refunded,Note for txn 18
+TXN-000019,140,3633.00,USD,11-Feb-2023,Entertainment,pending,Note for txn 19
+TXN-000020,83,1326.42,USD,03-Apr-2024,Clothing,completed,Note for txn 20
+TXN-000021,145,1158.49,GBP,11-Sep-2024,Clothing,pending,
+TXN-000022,124,2463.97,EUR,09-Dec-2024,Education,cancelled,Note for txn 22
+TXN-000023,58,4202.50,USD,01-Oct-2024,Travel,refunded,Note for txn 23
+TXN-000024,32,3457.89,EUR,12-Nov-2023,Food,refunded,Note for txn 24
+TXN-000025,115,1718.45,USD,06-Jul-2022,Education,cancelled,Note for txn 25
+TXN-000026,68,4147.64,USD,13-Jun-2022,Food,completed,
+TXN-000027,129,4099.91,EUR,2024-07-10,Electronics,cancelled,Note for txn 27
+TXN-000028,181,1626.85,GBP,27-Aug-2024,Entertainment,refunded,Note for txn 28
+TXN-000029,177,2280.15,GBP,09-Jun-2022,Clothing,completed,Note for txn 29
+TXN-000030,170,2484.81,USD,02-Aug-2024,Clothing,refunded,
+TXN-000031,57,2990.46,USD,20-May-2024,Entertainment,completed,Note for txn 31
+TXN-000032,99,1141.75,USD,10-Mar-2023,Food,cancelled,Note for txn 32
+TXN-000033,4,2486.56,USD,2022-12-17,Education,pending,Note for txn 33
+TXN-000034,120,1124.56,GBP,2024-09-09,Education,pending,Note for txn 34
+TXN-000035,18,3179.26,EUR,26-Aug-2022,Electronics,cancelled,
+TXN-000036,112,2588.87,USD,07-Apr-2022,Electronics,pending,
+TXN-000037,19,2021.24,USD,09/01/2022,Clothing,cancelled,Note for txn 37
+TXN-000038,48,1524.40,EUR,27-Jun-2022,Entertainment,completed,
+TXN-000039,40,2332.15,EUR,07/13/2024,Clothing,cancelled,Note for txn 39
+TXN-000040,128,4342.86,EUR,02/05/2022,Travel,refunded,Note for txn 40
+TXN-000041,5,2227.93,EUR,2022-02-17,Education,completed,Note for txn 41
+TXN-000042,84,3682.00,GBP,2023-03-16,Clothing,completed,Note for txn 42
+TXN-000043,23,1658.47,USD,2022-11-13,Electronics,completed,Note for txn 43
+TXN-000044,119,3480.01,USD,12-Aug-2022,Education,pending,Note for txn 44
+TXN-000045,111,1710.58,USD,2023-11-13,Food,pending,
+TXN-000046,15,2753.08,USD,10-Apr-2022,Entertainment,completed,
+TXN-000047,155,4473.83,GBP,28-Sep-2023,Travel,refunded,Note for txn 47
+TXN-000048,34,4233.28,USD,12-Jun-2024,Education,completed,
+TXN-000049,130,3795.46,GBP,2022-10-11,Travel,completed,
+TXN-000050,191,2672.57,EUR,03-Apr-2022,Health,refunded,Note for txn 50
+TXN-000051,124,1420.08,GBP,06-Jul-2022,Food,completed,
+TXN-000052,161,3363.97,USD,04-Mar-2024,Entertainment,completed,Note for txn 52
+TXN-000053,19,1808.75,EUR,09-Jul-2022,Entertainment,refunded,Note for txn 53
+TXN-000054,142,4321.10,GBP,11-May-2024,Education,refunded,Note for txn 54
+TXN-000055,61,31.73,USD,25-Aug-2023,Education,refunded,
+TXN-000056,47,4102.30,USD,14-Apr-2022,Electronics,cancelled,Note for txn 56
+TXN-000057,22,877.39,EUR,25-Jul-2023,Electronics,completed,Note for txn 57
+TXN-000058,146,1971.47,GBP,12/07/2023,Food,refunded,
+TXN-000059,171,730.61,EUR,07-Jul-2022,Travel,completed,Note for txn 59
+TXN-000060,40,854.92,USD,27-Feb-2023,Entertainment,pending,Note for txn 60
+TXN-000061,184,4086.79,EUR,12-Feb-2022,Electronics,cancelled,Note for txn 61
+TXN-000062,137,4629.46,GBP,03/28/2024,Entertainment,completed,
+TXN-000063,13,4188.06,GBP,20-Jul-2023,Health,pending,Note for txn 63
+TXN-000064,104,4871.43,GBP,03-Jan-2022,Clothing,pending,
+TXN-000065,170,2920.73,EUR,23-May-2023,Travel,pending,Note for txn 65
+TXN-000066,170,4633.09,USD,01-Oct-2024,Health,pending,Note for txn 66
+TXN-000067,153,4717.96,GBP,04/21/2024,Travel,completed,Note for txn 67
+TXN-000068,193,2329.67,GBP,27-Sep-2024,Entertainment,refunded,Note for txn 68
+TXN-000069,11,1877.60,GBP,07/22/2022,Electronics,completed,Note for txn 69
+TXN-000070,99,4876.63,GBP,04-Aug-2024,Education,pending,
+TXN-000071,135,2490.16,EUR,21-Jul-2024,Food,refunded,Note for txn 71
+TXN-000072,46,1180.21,GBP,02-Dec-2024,Health,pending,Note for txn 72
+TXN-000073,11,705.81,GBP,12/26/2022,Education,pending,Note for txn 73
+TXN-000074,168,917.32,EUR,01-Aug-2022,Food,refunded,
+TXN-000075,130,3194.11,USD,08/13/2023,Electronics,cancelled,
+TXN-000076,179,445.81,EUR,01-Feb-2022,Health,refunded,Note for txn 76
+TXN-000077,200,1195.38,GBP,22-Sep-2023,Health,refunded,Note for txn 77
+TXN-000078,9,927.35,GBP,27-Nov-2023,Travel,completed,Note for txn 78
+TXN-000079,167,4646.04,EUR,12-Sep-2023,Health,completed,Note for txn 79
+TXN-000080,13,594.91,USD,01-Oct-2023,Entertainment,cancelled,Note for txn 80
+TXN-000081,128,325.25,USD,2024-07-24,Travel,completed,Note for txn 81
+TXN-000082,92,2550.79,EUR,2024-02-12,Clothing,pending,Note for txn 82
+TXN-000083,17,2114.14,GBP,15-Dec-2023,Travel,completed,Note for txn 83
+TXN-000084,25,4681.23,GBP,27-Dec-2023,Food,refunded,Note for txn 84
+TXN-000085,156,931.22,USD,17-Jun-2022,Education,pending,
+TXN-000086,81,3516.13,USD,16-Jun-2022,Entertainment,completed,Note for txn 86
+TXN-000087,40,1043.91,USD,18-Apr-2023,Education,pending,Note for txn 87
+TXN-000088,124,3945.54,EUR,15-May-2023,Health,refunded,Note for txn 88
+TXN-000089,101,4332.41,USD,20-Jun-2023,Entertainment,pending,Note for txn 89
+TXN-000090,15,809.26,EUR,15-Nov-2024,Food,pending,
+TXN-000091,45,4542.89,USD,14-Dec-2022,Entertainment,cancelled,Note for txn 91
+TXN-000092,95,2331.62,GBP,06-Jun-2024,Entertainment,pending,Note for txn 92
+TXN-000093,78,2082.69,USD,20-Apr-2024,Education,pending,Note for txn 93
+TXN-000094,151,2972.45,EUR,25-Apr-2024,Travel,completed,Note for txn 94
+TXN-000095,198,1668.53,GBP,11-Jan-2022,Clothing,completed,Note for txn 95
+TXN-000096,22,877.89,EUR,04-Sep-2024,Electronics,pending,Note for txn 96
+TXN-000097,107,4455.23,USD,06-Aug-2022,Entertainment,refunded,
+TXN-000098,6,3079.34,EUR,24-Oct-2022,Entertainment,pending,Note for txn 98
+TXN-000099,77,3721.31,EUR,22-Oct-2024,Education,pending,Note for txn 99
+TXN-000100,44,1165.80,GBP,2022-12-01,Travel,cancelled,Note for txn 100
+TXN-000101,164,4004.48,GBP,23-Feb-2023,Food,refunded,Note for txn 101
+TXN-000102,39,3088.57,USD,02/14/2024,Food,cancelled,Note for txn 102
+TXN-000103,120,1619.37,USD,10-Feb-2023,Health,completed,Note for txn 103
+TXN-000104,86,640.61,GBP,28-May-2022,Health,cancelled,Note for txn 104
+TXN-000105,90,1866.87,USD,2024-05-09,Entertainment,completed,Note for txn 105
+TXN-000106,165,3569.81,EUR,15-Jul-2022,Clothing,pending,Note for txn 106
+TXN-000107,173,1665.03,GBP,05-Nov-2024,Clothing,cancelled,Note for txn 107
+TXN-000108,42,1295.58,GBP,25-Jul-2024,Health,cancelled,Note for txn 108
+TXN-000109,2,3535.70,USD,08-Nov-2024,Clothing,pending,
+TXN-000110,89,2226.81,GBP,23-Jan-2024,Travel,refunded,Note for txn 110
+TXN-000111,172,275.51,USD,03/16/2022,Health,pending,Note for txn 111
+TXN-000112,33,869.53,EUR,18-Aug-2022,Travel,cancelled,Note for txn 112
+TXN-000113,178,3304.61,USD,08/21/2023,Electronics,refunded,Note for txn 113
+TXN-000114,107,1392.45,EUR,16-Oct-2022,Electronics,pending,Note for txn 114
+TXN-000115,197,2142.97,USD,02-Oct-2024,Education,refunded,
+TXN-000116,34,4739.36,USD,02/17/2024,Entertainment,cancelled,Note for txn 116
+TXN-000117,128,1458.85,USD,13-Nov-2024,Clothing,pending,
+TXN-000118,9,3320.11,GBP,21-May-2023,Education,cancelled,Note for txn 118
+TXN-000119,138,4096.97,EUR,2023-11-08,Food,completed,Note for txn 119
+TXN-000120,15,3563.48,USD,25-Oct-2022,Health,cancelled,
+TXN-000121,199,3748.00,GBP,05/21/2023,Clothing,cancelled,Note for txn 121
+TXN-000122,80,1017.37,EUR,2024-11-09,Health,cancelled,Note for txn 122
+TXN-000123,150,1838.81,EUR,03-Nov-2022,Clothing,cancelled,
+TXN-000124,171,1806.28,GBP,07-Apr-2023,Electronics,pending,Note for txn 124
+TXN-000125,44,4363.29,USD,2024-09-13,Travel,pending,
+TXN-000126,17,3695.08,GBP,23-Oct-2022,Health,pending,Note for txn 126
+TXN-000127,128,1709.85,USD,13-Sep-2022,Entertainment,refunded,Note for txn 127
+TXN-000128,98,4894.16,GBP,03/11/2022,Food,completed,Note for txn 128
+TXN-000129,112,3197.74,EUR,23-Feb-2022,Travel,completed,Note for txn 129
+TXN-000130,178,289.82,USD,03/11/2024,Clothing,refunded,Note for txn 130
+TXN-000131,193,1235.27,USD,08/11/2024,Clothing,pending,
+TXN-000132,128,3710.71,GBP,20-Apr-2022,Travel,completed,Note for txn 132
+TXN-000133,169,3713.50,GBP,05-Aug-2024,Entertainment,pending,
+TXN-000134,36,1249.16,USD,05/25/2024,Food,completed,Note for txn 134
+TXN-000135,2,3408.43,EUR,04-Apr-2024,Food,completed,
+TXN-000136,180,3693.37,EUR,09/21/2024,Travel,pending,Note for txn 136
+TXN-000137,86,4571.82,GBP,2022-02-26,Education,completed,
+TXN-000138,26,4501.64,EUR,09/23/2024,Electronics,pending,
+TXN-000139,187,4523.11,USD,28-Oct-2022,Entertainment,refunded,
+TXN-000140,17,4661.33,EUR,2024-02-09,Travel,cancelled,Note for txn 140
+TXN-000141,33,2325.62,USD,20-Sep-2024,Entertainment,refunded,Note for txn 141
+TXN-000142,144,4511.41,EUR,28-Oct-2023,Clothing,pending,
+TXN-000143,166,2276.47,USD,04/15/2023,Clothing,cancelled,Note for txn 143
+TXN-000144,138,3791.65,GBP,09-Nov-2024,Entertainment,completed,
+TXN-000145,28,2199.09,USD,03/22/2023,Health,completed,
+TXN-000146,71,704.72,USD,10/10/2023,Clothing,refunded,
+TXN-000147,112,1481.81,USD,28-Oct-2024,Electronics,cancelled,Note for txn 147
+TXN-000148,198,4093.89,USD,05/15/2024,Entertainment,pending,Note for txn 148
+TXN-000149,54,1093.33,GBP,05/05/2023,Clothing,refunded,Note for txn 149
+TXN-000150,92,4111.42,EUR,27-Aug-2022,Electronics,refunded,Note for txn 150
+TXN-000151,2,4293.81,USD,06-May-2023,Food,completed,
+TXN-000152,61,4892.37,EUR,06/10/2022,Travel,completed,Note for txn 152
+TXN-000153,118,4150.46,USD,05-Feb-2022,Clothing,completed,Note for txn 153
+TXN-000154,24,1214.82,EUR,25-Sep-2024,Food,pending,Note for txn 154
+TXN-000155,125,474.47,GBP,20-May-2022,Health,cancelled,Note for txn 155
+TXN-000156,88,3718.51,GBP,2022-05-26,Clothing,cancelled,Note for txn 156
+TXN-000157,36,1571.38,EUR,18-Aug-2024,Food,pending,
+TXN-000158,197,1132.52,GBP,11-Feb-2022,Food,completed,Note for txn 158
+TXN-000159,128,4781.38,GBP,25-Dec-2024,Education,cancelled,Note for txn 159
+TXN-000160,53,4274.54,USD,20-Jul-2023,Electronics,pending,Note for txn 160
+TXN-000161,57,2628.88,GBP,25-Sep-2024,Clothing,pending,Note for txn 161
+TXN-000162,74,3773.28,GBP,19-Feb-2022,Food,refunded,Note for txn 162
+TXN-000163,21,76.04,GBP,27-Nov-2024,Education,refunded,Note for txn 163
+TXN-000164,120,4939.29,EUR,24-Mar-2022,Travel,completed,Note for txn 164
+TXN-000165,188,273.62,USD,06-Oct-2024,Electronics,pending,Note for txn 165
+TXN-000166,94,2947.84,EUR,10-Sep-2022,Entertainment,cancelled,
+TXN-000167,141,202.01,EUR,2022-09-02,Food,completed,
+TXN-000168,19,2707.61,USD,17-Dec-2024,Travel,completed,Note for txn 168
+TXN-000169,68,4419.55,GBP,20-Mar-2024,Clothing,pending,
+TXN-000170,118,4879.65,USD,07/20/2023,Electronics,refunded,Note for txn 170
+TXN-000171,184,162.44,EUR,12/12/2023,Food,refunded,
+TXN-000172,188,238.97,GBP,19-Mar-2023,Food,pending,Note for txn 172
+TXN-000173,86,4567.20,GBP,16-May-2024,Entertainment,pending,
+TXN-000174,83,3438.94,GBP,24-Jul-2024,Food,cancelled,Note for txn 174
+TXN-000175,15,2933.71,GBP,2022-09-28,Food,cancelled,Note for txn 175
+TXN-000176,74,593.47,USD,12-Mar-2024,Health,refunded,
+TXN-000177,162,3972.90,USD,14-Feb-2024,Health,cancelled,Note for txn 177
+TXN-000178,113,4785.49,USD,08-Jan-2022,Entertainment,pending,Note for txn 178
+TXN-000179,166,3447.93,GBP,25-Feb-2022,Food,completed,Note for txn 179
+TXN-000180,61,2393.51,EUR,11-Jan-2022,Travel,pending,
+TXN-000181,32,4066.07,GBP,25-Nov-2024,Electronics,completed,Note for txn 181
+TXN-000182,158,447.64,USD,25-Dec-2023,Education,cancelled,Note for txn 182
+TXN-000183,14,1145.84,GBP,04/07/2024,Education,completed,
+TXN-000184,154,277.53,EUR,15-Aug-2023,Electronics,pending,Note for txn 184
+TXN-000185,191,4808.69,USD,14-Jun-2024,Clothing,cancelled,Note for txn 185
+TXN-000186,35,1772.97,GBP,07/24/2022,Travel,refunded,Note for txn 186
+TXN-000187,82,3604.45,GBP,18-Jun-2022,Clothing,cancelled,Note for txn 187
+TXN-000188,185,1881.83,EUR,10-Jun-2024,Travel,pending,Note for txn 188
+TXN-000189,87,3299.86,USD,2022-04-23,Entertainment,refunded,Note for txn 189
+TXN-000190,180,4643.49,EUR,16-Mar-2023,Food,completed,Note for txn 190
+TXN-000191,12,1542.16,EUR,11-Mar-2023,Health,pending,Note for txn 191
+TXN-000192,27,3738.21,USD,03-Jun-2023,Entertainment,pending,Note for txn 192
+TXN-000193,98,4236.03,EUR,07-Sep-2022,Food,refunded,Note for txn 193
+TXN-000194,200,1879.98,GBP,22-Jan-2022,Electronics,pending,Note for txn 194
+TXN-000195,14,4084.22,USD,11/20/2022,Education,refunded,Note for txn 195
+TXN-000196,75,274.94,GBP,06-Jun-2024,Entertainment,refunded,
+TXN-000197,92,2892.96,EUR,09-Sep-2022,Electronics,cancelled,Note for txn 197
+TXN-000198,52,3345.25,EUR,11-Jun-2023,Clothing,pending,Note for txn 198
+TXN-000199,88,1549.77,EUR,09-Sep-2024,Education,refunded,Note for txn 199
+TXN-000200,94,3758.55,GBP,02-Dec-2023,Health,completed,Note for txn 200
+TXN-000201,117,223.97,GBP,04/08/2024,Travel,pending,Note for txn 201
+TXN-000202,192,1165.39,GBP,09/26/2022,Clothing,completed,Note for txn 202
+TXN-000203,152,1113.98,USD,27-Jan-2022,Travel,refunded,
+TXN-000204,62,3526.80,USD,25-Jul-2023,Food,refunded,Note for txn 204
+TXN-000205,16,3513.57,GBP,09-Oct-2024,Health,cancelled,Note for txn 205
+TXN-000206,123,3451.77,GBP,13-Dec-2022,Food,refunded,Note for txn 206
+TXN-000207,67,2759.26,USD,03/28/2023,Electronics,cancelled,
+TXN-000208,117,3172.26,USD,25-Jul-2024,Health,refunded,
+TXN-000209,122,2670.62,EUR,12-Dec-2024,Food,refunded,Note for txn 209
+TXN-000210,134,1377.46,GBP,07-Oct-2022,Entertainment,completed,
+TXN-000211,48,4663.31,EUR,25-Oct-2023,Health,refunded,
+TXN-000212,21,1496.30,GBP,03/25/2024,Food,refunded,Note for txn 212
+TXN-000213,67,4919.42,GBP,12-Mar-2023,Health,completed,
+TXN-000214,190,4479.79,EUR,17-Oct-2023,Clothing,pending,Note for txn 214
+TXN-000215,65,2377.52,GBP,01-Jan-2023,Entertainment,refunded,Note for txn 215
+TXN-000216,29,2921.81,GBP,2022-06-03,Health,refunded,Note for txn 216
+TXN-000217,112,2051.44,GBP,02/12/2024,Food,refunded,Note for txn 217
+TXN-000218,73,1133.75,USD,05/05/2022,Entertainment,cancelled,Note for txn 218
+TXN-000219,25,3221.34,GBP,16-Jul-2022,Electronics,pending,
+TXN-000220,75,1739.57,USD,13-Aug-2023,Entertainment,cancelled,
+TXN-000221,110,4208.85,GBP,16-Feb-2024,Travel,cancelled,Note for txn 221
+TXN-000222,33,3558.94,GBP,17-Aug-2023,Electronics,cancelled,Note for txn 222
+TXN-000223,132,1442.04,GBP,2024-05-02,Electronics,completed,Note for txn 223
+TXN-000224,29,1548.03,USD,04-Mar-2024,Entertainment,completed,
+TXN-000225,193,1020.51,EUR,15-Jun-2022,Education,completed,
+TXN-000226,113,4540.67,USD,01/24/2023,Health,pending,
+TXN-000227,69,4284.55,USD,2023-02-04,Clothing,refunded,
+TXN-000228,102,2318.92,EUR,07-Feb-2023,Electronics,pending,Note for txn 228
+TXN-000229,73,379.97,GBP,14-Jul-2024,Education,cancelled,
+TXN-000230,39,2177.26,EUR,11-Oct-2022,Education,cancelled,Note for txn 230
+TXN-000231,195,1298.38,EUR,02-Jul-2023,Health,refunded,
+TXN-000232,102,3941.56,GBP,08-Feb-2023,Education,completed,Note for txn 232
+TXN-000233,64,844.36,EUR,16-Jun-2023,Travel,refunded,Note for txn 233
+TXN-000234,199,2246.29,EUR,19-Nov-2022,Food,completed,Note for txn 234
+TXN-000235,58,2632.41,USD,04/08/2024,Travel,completed,
+TXN-000236,179,2407.29,GBP,18-Aug-2024,Health,refunded,
+TXN-000237,171,3616.10,GBP,23-Jun-2023,Clothing,refunded,
+TXN-000238,106,1285.87,EUR,16-Jan-2024,Education,refunded,
+TXN-000239,178,724.21,EUR,2024-09-18,Health,refunded,Note for txn 239
+TXN-000240,63,2818.15,USD,23-Aug-2024,Education,completed,Note for txn 240
+TXN-000241,4,4763.28,GBP,27-Oct-2023,Travel,refunded,Note for txn 241
+TXN-000242,114,382.06,EUR,09/25/2023,Travel,pending,Note for txn 242
+TXN-000243,175,3798.43,USD,02/27/2022,Food,completed,Note for txn 243
+TXN-000244,122,4326.55,GBP,2022-11-06,Health,cancelled,
+TXN-000245,103,1348.48,USD,12-Jan-2023,Health,refunded,
+TXN-000246,168,3918.64,EUR,28-Jul-2022,Education,refunded,Note for txn 246
+TXN-000247,99,1777.70,GBP,2024-10-17,Entertainment,cancelled,
+TXN-000248,142,4124.88,USD,25-Jun-2024,Education,completed,Note for txn 248
+TXN-000249,170,2449.03,USD,12/21/2024,Clothing,completed,
+TXN-000250,114,1405.09,USD,09-Jun-2024,Food,pending,
+TXN-000251,67,1165.40,USD,15-Feb-2024,Clothing,cancelled,
+TXN-000252,8,4746.15,EUR,14-Apr-2022,Entertainment,completed,Note for txn 252
+TXN-000253,57,2455.77,USD,12/05/2022,Clothing,pending,Note for txn 253
+TXN-000254,61,1238.99,USD,17-Nov-2023,Electronics,completed,Note for txn 254
+TXN-000255,123,3490.42,GBP,20-May-2022,Education,pending,Note for txn 255
+TXN-000256,44,4109.71,EUR,07-Sep-2024,Electronics,completed,Note for txn 256
+TXN-000257,95,3887.68,EUR,05/26/2024,Entertainment,completed,
+TXN-000258,105,3767.22,USD,2024-03-26,Travel,refunded,Note for txn 258
+TXN-000259,31,2863.78,EUR,06/26/2022,Clothing,completed,
+TXN-000260,172,4182.87,EUR,24-Apr-2023,Entertainment,completed,Note for txn 260
+TXN-000261,34,3604.05,GBP,26-Feb-2023,Electronics,cancelled,Note for txn 261
+TXN-000262,57,624.34,EUR,05/03/2022,Entertainment,pending,Note for txn 262
+TXN-000263,152,3597.13,USD,17-Oct-2024,Travel,pending,Note for txn 263
+TXN-000264,83,4980.05,USD,25-May-2024,Entertainment,pending,Note for txn 264
+TXN-000265,25,1025.18,USD,2024-03-17,Electronics,cancelled,Note for txn 265
+TXN-000266,127,972.25,GBP,23-Jan-2022,Electronics,completed,Note for txn 266
+TXN-000267,92,4295.68,EUR,12/27/2022,Travel,completed,Note for txn 267
+TXN-000268,49,4706.54,USD,13-Jun-2023,Health,completed,Note for txn 268
+TXN-000269,129,2521.94,GBP,13-May-2023,Clothing,cancelled,Note for txn 269
+TXN-000270,15,4794.86,USD,21-May-2023,Food,cancelled,Note for txn 270
+TXN-000271,9,191.60,USD,04-Dec-2023,Entertainment,refunded,Note for txn 271
+TXN-000272,149,694.59,USD,01/10/2022,Travel,pending,Note for txn 272
+TXN-000273,76,2195.28,GBP,16-Aug-2022,Electronics,pending,Note for txn 273
+TXN-000274,160,2844.58,USD,27-May-2023,Electronics,cancelled,Note for txn 274
+TXN-000275,32,3036.80,EUR,13-Mar-2022,Travel,cancelled,
+TXN-000276,173,469.30,EUR,28-Jul-2023,Travel,refunded,
+TXN-000277,82,4128.60,USD,27-Nov-2022,Electronics,completed,Note for txn 277
+TXN-000278,82,1005.30,EUR,14-Jun-2023,Travel,refunded,Note for txn 278
+TXN-000279,61,4532.74,GBP,09/26/2022,Electronics,pending,
+TXN-000280,78,2692.91,GBP,01-Dec-2022,Education,refunded,Note for txn 280
+TXN-000281,139,3904.77,EUR,09-Sep-2024,Entertainment,completed,Note for txn 281
+TXN-000282,161,1826.93,USD,02-Sep-2024,Food,completed,Note for txn 282
+TXN-000283,105,703.53,EUR,05-Aug-2023,Health,cancelled,Note for txn 283
+TXN-000284,118,1560.99,GBP,01-Nov-2024,Health,pending,Note for txn 284
+TXN-000285,28,142.84,USD,10-Jul-2022,Clothing,cancelled,Note for txn 285
+TXN-000286,114,1611.46,EUR,15-Nov-2024,Clothing,pending,
+TXN-000287,42,776.83,USD,01-Sep-2024,Education,pending,
+TXN-000288,21,3864.94,EUR,02-Feb-2022,Health,refunded,Note for txn 288
+TXN-000289,56,1113.82,EUR,18-May-2022,Health,pending,
+TXN-000290,132,2776.25,EUR,08-Oct-2022,Food,cancelled,Note for txn 290
+TXN-000291,138,1555.93,GBP,10/11/2023,Education,cancelled,Note for txn 291
+TXN-000292,6,346.17,GBP,03/22/2023,Clothing,completed,
+TXN-000293,14,2481.29,EUR,01/27/2023,Travel,cancelled,
+TXN-000294,4,2144.64,USD,27-Jul-2023,Education,pending,Note for txn 294
+TXN-000295,84,3611.40,EUR,26-Mar-2023,Education,refunded,
+TXN-000296,12,363.72,EUR,19-Oct-2022,Entertainment,completed,Note for txn 296
+TXN-000297,106,4367.20,GBP,02-Aug-2022,Health,pending,
+TXN-000298,6,4637.74,EUR,2023-11-09,Food,cancelled,
+TXN-000299,140,3505.14,USD,23-Jul-2023,Travel,cancelled,Note for txn 299
+TXN-000300,160,3006.30,USD,2022-05-15,Education,completed,Note for txn 300
+TXN-000301,179,1347.49,GBP,01-Jan-2024,Clothing,completed,Note for txn 301
+TXN-000302,164,517.59,EUR,08-Aug-2023,Education,completed,Note for txn 302
+TXN-000303,63,2076.82,GBP,03/08/2022,Electronics,pending,
+TXN-000304,171,3257.57,EUR,14-Oct-2024,Health,cancelled,Note for txn 304
+TXN-000305,50,2995.83,EUR,16-Jan-2023,Entertainment,cancelled,
+TXN-000306,44,1444.83,EUR,05-Mar-2024,Electronics,cancelled,
+TXN-000307,120,4011.35,EUR,2022-04-18,Electronics,pending,
+TXN-000308,69,4449.67,GBP,14-Nov-2023,Clothing,completed,Note for txn 308
+TXN-000309,189,1540.70,EUR,27-Mar-2022,Food,cancelled,Note for txn 309
+TXN-000310,120,4427.56,EUR,04-Mar-2024,Food,pending,Note for txn 310
+TXN-000311,17,1800.71,EUR,06-Jan-2023,Travel,refunded,Note for txn 311
+TXN-000312,200,1013.02,USD,10-Mar-2022,Electronics,completed,Note for txn 312
+TXN-000313,46,1917.22,GBP,16-Dec-2022,Health,cancelled,Note for txn 313
+TXN-000314,199,3873.83,EUR,08/02/2024,Travel,pending,
+TXN-000315,66,1287.51,GBP,27-Sep-2022,Travel,refunded,Note for txn 315
+TXN-000316,119,1029.26,GBP,05-Jun-2023,Food,refunded,Note for txn 316
+TXN-000317,79,2098.52,EUR,05/11/2022,Clothing,refunded,Note for txn 317
+TXN-000318,105,3235.19,GBP,06/25/2024,Health,completed,Note for txn 318
+TXN-000319,58,928.31,USD,12/20/2024,Clothing,cancelled,Note for txn 319
+TXN-000320,10,2135.46,GBP,11-Dec-2022,Travel,cancelled,Note for txn 320
+TXN-000321,168,4807.40,EUR,05/09/2024,Travel,pending,Note for txn 321
+TXN-000322,91,18.81,USD,18-Dec-2022,Food,completed,Note for txn 322
+TXN-000323,151,2659.69,USD,10-Oct-2024,Entertainment,refunded,Note for txn 323
+TXN-000324,117,194.13,GBP,23-Aug-2023,Electronics,cancelled,
+TXN-000325,73,1050.46,GBP,03-Sep-2022,Travel,cancelled,Note for txn 325
+TXN-000326,49,2981.66,USD,01-Jan-2023,Food,refunded,Note for txn 326
+TXN-000327,179,1393.77,GBP,09-Apr-2023,Entertainment,cancelled,Note for txn 327
+TXN-000328,24,4756.68,USD,11-Dec-2023,Health,completed,Note for txn 328
+TXN-000329,193,3285.61,EUR,12/10/2023,Health,pending,Note for txn 329
+TXN-000330,192,4074.75,EUR,20-Sep-2023,Travel,completed,
+TXN-000331,178,3040.69,EUR,2022-11-08,Electronics,refunded,Note for txn 331
+TXN-000332,106,189.50,USD,02/17/2022,Travel,refunded,Note for txn 332
+TXN-000333,87,2275.36,EUR,11/08/2023,Education,completed,
+TXN-000334,165,3832.93,USD,06-Sep-2022,Entertainment,completed,Note for txn 334
+TXN-000335,147,1336.95,USD,2024-08-09,Electronics,pending,Note for txn 335
+TXN-000336,115,1721.87,USD,07/01/2024,Travel,refunded,Note for txn 336
+TXN-000337,30,985.12,EUR,10-Dec-2024,Clothing,pending,Note for txn 337
+TXN-000338,75,530.94,USD,09/16/2023,Entertainment,completed,Note for txn 338
+TXN-000339,130,959.96,GBP,2024-09-01,Health,cancelled,Note for txn 339
+TXN-000340,114,3319.83,USD,15-Oct-2024,Clothing,pending,Note for txn 340
+TXN-000341,91,3250.86,EUR,09-Feb-2024,Education,completed,Note for txn 341
+TXN-000342,127,625.35,GBP,20-Sep-2022,Electronics,refunded,Note for txn 342
+TXN-000343,128,2137.44,USD,06-Jun-2022,Travel,completed,Note for txn 343
+TXN-000344,61,3759.02,USD,07-Jul-2023,Electronics,refunded,Note for txn 344
+TXN-000345,66,2340.26,USD,19-Aug-2022,Food,refunded,
+TXN-000346,71,3306.12,EUR,2023-03-10,Health,refunded,
+TXN-000347,98,3735.19,GBP,03-Sep-2023,Electronics,refunded,
+TXN-000348,116,727.19,USD,03/20/2023,Clothing,cancelled,
+TXN-000349,39,3724.43,GBP,20-Sep-2023,Entertainment,cancelled,Note for txn 349
+TXN-000350,12,4603.58,EUR,16-Dec-2023,Entertainment,cancelled,Note for txn 350
+TXN-000351,177,1886.57,EUR,17-Oct-2022,Travel,cancelled,Note for txn 351
+TXN-000352,136,1580.66,GBP,14-Feb-2024,Food,refunded,Note for txn 352
+TXN-000353,156,4013.84,EUR,02/17/2024,Food,refunded,Note for txn 353
+TXN-000354,189,3048.63,EUR,14-Dec-2022,Travel,refunded,Note for txn 354
+TXN-000355,46,1510.42,EUR,08/03/2023,Health,completed,Note for txn 355
+TXN-000356,142,2224.99,EUR,01-Sep-2024,Education,pending,Note for txn 356
+TXN-000357,37,3767.31,GBP,16-Aug-2024,Travel,cancelled,Note for txn 357
+TXN-000358,168,492.01,EUR,28-Sep-2022,Clothing,pending,Note for txn 358
+TXN-000359,163,1921.07,GBP,2022-12-23,Education,refunded,Note for txn 359
+TXN-000360,115,421.35,EUR,26-Nov-2023,Travel,completed,Note for txn 360
+TXN-000361,84,4365.49,EUR,19-Dec-2024,Food,cancelled,
+TXN-000362,67,1101.38,GBP,06-Mar-2024,Electronics,pending,
+TXN-000363,17,3603.22,USD,2024-03-09,Clothing,completed,Note for txn 363
+TXN-000364,99,2189.14,USD,05/17/2024,Food,completed,Note for txn 364
+TXN-000365,154,4400.11,GBP,2022-01-05,Electronics,completed,Note for txn 365
+TXN-000366,167,3732.32,GBP,24-May-2024,Clothing,pending,
+TXN-000367,23,4263.90,USD,06-Dec-2023,Education,completed,Note for txn 367
+TXN-000368,26,4071.07,USD,06-Sep-2024,Education,pending,Note for txn 368
+TXN-000369,162,2745.22,GBP,20-Jul-2022,Clothing,completed,Note for txn 369
+TXN-000370,116,4649.56,USD,12-Oct-2022,Travel,cancelled,Note for txn 370
+TXN-000371,172,1031.94,USD,11/14/2022,Education,cancelled,Note for txn 371
+TXN-000372,184,1220.40,EUR,14-Dec-2022,Clothing,pending,Note for txn 372
+TXN-000373,198,57.22,GBP,25-Jan-2023,Food,pending,Note for txn 373
+TXN-000374,178,2108.68,GBP,09/18/2024,Entertainment,completed,Note for txn 374
+TXN-000375,69,3238.58,USD,09-Dec-2023,Entertainment,pending,Note for txn 375
+TXN-000376,5,1538.03,EUR,01/08/2023,Travel,refunded,Note for txn 376
+TXN-000377,21,3787.46,GBP,14-Dec-2023,Entertainment,completed,
+TXN-000378,55,519.92,GBP,02/03/2022,Food,cancelled,Note for txn 378
+TXN-000379,179,2138.89,EUR,09-Jun-2024,Entertainment,completed,Note for txn 379
+TXN-000380,52,930.20,EUR,15-Sep-2023,Entertainment,cancelled,Note for txn 380
+TXN-000381,93,3163.11,GBP,10-Sep-2023,Food,refunded,Note for txn 381
+TXN-000382,119,647.82,USD,2022-09-22,Food,refunded,Note for txn 382
+TXN-000383,110,4458.59,USD,04-Aug-2024,Health,refunded,Note for txn 383
+TXN-000384,193,2173.56,EUR,07-Mar-2023,Education,pending,Note for txn 384
+TXN-000385,87,1572.91,EUR,05-Oct-2022,Electronics,pending,
+TXN-000386,193,3528.49,USD,05/16/2022,Electronics,completed,Note for txn 386
+TXN-000387,95,687.09,GBP,13-Dec-2022,Electronics,completed,Note for txn 387
+TXN-000388,115,1684.19,EUR,19-Feb-2023,Food,refunded,Note for txn 388
+TXN-000389,142,4310.10,EUR,06-May-2024,Travel,completed,
+TXN-000390,190,4910.77,GBP,09-Sep-2023,Travel,completed,Note for txn 390
+TXN-000391,174,4021.04,EUR,2024-12-27,Travel,pending,Note for txn 391
+TXN-000392,33,2998.22,GBP,10-Aug-2022,Clothing,cancelled,Note for txn 392
+TXN-000393,102,2723.68,EUR,19-Oct-2023,Health,cancelled,Note for txn 393
+TXN-000394,136,4194.02,EUR,11/21/2024,Electronics,pending,Note for txn 394
+TXN-000395,110,4589.83,EUR,08-Jan-2022,Clothing,cancelled,
+TXN-000396,66,1988.81,EUR,13-Jan-2022,Entertainment,refunded,
+TXN-000397,164,2857.86,GBP,13-Mar-2022,Health,refunded,Note for txn 397
+TXN-000398,138,2986.12,EUR,02-Mar-2024,Education,completed,Note for txn 398
+TXN-000399,33,3935.02,GBP,09-May-2023,Health,pending,
+TXN-000400,83,256.97,USD,05-Aug-2022,Entertainment,completed,Note for txn 400
+TXN-000401,105,3841.03,GBP,28-Mar-2024,Electronics,completed,Note for txn 401
+TXN-000402,47,1663.63,USD,03-Jul-2023,Electronics,cancelled,Note for txn 402
+TXN-000403,134,1805.67,GBP,2024-07-25,Electronics,completed,Note for txn 403
+TXN-000404,193,2247.90,EUR,20-Dec-2023,Food,refunded,
+TXN-000405,114,4247.98,USD,27-Apr-2023,Clothing,refunded,Note for txn 405
+TXN-000406,78,973.76,GBP,24-May-2024,Education,refunded,
+TXN-000407,89,4514.79,USD,04-Mar-2022,Food,completed,
+TXN-000408,137,1454.96,USD,04-May-2022,Travel,refunded,Note for txn 408
+TXN-000409,16,255.96,USD,27-Feb-2022,Travel,cancelled,Note for txn 409
+TXN-000410,128,1346.19,GBP,01-Mar-2022,Health,pending,
+TXN-000411,87,4304.41,EUR,26-Jan-2022,Travel,pending,Note for txn 411
+TXN-000412,158,116.54,GBP,2022-11-05,Health,completed,Note for txn 412
+TXN-000413,100,1275.03,USD,19-Apr-2023,Travel,completed,Note for txn 413
+TXN-000414,1,1740.91,GBP,25-Apr-2024,Food,pending,Note for txn 414
+TXN-000415,163,4873.87,GBP,2023-01-16,Health,refunded,Note for txn 415
+TXN-000416,126,602.72,EUR,26-Apr-2022,Entertainment,cancelled,
+TXN-000417,26,4955.27,EUR,09-Oct-2022,Travel,completed,Note for txn 417
+TXN-000418,21,294.58,EUR,25-Aug-2024,Food,completed,Note for txn 418
+TXN-000419,107,3877.82,EUR,28-Mar-2024,Electronics,pending,
+TXN-000420,139,1468.80,EUR,2023-02-02,Education,refunded,
+TXN-000421,163,126.00,EUR,03-Oct-2024,Entertainment,pending,
+TXN-000422,41,3468.24,USD,05-Sep-2024,Electronics,completed,
+TXN-000423,6,1996.64,EUR,2023-09-02,Clothing,refunded,Note for txn 423
+TXN-000424,128,4693.09,USD,25-Mar-2022,Electronics,completed,
+TXN-000425,102,1444.41,GBP,2024-06-05,Clothing,refunded,Note for txn 425
+TXN-000426,176,3560.04,USD,08-Nov-2022,Travel,pending,Note for txn 426
+TXN-000427,18,1668.80,GBP,09-Nov-2023,Electronics,cancelled,Note for txn 427
+TXN-000428,48,1092.39,EUR,07-Oct-2024,Health,refunded,Note for txn 428
+TXN-000429,34,2835.11,USD,25-Nov-2022,Education,pending,
+TXN-000430,170,3149.34,GBP,16-May-2022,Education,cancelled,Note for txn 430
+TXN-000431,44,4994.87,USD,09-Sep-2024,Clothing,refunded,Note for txn 431
+TXN-000432,139,4741.91,GBP,12/16/2022,Education,completed,
+TXN-000433,81,3335.26,EUR,19-Jul-2024,Clothing,cancelled,Note for txn 433
+TXN-000434,19,3289.94,GBP,11/04/2024,Electronics,cancelled,
+TXN-000435,55,3548.62,EUR,11-Dec-2023,Travel,pending,Note for txn 435
+TXN-000436,65,2218.31,GBP,16-Dec-2023,Entertainment,completed,Note for txn 436
+TXN-000437,79,593.16,USD,2023-06-20,Education,cancelled,
+TXN-000438,58,2341.24,GBP,01/23/2024,Clothing,pending,Note for txn 438
+TXN-000439,187,2225.79,GBP,09-Apr-2024,Education,cancelled,
+TXN-000440,113,2167.14,USD,10-May-2022,Education,refunded,Note for txn 440
+TXN-000441,39,710.46,GBP,11-Jun-2024,Travel,pending,Note for txn 441
+TXN-000442,143,3366.43,GBP,21-Dec-2023,Clothing,pending,
+TXN-000443,1,3731.49,GBP,23-Dec-2022,Food,completed,Note for txn 443
+TXN-000444,10,857.47,GBP,11/26/2024,Clothing,refunded,Note for txn 444
+TXN-000445,99,2834.75,GBP,03-Dec-2024,Entertainment,cancelled,Note for txn 445
+TXN-000446,199,3832.41,EUR,08-Aug-2024,Entertainment,refunded,
+TXN-000447,68,1307.81,GBP,2022-08-18,Education,pending,
+TXN-000448,85,2476.77,USD,2023-01-03,Electronics,cancelled,Note for txn 448
+TXN-000449,102,597.04,USD,21-Jun-2022,Entertainment,pending,Note for txn 449
+TXN-000450,79,4416.35,USD,09-Aug-2023,Education,refunded,Note for txn 450
+TXN-000451,98,4224.46,GBP,15-Feb-2022,Clothing,completed,
+TXN-000452,113,3379.87,EUR,07/18/2023,Food,refunded,
+TXN-000453,67,2595.04,GBP,08-Sep-2022,Clothing,pending,Note for txn 453
+TXN-000454,117,4328.71,USD,25-Aug-2024,Food,pending,
+TXN-000455,62,4696.31,GBP,12-Feb-2024,Education,pending,Note for txn 455
+TXN-000456,177,4140.37,USD,27-May-2024,Entertainment,pending,
+TXN-000457,132,4629.26,USD,2022-08-15,Travel,refunded,
+TXN-000458,150,3545.64,EUR,23-Jan-2023,Health,refunded,Note for txn 458
+TXN-000459,148,4796.29,GBP,01-Oct-2023,Clothing,cancelled,Note for txn 459
+TXN-000460,196,4750.35,GBP,03/17/2022,Clothing,refunded,
+TXN-000461,17,4044.49,USD,24-Aug-2022,Education,pending,
+TXN-000462,25,3910.92,USD,10-Aug-2023,Health,completed,Note for txn 462
+TXN-000463,200,123.18,GBP,22-Nov-2023,Entertainment,cancelled,
+TXN-000464,40,3522.06,GBP,27-Oct-2023,Education,completed,Note for txn 464
+TXN-000465,178,2735.00,GBP,2023-01-22,Entertainment,cancelled,Note for txn 465
+TXN-000466,152,4498.36,GBP,09/27/2023,Clothing,cancelled,Note for txn 466
+TXN-000467,90,820.65,EUR,28-Jul-2022,Education,refunded,Note for txn 467
+TXN-000468,73,1795.30,EUR,27-Mar-2022,Education,pending,
+TXN-000469,25,4697.65,USD,07/02/2023,Clothing,completed,Note for txn 469
+TXN-000470,28,813.29,USD,14-May-2023,Clothing,refunded,
+TXN-000471,82,4216.43,USD,01-May-2023,Education,completed,Note for txn 471
+TXN-000472,51,3245.30,EUR,19-Aug-2023,Health,completed,
+TXN-000473,37,903.22,USD,25-Sep-2024,Health,pending,Note for txn 473
+TXN-000474,15,775.79,EUR,2024-11-01,Education,refunded,Note for txn 474
+TXN-000475,118,1914.74,USD,18-Aug-2022,Education,completed,Note for txn 475
+TXN-000476,58,2113.95,USD,25-Jan-2023,Travel,pending,
+TXN-000477,15,1372.95,GBP,02-Aug-2024,Food,cancelled,Note for txn 477
+TXN-000478,1,3781.72,GBP,20-Oct-2024,Clothing,refunded,
+TXN-000479,153,4910.48,USD,10-May-2024,Electronics,pending,
+TXN-000480,106,4481.52,USD,28-May-2023,Clothing,pending,
+TXN-000481,84,3342.49,GBP,19-Mar-2022,Health,cancelled,Note for txn 481
+TXN-000482,116,3823.07,EUR,2022-10-06,Education,completed,Note for txn 482
+TXN-000483,47,4703.59,GBP,15-Apr-2022,Education,refunded,Note for txn 483
+TXN-000484,161,1536.90,GBP,16-Jan-2023,Clothing,cancelled,
+TXN-000485,173,4866.21,GBP,2022-12-26,Food,pending,
+TXN-000486,59,1462.57,EUR,02-Apr-2024,Electronics,cancelled,Note for txn 486
+TXN-000487,183,337.40,USD,2024-08-05,Food,completed,Note for txn 487
+TXN-000488,84,4045.13,GBP,03-Mar-2024,Travel,cancelled,Note for txn 488
+TXN-000489,132,3456.56,EUR,15-Aug-2024,Travel,cancelled,
+TXN-000490,82,3455.05,EUR,11/19/2024,Food,pending,
+TXN-000491,34,1902.82,USD,26-Oct-2024,Health,pending,Note for txn 491
+TXN-000492,83,2276.87,EUR,03-Aug-2022,Clothing,pending,Note for txn 492
+TXN-000493,80,2294.68,EUR,28-Nov-2024,Entertainment,pending,Note for txn 493
+TXN-000494,34,695.36,GBP,03/21/2024,Travel,cancelled,Note for txn 494
+TXN-000495,189,566.15,USD,21-Jun-2024,Electronics,cancelled,Note for txn 495
+TXN-000496,176,1913.03,GBP,03-Jan-2023,Education,refunded,Note for txn 496
+TXN-000497,125,2393.49,EUR,01-Mar-2023,Electronics,completed,Note for txn 497
+TXN-000498,158,4208.19,GBP,2024-10-13,Travel,completed,
+TXN-000499,12,1518.21,EUR,02-Oct-2024,Entertainment,cancelled,Note for txn 499
+TXN-000500,122,3376.87,EUR,23-May-2023,Electronics,cancelled,

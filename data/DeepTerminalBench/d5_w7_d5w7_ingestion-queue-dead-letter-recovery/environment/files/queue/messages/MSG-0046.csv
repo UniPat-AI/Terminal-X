@@ -1,0 +1,4 @@
+row_id,user_id,action,amount,currency,timestamp
+1,usr-411,deposit,109.04,CAD,2025-01-15T10:41:20Z
+2,usr-576,transfer,223.87,EUR,2025-01-15T10:30:50Z
+3,usr-915,refund,331.13,GBP,2025-01-15T10:42:40Z

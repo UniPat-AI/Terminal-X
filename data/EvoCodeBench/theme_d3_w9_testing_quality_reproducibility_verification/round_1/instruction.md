@@ -1,0 +1,1 @@
+Implement the `repro-verify` tool according to `/app/docs/spec_v1.md`. The spec defines a CLI tool for verifying computational pipeline reproducibility — it parses pipeline manifests, builds dependency graphs, executes multi-pass verification runs, and produces detailed JSON reports. Build it with `go build -o repro-verify ./cmd/repro-verify` from `/app`.

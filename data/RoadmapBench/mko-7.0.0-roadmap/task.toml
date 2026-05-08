@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "mko-7.0.0-roadmap"
+description = "Upgrade from v6.6.12 to v7.0.0: implement polymorphic relations, TPT inheritance, view entities, CTEs, streaming, and query operators"
+category    = "software_engineering"
+difficulty  = "hard"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__mko-7.0.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

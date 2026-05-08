@@ -1,0 +1,13 @@
+{
+  "id": "doc014",
+  "title": "Database Index Optimization Strategies",
+  "body": "Database indexes dramatically improve query performance by reducing disk I/O. B-tree indexes handle equality and range queries efficiently. Hash indexes optimize exact match lookups. GiST and GIN indexes support full-text search and geometric data. Composite indexes serve multi-column queries. Index maintenance involves analyzing query patterns and removing unused indexes to reduce write overhead.",
+  "author": "David Kim",
+  "tags": [
+    "database",
+    "performance",
+    "indexing"
+  ],
+  "year": 2022,
+  "category": "databases"
+}

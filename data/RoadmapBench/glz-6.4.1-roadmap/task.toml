@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "glz-6.4.1-roadmap"
+description = "Implement float formatting control, TOML enum support, binary format validation, and correctness fixes"
+category    = "software_engineering"
+difficulty  = "medium"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__glz-6.4.1-roadmap"
+build_timeout_sec = 2400
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

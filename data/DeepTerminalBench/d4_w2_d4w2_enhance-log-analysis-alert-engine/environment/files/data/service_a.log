@@ -1,0 +1,36 @@
+Jan 25 03:00:01 gateway service_a[1001]: Starting request processing request_id=req-001 trace_id=trace-A1
+Jan 25 03:00:02 gateway service_a[1001]: Routing to order service request_id=req-001 trace_id=trace-A1
+Jan 25 03:00:15 gateway service_a[1001]: Starting request processing request_id=req-002 trace_id=trace-A2
+Jan 25 03:00:30 gateway service_a[1001]: Starting request processing request_id=req-003 trace_id=trace-A3
+Jan 25 03:00:31 gateway service_a[1001]: Routing to order service request_id=req-003 trace_id=trace-A3
+Jan 25 03:01:00 gateway service_a[1001]: Starting request processing request_id=req-004 trace_id=trace-A4
+Jan 25 03:01:01 gateway service_a[1001]: Routing to order service request_id=req-004 trace_id=trace-A4
+Jan 25 03:01:30 gateway service_a[1001]: Starting request processing request_id=req-005 trace_id=trace-A5
+Jan 25 03:02:00 gateway service_a[1001]: Starting request processing request_id=req-006 trace_id=trace-A6
+Jan 25 03:02:01 gateway service_a[1001]: Routing to order service request_id=req-006 trace_id=trace-A6
+Jan 25 03:02:20 gateway service_a[1001]: ERROR: Timeout waiting for response from service_b request_id=req-006 trace_id=trace-A6
+Jan 25 03:02:21 gateway service_a[1001]: ERROR: Request failed with status 503 request_id=req-006
+Jan 25 03:02:22 gateway service_a[1001]: ERROR: Timeout waiting for response from service_b request_id=req-007
+Jan 25 03:02:23 gateway service_a[1001]: ERROR: Request failed with status 503 request_id=req-007
+Jan 25 03:02:24 gateway service_a[1001]: ERROR: Connection refused to service_b request_id=req-008
+Jan 25 03:02:25 gateway service_a[1001]: ERROR: Request failed with status 502 request_id=req-008
+Jan 25 03:02:26 gateway service_a[1001]: ERROR: Timeout waiting for response from service_c request_id=req-009
+Jan 25 03:02:27 gateway service_a[1001]: ERROR: Request failed with status 503 request_id=req-009
+Jan 25 03:02:28 gateway service_a[1001]: ERROR: Connection pool exhausted request_id=req-010
+Jan 25 03:02:29 gateway service_a[1001]: ERROR: Circuit breaker open for service_b request_id=req-011
+Jan 25 03:02:30 gateway service_a[1001]: ERROR: Request failed with status 503 request_id=req-011
+Jan 25 03:02:31 gateway service_a[1001]: ERROR: Circuit breaker open for service_b request_id=req-012
+Jan 25 03:02:32 gateway service_a[1001]: ERROR: Request failed with status 500 request_id=req-012
+Jan 25 03:02:33 gateway service_a[1001]: ERROR: Upstream connection reset request_id=req-016
+Jan 25 03:02:34 gateway service_a[1001]: ERROR: Service unavailable for order processing request_id=req-017
+Jan 25 03:02:35 gateway service_a[1001]: ERROR: Gateway timeout exceeded request_id=req-018
+Jan 25 03:02:36 gateway service_a[1001]: ERROR: Request queue overflow detected request_id=req-019
+Jan 25 03:02:37 gateway service_a[1001]: ERROR: Load balancer health check failing
+Jan 25 03:02:50 gateway service_a[1001]: WARN: High error rate detected on service_b
+Jan 25 03:03:00 gateway service_a[1001]: Starting recovery check request_id=req-013 trace_id=trace-A7
+Jan 25 03:03:30 gateway service_a[1001]: Service recovered, requests flowing normally request_id=req-014
+Jan 25 03:04:00 gateway service_a[1001]: Health check OK session_id=health-02
+Jan 25 MALFORMED LINE WITH NO PROPER FORMAT
+Jan 25 03:04:01 gateway service_a[1001]: Starting request processing request_id=req-015 trace_id=trace-A8
+Jan 25 03:04:10 gateway service_a[1001]: Request completed successfully request_id=req-015
+Jan 25 03:04:00 gateway service_a[1001]: Health check OK session_id=health-02

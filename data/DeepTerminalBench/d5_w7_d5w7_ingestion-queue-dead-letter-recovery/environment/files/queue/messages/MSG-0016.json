@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0016",
+  "event_type": "user_action",
+  "event_timestamp": "2025-01-15T08:04:32Z",
+  "priority": 2,
+  "source_system": "alerting_engine",
+  "data": {
+    "key": "value_16",
+    "host": "srv-16"
+  }
+}

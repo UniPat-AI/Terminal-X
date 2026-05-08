@@ -1,0 +1,7 @@
+Computer networking enables communication between devices through protocols and infrastructure. The TCP IP protocol stack provides reliable data transmission across interconnected networks. The transport layer handles end to end communication with TCP providing reliable ordered delivery and UDP offering faster connectionless transmission.
+
+Network routing determines optimal paths for data packets through interconnected routers. Routing protocols like OSPF and BGP exchange routing information to build forwarding tables. Subnetting divides IP address spaces into smaller network segments for efficient address allocation and traffic management.
+
+The application layer includes protocols for web browsing email file transfer and domain name resolution. HTTP and HTTPS enable web communication while SMTP handles email delivery. DNS translates domain names to IP addresses enabling human readable network addressing.
+
+Network architecture designs include client server peer to peer and cloud based topologies. Load balancers distribute traffic across multiple servers for scalability and reliability. Virtual private networks create secure encrypted tunnels for remote access. Software defined networking separates control plane from data plane enabling programmable network management.

@@ -1,0 +1,3 @@
+// Invalid syntax - missing closing brace
+type Broken {
+    name: string required;

@@ -1,0 +1,91 @@
+# Copyright © SixtyFPS GmbH <info@slint-ui.com>
+# SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-Slint-commercial
+
+[workspace]
+members = [
+    'api/cpp',
+    'api/node/native',
+    'api/rs/build',
+    'api/rs/macros',
+    'api/rs/slint',
+    'api/wasm-interpreter',
+    'docs/tutorial/rust/src',
+    'examples/7guis',
+    'examples/gallery',
+    'examples/imagefilter',
+    'examples/memory',
+    'examples/opengl_underlay',
+    'examples/plotter',
+    'examples/printerdemo_old/rust',
+    'examples/printerdemo/rust',
+    'examples/printerdemo_mcu',
+    'examples/slide_puzzle',
+    'examples/todo/rust',
+    'examples/carousel/rust',
+    'examples/mcu-board-support',
+    'helper_crates/const-field-offset',
+    'helper_crates/vtable',
+    'helper_crates/vtable/macro',
+    'internal/backends/winit',
+    'internal/backends/qt',
+    'internal/backends/selector',
+    'internal/backends/testing',
+    'internal/renderers/skia',
+    'internal/common',
+    'internal/compiler',
+    'internal/compiler/parser-test-macro',
+    'internal/core',
+    'internal/core-macros',
+    'internal/interpreter',
+    'tests/doctests',
+    'tests/driver/cpp',
+    'tests/driver/driverlib',
+    'tests/driver/interpreter',
+    'tests/driver/nodejs',
+    'tests/driver/rust',
+    'tests/screenshots',
+    'tools/compiler',
+    'tools/fmt',
+    'tools/lsp',
+    'tools/updater',
+    'tools/viewer',
+    'xtask',
+]
+
+default-members = [
+    'api/rs/build',
+    'api/rs/slint',
+    'examples/gallery',
+    'examples/memory',
+    'examples/printerdemo_old/rust',
+    'examples/printerdemo/rust',
+    'examples/slide_puzzle',
+    'examples/todo/rust',
+    'examples/carousel/rust',
+    'internal/backends/winit',
+    'internal/backends/qt',
+    'internal/backends/selector',
+    'internal/compiler',
+    'internal/core',
+    'internal/interpreter',
+    'tests/doctests',
+    'tests/driver/interpreter',
+    'tests/driver/rust',
+    'tests/screenshots',
+    'tools/compiler',
+    'tools/fmt',
+    'tools/lsp',
+    'tools/viewer',
+]
+
+resolver="2"
+
+[workspace.package]
+rust-version = "1.64"
+
+[profile.release]
+lto = true
+panic = "abort"
+
+[profile.dev]
+panic = "abort"

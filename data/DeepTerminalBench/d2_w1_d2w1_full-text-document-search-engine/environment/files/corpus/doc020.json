@@ -1,0 +1,13 @@
+{
+  "id": "doc020",
+  "title": "Python Testing Strategies",
+  "body": "Comprehensive testing improves software reliability. Unit tests verify individual functions with pytest or unittest. Integration tests check component interactions. Mocking isolates dependencies during testing. Property-based testing with Hypothesis generates diverse test cases. Code coverage tools identify untested paths. Test-driven development (TDD) writes tests before implementation.",
+  "author": "Jack Brown",
+  "tags": [
+    "python",
+    "testing",
+    "quality"
+  ],
+  "year": 2022,
+  "category": "programming"
+}

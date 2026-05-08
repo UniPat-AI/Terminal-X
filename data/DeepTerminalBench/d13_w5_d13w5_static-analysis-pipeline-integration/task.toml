@@ -1,0 +1,18 @@
+[metadata]
+task_id = "d13w5_static-analysis-pipeline-integration"
+name = "Static Analysis Pipeline Integration"
+version = "1.0"
+category = "Compiler & Language Tools / System Integration"
+difficulty = "hard"
+tags = ["static-analysis", "pipeline", "system-integration", "dataflow", "cfg", "adapter-pattern"]
+
+[verifier]
+type = "custom"
+timeout_sec = 300
+
+[agent]
+model = "default"
+max_steps = 100
+
+[environment]
+dockerfile = "environment/Dockerfile"

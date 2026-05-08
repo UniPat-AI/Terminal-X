@@ -1,0 +1,13 @@
+{
+  "id": "doc015",
+  "title": "DNS and Domain Name Resolution",
+  "body": "The Domain Name System translates human-readable domain names to IP addresses. DNS queries follow a hierarchical resolution process through root servers, TLD servers, and authoritative name servers. Record types include A, AAAA, CNAME, MX, and TXT. DNSSEC adds cryptographic authentication to prevent spoofing. Caching at multiple levels improves resolution speed.",
+  "author": "Eve Johnson",
+  "tags": [
+    "networking",
+    "dns",
+    "infrastructure"
+  ],
+  "year": 2021,
+  "category": "networking"
+}

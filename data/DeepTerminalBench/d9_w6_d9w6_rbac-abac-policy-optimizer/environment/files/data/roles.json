@@ -1,0 +1,340 @@
+[
+  {
+    "name": "super_admin",
+    "parents": [],
+    "description": "Role: Super Admin"
+  },
+  {
+    "name": "admin",
+    "parents": [
+      "super_admin"
+    ],
+    "description": "Role: Admin"
+  },
+  {
+    "name": "security_admin",
+    "parents": [
+      "super_admin"
+    ],
+    "description": "Role: Security Admin"
+  },
+  {
+    "name": "audit_admin",
+    "parents": [
+      "super_admin"
+    ],
+    "description": "Role: Audit Admin"
+  },
+  {
+    "name": "org_manager",
+    "parents": [
+      "admin"
+    ],
+    "description": "Role: Org Manager"
+  },
+  {
+    "name": "dept_manager",
+    "parents": [
+      "org_manager"
+    ],
+    "description": "Role: Dept Manager"
+  },
+  {
+    "name": "team_lead",
+    "parents": [
+      "dept_manager"
+    ],
+    "description": "Role: Team Lead"
+  },
+  {
+    "name": "senior_engineer",
+    "parents": [
+      "team_lead"
+    ],
+    "description": "Role: Senior Engineer"
+  },
+  {
+    "name": "engineer",
+    "parents": [
+      "senior_engineer"
+    ],
+    "description": "Role: Engineer"
+  },
+  {
+    "name": "junior_engineer",
+    "parents": [
+      "engineer"
+    ],
+    "description": "Role: Junior Engineer"
+  },
+  {
+    "name": "intern",
+    "parents": [
+      "junior_engineer"
+    ],
+    "description": "Role: Intern"
+  },
+  {
+    "name": "data_admin",
+    "parents": [
+      "admin"
+    ],
+    "description": "Role: Data Admin"
+  },
+  {
+    "name": "data_engineer",
+    "parents": [
+      "data_admin"
+    ],
+    "description": "Role: Data Engineer"
+  },
+  {
+    "name": "data_analyst",
+    "parents": [
+      "data_engineer"
+    ],
+    "description": "Role: Data Analyst"
+  },
+  {
+    "name": "data_viewer",
+    "parents": [
+      "data_analyst"
+    ],
+    "description": "Role: Data Viewer"
+  },
+  {
+    "name": "devops_admin",
+    "parents": [
+      "admin"
+    ],
+    "description": "Role: Devops Admin"
+  },
+  {
+    "name": "devops_engineer",
+    "parents": [
+      "devops_admin"
+    ],
+    "description": "Role: Devops Engineer"
+  },
+  {
+    "name": "devops_viewer",
+    "parents": [
+      "devops_engineer"
+    ],
+    "description": "Role: Devops Viewer"
+  },
+  {
+    "name": "qa_lead",
+    "parents": [
+      "team_lead"
+    ],
+    "description": "Role: Qa Lead"
+  },
+  {
+    "name": "qa_engineer",
+    "parents": [
+      "qa_lead"
+    ],
+    "description": "Role: Qa Engineer"
+  },
+  {
+    "name": "qa_tester",
+    "parents": [
+      "qa_engineer"
+    ],
+    "description": "Role: Qa Tester"
+  },
+  {
+    "name": "product_manager",
+    "parents": [
+      "dept_manager"
+    ],
+    "description": "Role: Product Manager"
+  },
+  {
+    "name": "product_owner",
+    "parents": [
+      "product_manager"
+    ],
+    "description": "Role: Product Owner"
+  },
+  {
+    "name": "scrum_master",
+    "parents": [
+      "product_owner"
+    ],
+    "description": "Role: Scrum Master"
+  },
+  {
+    "name": "ux_designer",
+    "parents": [
+      "team_lead"
+    ],
+    "description": "Role: Ux Designer"
+  },
+  {
+    "name": "ux_researcher",
+    "parents": [
+      "ux_designer"
+    ],
+    "description": "Role: Ux Researcher"
+  },
+  {
+    "name": "tech_writer",
+    "parents": [
+      "team_lead"
+    ],
+    "description": "Role: Tech Writer"
+  },
+  {
+    "name": "support_lead",
+    "parents": [
+      "dept_manager"
+    ],
+    "description": "Role: Support Lead"
+  },
+  {
+    "name": "support_agent",
+    "parents": [
+      "support_lead"
+    ],
+    "description": "Role: Support Agent"
+  },
+  {
+    "name": "support_viewer",
+    "parents": [
+      "support_agent"
+    ],
+    "description": "Role: Support Viewer"
+  },
+  {
+    "name": "finance_admin",
+    "parents": [
+      "admin"
+    ],
+    "description": "Role: Finance Admin"
+  },
+  {
+    "name": "finance_analyst",
+    "parents": [
+      "finance_admin"
+    ],
+    "description": "Role: Finance Analyst"
+  },
+  {
+    "name": "finance_viewer",
+    "parents": [
+      "finance_analyst"
+    ],
+    "description": "Role: Finance Viewer"
+  },
+  {
+    "name": "hr_admin",
+    "parents": [
+      "admin"
+    ],
+    "description": "Role: Hr Admin"
+  },
+  {
+    "name": "hr_manager",
+    "parents": [
+      "hr_admin"
+    ],
+    "description": "Role: Hr Manager"
+  },
+  {
+    "name": "hr_viewer",
+    "parents": [
+      "hr_manager"
+    ],
+    "description": "Role: Hr Viewer"
+  },
+  {
+    "name": "legal_admin",
+    "parents": [
+      "admin"
+    ],
+    "description": "Role: Legal Admin"
+  },
+  {
+    "name": "legal_analyst",
+    "parents": [
+      "legal_admin"
+    ],
+    "description": "Role: Legal Analyst"
+  },
+  {
+    "name": "legal_viewer",
+    "parents": [
+      "legal_analyst"
+    ],
+    "description": "Role: Legal Viewer"
+  },
+  {
+    "name": "marketing_lead",
+    "parents": [
+      "dept_manager"
+    ],
+    "description": "Role: Marketing Lead"
+  },
+  {
+    "name": "marketing_analyst",
+    "parents": [
+      "marketing_lead"
+    ],
+    "description": "Role: Marketing Analyst"
+  },
+  {
+    "name": "marketing_viewer",
+    "parents": [
+      "marketing_analyst"
+    ],
+    "description": "Role: Marketing Viewer"
+  },
+  {
+    "name": "sales_lead",
+    "parents": [
+      "dept_manager"
+    ],
+    "description": "Role: Sales Lead"
+  },
+  {
+    "name": "sales_rep",
+    "parents": [
+      "sales_lead"
+    ],
+    "description": "Role: Sales Rep"
+  },
+  {
+    "name": "sales_viewer",
+    "parents": [
+      "sales_rep"
+    ],
+    "description": "Role: Sales Viewer"
+  },
+  {
+    "name": "external_auditor",
+    "parents": [],
+    "description": "Role: External Auditor"
+  },
+  {
+    "name": "contractor",
+    "parents": [],
+    "description": "Role: Contractor"
+  },
+  {
+    "name": "guest",
+    "parents": [],
+    "description": "Role: Guest"
+  },
+  {
+    "name": "service_account",
+    "parents": [],
+    "description": "Role: Service Account"
+  },
+  {
+    "name": "api_consumer",
+    "parents": [],
+    "description": "Role: Api Consumer"
+  }
+]

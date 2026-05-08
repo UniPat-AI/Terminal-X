@@ -1,0 +1,11 @@
+{
+  "id": "doc030",
+  "title": "Short Note",
+  "body": "Python rocks.",
+  "author": "Jack Brown",
+  "tags": [
+    "python"
+  ],
+  "year": 2020,
+  "category": "programming"
+}

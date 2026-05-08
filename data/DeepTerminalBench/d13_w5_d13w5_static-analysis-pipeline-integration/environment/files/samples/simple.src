@@ -1,0 +1,8 @@
+// simple.src - Basic assignments and arithmetic
+// Tests: unused variables, constant propagation
+
+let x = 5;
+let y = 10;
+let z = x + y;
+let unused = 42;
+print(z);

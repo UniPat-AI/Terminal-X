@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "name": "user_profile",
+  "fields": {
+    "id": {
+      "type": "string",
+      "required": true
+    },
+    "full_name": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "timestamp": "2024-03-01T08:00:00.000Z",
+    "service": "svc-alpha",
+    "level": "INFO",
+    "message": "Service started"
+  },
+  {
+    "timestamp": "2024-03-01T08:00:01.000Z",
+    "service": "svc-beta",
+    "level": "INFO",
+    "message": "Service started"
+  }
+]

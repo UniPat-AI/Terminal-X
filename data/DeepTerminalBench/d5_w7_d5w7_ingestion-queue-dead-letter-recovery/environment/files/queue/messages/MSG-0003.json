@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0003",
+  "event_type": "user_action",
+  "timestamp": "2025-01-15T09:12:33Z",
+  "priority": "2",
+  "data": {
+    "user": "alice",
+    "action": "login",
+    "ip": "10.0.1.42"
+  }
+}

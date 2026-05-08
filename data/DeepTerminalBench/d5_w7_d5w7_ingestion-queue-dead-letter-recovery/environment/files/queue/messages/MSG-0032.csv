@@ -1,0 +1,8 @@
+row_id,user_id,action,amount,currency,timestamp
+1,usr-371,refund,466.96,USD,2025-01-15T07:23:18Z
+2,usr-261,transfer,417.70,GBP,2025-01-15T10:51:41Z
+3,usr-641,purchase,335.59,CAD,2025-01-15T08:59:42Z
+4,usr-206,refund,135.91,USD,2025-01-15T11:35:09Z
+5,usr-378,deposit,304.39,GBP,2025-01-15T07:43:40Z
+6,usr-973,deposit,255.18,GBP,2025-01-15T06:05:40Z
+7,usr-533,deposit,26.82,GBP,2025-01-15T07:40:16Z

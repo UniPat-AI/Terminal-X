@@ -1,0 +1,13 @@
+{
+  "id": "doc027",
+  "title": "Zero Trust Security Architecture",
+  "body": "Zero trust security assumes no implicit trust for any entity inside or outside the network perimeter. Every access request must be authenticated, authorized, and encrypted. Micro-segmentation limits blast radius. Continuous verification replaces one-time authentication. Identity-aware proxies enforce policies. Device posture assessment evaluates endpoint health before granting access.",
+  "author": "Grace Park",
+  "tags": [
+    "security",
+    "zero-trust",
+    "architecture"
+  ],
+  "year": 2024,
+  "category": "security"
+}

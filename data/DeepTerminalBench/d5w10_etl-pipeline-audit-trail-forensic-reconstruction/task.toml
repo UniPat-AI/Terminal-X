@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+task_id = "d5w10_etl-audit-trail-reconstruction"
+title = "ETL Pipeline Audit Trail Forensic Reconstruction"
+difficulty = "hard"
+topics = [ "data-engineering", "forensics", "binary-parsing", "etl-pipeline",]
+estimated_time_minutes = 60
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0

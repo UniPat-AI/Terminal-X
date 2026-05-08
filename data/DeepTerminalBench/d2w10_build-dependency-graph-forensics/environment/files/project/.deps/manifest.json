@@ -1,0 +1,50 @@
+{
+  "generated_by": "deptrack v1.4.2",
+  "timestamp": "2025-01-15T12:00:00Z",
+  "modules": {
+    "core": {
+      "path": "core/",
+      "depends_on": []
+    },
+    "network": {
+      "path": "network/",
+      "depends_on": ["core", "utils"]
+    },
+    "utils": {
+      "path": "utils/",
+      "depends_on": ["core"]
+    },
+    "auth": {
+      "path": "auth/",
+      "depends_on": ["core", "crypto", "net_utils"]
+    },
+    "crypto": {
+      "path": "crypto/",
+      "depends_on": ["core", "utils", "auth"]
+    },
+    "storage": {
+      "path": "storage/",
+      "depends_on": ["core", "config", "db_layer"]
+    },
+    "api": {
+      "path": "api/",
+      "depends_on": ["core", "auth", "storage", "net_utils"]
+    },
+    "logging_mod": {
+      "path": "logging_mod/",
+      "depends_on": ["core", "config", "metric_sink"]
+    },
+    "config": {
+      "path": "config/",
+      "depends_on": ["core"]
+    },
+    "scheduler": {
+      "path": "scheduler/",
+      "depends_on": ["core", "logging_mod", "config", "task_queue"]
+    },
+    "plugins": {
+      "path": "plugins/",
+      "depends_on": ["core", "api", "config", "hook_system"]
+    }
+  }
+}

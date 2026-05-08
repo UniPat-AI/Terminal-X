@@ -1,0 +1,7 @@
+`drift-analysis` has two issues in how it summarizes tensor drift.
+
+First, convergence classification uses strict comparison, so if any two consecutive step changes happen to be exactly equal, the tensor gets classified as "oscillating" even when the overall trend is clearly non-increasing. Non-increasing step changes should count as "converging"; non-decreasing step changes (with at least one strict increase) should count as "diverging". When all step changes are identical, treat it as "converging".
+
+Second, the stability score uses the change between the first pair of snapshots as its reference point. If that first pair happens to have zero or near-zero change while later snapshots diverge significantly, the score is misleadingly perfect. Use the maximum step change across all consecutive pairs as the denominator instead, so the score reflects the full drift history.
+
+Separately, add a `--top-k N` option to `drift-analysis`. When present, the `"tensors"` array should contain only the N tensors with the lowest stability scores (most drift), sorted by ascending stability score. If N is larger than the number of analyzed tensors, include all of them (still sorted). Add a `"top_k"` field to the result when the flag is active, and set it to the requested N value rather than the clipped number of returned tensors. The `"skipped_tensors"`, `"num_snapshots"`, `"num_analyzed_tensors"`, and `"overall_convergence"` fields remain unchanged.

@@ -1,0 +1,13 @@
+{
+  "id": "doc023",
+  "title": "Résumé of Unicode Text Processing",
+  "body": "Processing Unicode text requires careful handling of character encodings. UTF-8 is the dominant encoding on the web. Normalization forms (NFC, NFD, NFKC, NFKD) ensure consistent representation. Café can be encoded as a single character or base letter plus combining accent. Chinese characters like 中文 and Japanese 日本語 require specialized tokenization. Collation rules vary by locale.",
+  "author": "Li Wei",
+  "tags": [
+    "programming",
+    "unicode",
+    "text-processing"
+  ],
+  "year": 2023,
+  "category": "programming"
+}

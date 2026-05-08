@@ -1,0 +1,7 @@
+{
+  "description": "Out of stock scenario",
+  "machine": "vending",
+  "events": ["insert_coin", "select_item", "cancel", "change_returned"],
+  "context": {"has_stock": false},
+  "expected_final_state": "idle"
+}

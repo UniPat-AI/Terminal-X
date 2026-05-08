@@ -1,0 +1,9 @@
+{
+  "name": "target_17",
+  "type": "binary",
+  "sources": [
+    "source_files/module_5/api_6.py",
+    "source_files/module_5/api_7.py"
+  ],
+  "dependencies": ["target_12", "target_15"]
+}

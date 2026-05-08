@@ -1,0 +1,41 @@
+name: docs
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Use Node.js 15
+      uses: actions/setup-node@v2-beta
+      with:
+        node-version: 15
+
+    - name: Set git identity
+      run: |
+        git config --global user.name "Martin Adámek"
+        git config --global user.email "banan23@gmail.com"
+
+    - name: Install libkrb5-dev (for run-rs)
+      run: |
+        sudo apt update
+        sudo apt install libkrb5-dev
+
+    - name: Install
+      run: |
+        yarn config set ignore-engines true
+        yarn
+
+    - name: Build & deploy docs
+      run: |
+        cd docs
+        yarn
+        yarn deploy
+      env:
+        GIT_USER: "B4nan:${{ secrets.GH_TOKEN }}"
+        GH_TOKEN: ${{ secrets.GH_TOKEN }}

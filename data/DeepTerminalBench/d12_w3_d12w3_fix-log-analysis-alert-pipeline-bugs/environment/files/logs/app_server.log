@@ -1,0 +1,66 @@
+<134>Jan  5 08:00:01 web01 app_server[1234]: Starting application server v3.2.1
+<134>Jan  5 08:00:02 web01 app_server[1234]: Loading configuration from /etc/app/config.yml
+<134>Jan  5 08:00:03 web01 app_server[1234]: Database connection pool initialized (max=20)
+<134>Jan  5 08:00:05 web01 app_server[1234]: Listening on port 8080
+<134>Jan  5 08:01:10 web01 app_server[1234]: Handling request GET /api/health
+<134>Jan  5 08:01:15 web01 app_server[1234]: Health check passed
+<131>Jan  5 08:02:00 web01 app_server[1234]: ERROR: Connection timeout to database server db01
+<131>Jan  5 08:02:05 web01 app_server[1234]: ERROR: Connection timeout to database server db01
+<131>Jan  5 08:02:10 web01 app_server[1234]: ERROR: Connection timeout to database server db01
+<131>Jan  5 08:02:15 web01 app_server[1234]: ERROR: Connection timeout to database server db01
+<131>Jan  5 08:02:20 web01 app_server[1234]: ERROR: Connection timeout to database server db01
+<131>Jan  5 08:02:25 web01 app_server[1234]: ERROR: Connection timeout to database server db01
+<131>Jan  5 08:02:30 web01 app_server[1234]: ERROR: Connection timeout to database server db01
+<131>Jan  5 08:02:35 web01 app_server[1234]: ERROR: Connection timeout to database server db01
+<132>Jan  5 08:02:40 web01 app_server[1234]: CRITICAL: Database connection pool exhausted
+<134>Jan  5 08:03:00 web01 app_server[1234]: Retrying database connection...
+<134>Jan  5 08:03:05 web01 app_server[1234]: Database reconnected successfully
+<134>Jan  5 08:05:00 web01 app_server[1234]: Processing batch job #4521
+<134>Jan  5 08:05:30 web01 app_server[1234]: Batch job #4521 completed (152 records)
+<134>Jan  5 08:06:00 web01 app_server[1234]: Handling request POST /api/users
+<134>Jan  5 08:06:01 web01 app_server[1234]: User registration successful: user_id=8832
+<133>Jan  5 08:07:00 web01 app_server[1234]: WARNING: Slow query detected (2.3s): SELECT * FROM orders WHERE...
+<133>Jan  5 08:07:30 web01 app_server[1234]: WARNING: Memory usage at 78% of limit
+<134>Jan  5 08:08:00 web01 app_server[1234]: Handling request GET /api/products
+<134>Jan  5 08:08:01 web01 app_server[1234]: Cache hit for product catalog (TTL=300s)
+<134>Jan  5 08:10:00 web01 app_server[1234]: Scheduled task: cleanup_sessions
+<134>Jan  5 08:10:05 web01 app_server[1234]: Cleaned up 47 expired sessions
+<131>Jan  5 08:12:00 web01 app_server[1234]: ERROR: Failed to send email notification: SMTP connection refused
+<134>Jan  5 08:15:00 web01 app_server[1234]: Handling request GET /api/orders/12345
+<134>Jan  5 08:15:01 web01 app_server[1234]: Order #12345 retrieved successfully
+<133>Jan  5 08:18:00 web01 app_server[1234]: WARNING: Authentication failure for user admin from 192.168.1.100
+<133>Jan  5 08:18:05 web01 app_server[1234]: WARNING: Authentication failure for user admin from 192.168.1.100
+<133>Jan  5 08:18:10 web01 app_server[1234]: WARNING: Authentication failure for user admin from 192.168.1.100
+<134>Jan  5 08:20:00 web01 app_server[1234]: Handling request PUT /api/settings
+<134>Jan  5 08:20:01 web01 app_server[1234]: Settings updated for user_id=1001
+<131>Jan  5 08:22:00 web01 app_server[1234]: ERROR: Disk space warning: /var/log at 92% capacity
+<134>Jan  5 08:25:00 web01 app_server[1234]: Starting background worker: report_generator
+<134>Jan  5 08:25:30 web01 app_server[1234]: Report generation completed: daily_summary.pdf
+<134>Jan  5 08:28:00 web01 app_server[1234]: Handling request DELETE /api/cache/products
+<134>Jan  5 08:28:01 web01 app_server[1234]: Cache invalidated for product catalog
+<134>Jan  5 08:30:00 web01 app_server[1234]: Periodic health check: all services OK
+<131>Jan  5 08:32:00 web01 app_server[1234]: ERROR: Connection timeout to database server db02
+<131>Jan  5 08:32:05 web01 app_server[1234]: ERROR: Out of memory in worker thread #3
+<132>Jan  5 08:32:10 web01 app_server[1234]: CRITICAL: Worker thread #3 terminated unexpectedly
+<134>Jan  5 08:33:00 web01 app_server[1234]: Restarting worker thread #3
+<134>Jan  5 08:33:05 web01 app_server[1234]: Worker thread #3 restarted successfully
+<134>Jan  5 08:35:00 web01 app_server[1234]: Handling request GET /api/metrics
+<134>Jan  5 08:35:01 web01 app_server[1234]: Metrics endpoint served (234 data points)
+<134>Jan  5 08:38:00 web01 app_server[1234]: Scheduled task: database_backup
+<134>Jan  5 08:38:30 web01 app_server[1234]: Database backup completed (size: 2.3GB)
+<134>Jan  5 08:40:00 web01 app_server[1234]: Handling request POST /api/webhooks
+<134>Jan  5 08:40:01 web01 app_server[1234]: Webhook registered: id=wh_9932
+<133>Jan  5 08:42:00 web01 app_server[1234]: WARNING: Rate limit approaching for API key ak_1234
+<134>Jan  5 08:45:00 web01 app_server[1234]: Connection pool stats: active=12 idle=8 waiting=0
+<134>Jan  5 08:48:00 web01 app_server[1234]: Handling request GET /api/health
+<134>Jan  5 08:48:01 web01 app_server[1234]: Health check passed
+<134>Jan  5 08:50:00 web01 app_server[1234]: Rotating log files
+<134>Jan  5 08:50:01 web01 app_server[1234]: Log rotation completed
+<131>Jan  5 08:52:00 web01 app_server[1234]: ERROR: Failed to connect to cache server redis01
+<134>Jan  5 08:55:00 web01 app_server[1234]: Handling request GET /api/users/me
+<134>Jan  5 08:55:01 web01 app_server[1234]: User profile retrieved: user_id=5521
+<134>Jan  5 08:58:00 web01 app_server[1234]: Session cleanup: removed 12 stale sessions
+<134>Jan  5 09:00:00 web01 app_server[1234]: Hourly metrics snapshot saved
+<134>Jan  5 09:00:01 web01 app_server[1234]: Active connections: 45
+<134>Jan  5 09:00:02 web01 app_server[1234]: Requests served this hour: 1247
+<134>Jan  5 09:00:03 web01 app_server[1234]: Average response time: 127ms

@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0066",
+  "event_type": "system_alert",
+  "event_timestamp": "2025-01-15T07:31:13Z",
+  "priority": 3,
+  "source_system": "alerting_engine",
+  "data": {
+    "key": "value_66",
+    "host": "srv-11"
+  }
+}

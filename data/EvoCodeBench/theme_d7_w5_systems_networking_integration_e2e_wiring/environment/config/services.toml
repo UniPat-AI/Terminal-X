@@ -1,0 +1,71 @@
+[global]
+health_interval_ms = 2000
+unhealthy_threshold = 3
+healthy_threshold = 2
+stats_window_sec = 60
+circuit_breaker_threshold = 3
+circuit_breaker_timeout_ms = 5000
+
+[[service]]
+name = "api-gateway"
+listen_port = 9001
+routing_mode = "weighted-round-robin"
+drain_timeout_ms = 5000
+max_connections_per_endpoint = 50
+
+  [[service.endpoint]]
+  address = "127.0.0.1:8081"
+  weight = 5
+  health_check = "tcp"
+
+  [[service.endpoint]]
+  address = "127.0.0.1:8082"
+  weight = 3
+  health_check = "http"
+  health_path = "/healthz"
+
+  [[service.endpoint]]
+  address = "127.0.0.1:8083"
+  weight = 2
+  health_check = "tcp"
+
+[[service]]
+name = "data-store"
+listen_port = 9002
+routing_mode = "least-connections"
+drain_timeout_ms = 10000
+max_connections_per_endpoint = 3
+
+  [[service.endpoint]]
+  address = "127.0.0.1:8091"
+  weight = 1
+  health_check = "tcp"
+
+  [[service.endpoint]]
+  address = "127.0.0.1:8092"
+  weight = 1
+  health_check = "exec"
+  health_cmd = "nc -z 127.0.0.1 8092"
+
+[[service]]
+name = "cache-layer"
+listen_port = 9003
+routing_mode = "weighted-round-robin"
+drain_timeout_ms = 3000
+max_connections_per_endpoint = 100
+
+  [[service.endpoint]]
+  address = "127.0.0.1:8071"
+  weight = 4
+  health_check = "tcp"
+
+  [[service.endpoint]]
+  address = "127.0.0.1:8072"
+  weight = 4
+  health_check = "tcp"
+
+  [[service.endpoint]]
+  address = "127.0.0.1:8073"
+  weight = 2
+  health_check = "http"
+  health_path = "/health"

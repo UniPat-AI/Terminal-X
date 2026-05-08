@@ -1,0 +1,190 @@
+[
+  {
+    "name": "payment-service-6d4f7b8c9-abc12",
+    "namespace": "payment",
+    "phase": "Failed",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:12:30Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:12:30Z"}
+    ],
+    "containerStatuses": [
+      {"name": "payment-service", "state": {"terminated": {"exitCode": 137, "reason": "OOMKilled", "startedAt": "2024-03-15T10:11:30Z", "finishedAt": "2024-03-15T10:12:30Z"}}, "restartCount": 5, "ready": false}
+    ],
+    "nodeName": "node-alpha-1",
+    "startTime": "2024-03-15T09:49:55Z",
+    "hostIP": "10.0.1.11",
+    "podIP": "10.0.2.15"
+  },
+  {
+    "name": "payment-service-6d4f7b8c9-def34",
+    "namespace": "payment",
+    "phase": "Failed",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:13:30Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:13:30Z"}
+    ],
+    "containerStatuses": [
+      {"name": "payment-service", "state": {"terminated": {"exitCode": 137, "reason": "OOMKilled", "startedAt": "2024-03-15T10:12:00Z", "finishedAt": "2024-03-15T10:13:30Z"}}, "restartCount": 4, "ready": false}
+    ],
+    "nodeName": "node-alpha-1",
+    "startTime": "2024-03-15T09:50:00Z",
+    "hostIP": "10.0.1.11",
+    "podIP": "10.0.2.16"
+  },
+  {
+    "name": "payment-service-6d4f7b8c9-ghi56",
+    "namespace": "payment",
+    "phase": "Running",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:11:30Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:11:30Z"}
+    ],
+    "containerStatuses": [
+      {"name": "payment-service", "state": {"waiting": {"reason": "CrashLoopBackOff", "message": "back-off 5m0s restarting failed container"}}, "restartCount": 6, "ready": false}
+    ],
+    "nodeName": "node-alpha-2",
+    "startTime": "2024-03-15T09:50:05Z",
+    "hostIP": "10.0.1.12",
+    "podIP": "10.0.2.17"
+  },
+  {
+    "name": "gateway-controller-5a6b7c8d9-gw01",
+    "namespace": "gateway",
+    "phase": "Running",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:16:00Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:16:00Z"}
+    ],
+    "containerStatuses": [
+      {"name": "gateway-controller", "state": {"running": {"startedAt": "2024-03-15T09:51:00Z"}}, "restartCount": 0, "ready": false}
+    ],
+    "nodeName": "node-alpha-2",
+    "startTime": "2024-03-15T09:50:55Z",
+    "hostIP": "10.0.1.12",
+    "podIP": "10.0.3.10"
+  },
+  {
+    "name": "frontend-7c5d6e8f9-web01",
+    "namespace": "frontend",
+    "phase": "Running",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:16:00Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:16:00Z"}
+    ],
+    "containerStatuses": [
+      {"name": "frontend", "state": {"running": {"startedAt": "2024-03-15T09:52:00Z"}}, "restartCount": 0, "ready": false}
+    ],
+    "nodeName": "node-alpha-1",
+    "startTime": "2024-03-15T09:51:55Z",
+    "hostIP": "10.0.1.11",
+    "podIP": "10.0.4.10"
+  },
+  {
+    "name": "frontend-7c5d6e8f9-web02",
+    "namespace": "frontend",
+    "phase": "Running",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:17:00Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:17:00Z"}
+    ],
+    "containerStatuses": [
+      {"name": "frontend", "state": {"running": {"startedAt": "2024-03-15T09:52:05Z"}}, "restartCount": 0, "ready": false}
+    ],
+    "nodeName": "node-alpha-2",
+    "startTime": "2024-03-15T09:52:00Z",
+    "hostIP": "10.0.1.12",
+    "podIP": "10.0.4.11"
+  },
+  {
+    "name": "prometheus-server-0",
+    "namespace": "monitoring",
+    "phase": "Running",
+    "conditions": [
+      {"type": "Ready", "status": "True", "lastTransitionTime": "2024-03-15T08:00:00Z"},
+      {"type": "ContainersReady", "status": "True", "lastTransitionTime": "2024-03-15T08:00:00Z"}
+    ],
+    "containerStatuses": [
+      {"name": "prometheus", "state": {"running": {"startedAt": "2024-03-15T08:00:00Z"}}, "restartCount": 0, "ready": true}
+    ],
+    "nodeName": "node-alpha-1",
+    "startTime": "2024-03-15T07:59:50Z",
+    "hostIP": "10.0.1.11",
+    "podIP": "10.0.5.10"
+  },
+  {
+    "name": "ml-training-pod-1",
+    "namespace": "experimental",
+    "phase": "Running",
+    "conditions": [
+      {"type": "Ready", "status": "True", "lastTransitionTime": "2024-03-15T09:00:00Z"},
+      {"type": "ContainersReady", "status": "True", "lastTransitionTime": "2024-03-15T09:00:00Z"}
+    ],
+    "containerStatuses": [
+      {"name": "ml-trainer", "state": {"running": {"startedAt": "2024-03-15T09:00:00Z"}}, "restartCount": 0, "ready": true}
+    ],
+    "nodeName": "node-alpha-3",
+    "startTime": "2024-03-15T08:59:50Z",
+    "hostIP": "10.0.1.13",
+    "podIP": "10.0.6.10"
+  },
+  {
+    "name": "ml-training-pod-2",
+    "namespace": "experimental",
+    "phase": "Pending",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:12:00Z", "reason": "ContainersNotReady"}
+    ],
+    "containerStatuses": [
+      {"name": "ml-trainer", "state": {"waiting": {"reason": "ImagePullBackOff", "message": "Back-off pulling image"}}, "restartCount": 0, "ready": false}
+    ],
+    "nodeName": "node-alpha-3",
+    "startTime": "2024-03-15T10:10:00Z",
+    "hostIP": "10.0.1.13",
+    "podIP": ""
+  },
+  {
+    "name": "payment-service-7f8d9-scale1",
+    "namespace": "payment",
+    "phase": "Failed",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:14:30Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:14:30Z"}
+    ],
+    "containerStatuses": [
+      {"name": "payment-service", "state": {"terminated": {"exitCode": 1, "reason": "Error", "startedAt": "2024-03-15T10:14:00Z", "finishedAt": "2024-03-15T10:14:30Z"}}, "restartCount": 3, "ready": false}
+    ],
+    "nodeName": "node-alpha-1",
+    "startTime": "2024-03-15T10:13:30Z",
+    "hostIP": "10.0.1.11",
+    "podIP": "10.0.2.18"
+  },
+  {
+    "name": "payment-service-7f8d9-scale2",
+    "namespace": "payment",
+    "phase": "Failed",
+    "conditions": [
+      {"type": "Ready", "status": "False", "lastTransitionTime": "2024-03-15T10:14:45Z", "reason": "ContainersNotReady"},
+      {"type": "ContainersReady", "status": "False", "lastTransitionTime": "2024-03-15T10:14:45Z"}
+    ],
+    "containerStatuses": [
+      {"name": "payment-service", "state": {"terminated": {"exitCode": 1, "reason": "Error", "startedAt": "2024-03-15T10:14:15Z", "finishedAt": "2024-03-15T10:14:45Z"}}, "restartCount": 3, "ready": false}
+    ],
+    "nodeName": "node-alpha-2",
+    "startTime": "2024-03-15T10:13:40Z",
+    "hostIP": "10.0.1.12",
+    "podIP": "10.0.2.19"
+  },
+  {
+    "name": "payment-service-7f8d9-scale3",
+    "namespace": "payment",
+    "phase": "Pending",
+    "conditions": [
+      {"type": "PodScheduled", "status": "False", "lastTransitionTime": "2024-03-15T10:14:00Z", "reason": "Unschedulable", "message": "exceeded quota"}
+    ],
+    "containerStatuses": [],
+    "nodeName": "",
+    "startTime": "2024-03-15T10:14:00Z",
+    "hostIP": "",
+    "podIP": ""
+  }
+]

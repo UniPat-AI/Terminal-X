@@ -1,0 +1,3 @@
+[2026-02-24 00:01:00] INFO: Starting backup job incr_20260224_000000 for service db-primary
+[2026-02-24 00:01:00] INFO: Backup type: incremental, parent: incr_20260223_000000
+[2026-02-24 00:02:30] INFO: Backup job incr_20260224_000000 completed. Duration: 90s. Size: 150MB.

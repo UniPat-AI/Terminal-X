@@ -1,0 +1,11 @@
+{
+  "event_id": "evt-0063",
+  "event_type": "metric",
+  "timestamp": "2025-01-15T10:00:00Z",
+  "priority": "5",
+  "data": {
+    "metric": "request_count",
+    "value": 12847,
+    "endpoint": "/api/v2/orders"
+  }
+}

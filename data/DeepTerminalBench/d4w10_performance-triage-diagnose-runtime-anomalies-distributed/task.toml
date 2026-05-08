@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+task_id = "d4w10_triage-runtime-performance-anomaly"
+title = "Performance Triage: Diagnose Runtime Anomalies from Distributed Traces and Profiler Data"
+difficulty = "hard"
+topics = [ "debugging", "performance", "tracing", "profiling", "anomaly-detection", "binary-parsing",]
+estimated_time_minutes = 90
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0

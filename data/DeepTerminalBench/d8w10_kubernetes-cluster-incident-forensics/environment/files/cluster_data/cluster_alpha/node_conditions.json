@@ -1,0 +1,38 @@
+[
+  {
+    "name": "node-alpha-1",
+    "conditions": [
+      {"type": "Ready", "status": "True", "lastHeartbeatTime": "2024-03-15T10:40:00Z", "lastTransitionTime": "2024-03-14T08:00:00Z", "reason": "KubeletReady", "message": "kubelet is posting ready status"},
+      {"type": "MemoryPressure", "status": "False", "lastHeartbeatTime": "2024-03-15T10:40:00Z", "lastTransitionTime": "2024-03-14T08:00:00Z", "reason": "KubeletHasSufficientMemory", "message": "kubelet has sufficient memory available"},
+      {"type": "DiskPressure", "status": "False", "lastHeartbeatTime": "2024-03-15T10:40:00Z", "lastTransitionTime": "2024-03-14T08:00:00Z", "reason": "KubeletHasNoDiskPressure", "message": "kubelet has no disk pressure"},
+      {"type": "PIDPressure", "status": "False", "lastHeartbeatTime": "2024-03-15T10:40:00Z", "lastTransitionTime": "2024-03-14T08:00:00Z", "reason": "KubeletHasSufficientPID", "message": "kubelet has sufficient PID available"}
+    ],
+    "allocatable": {"cpu": "4", "memory": "16Gi", "ephemeral-storage": "100Gi", "pods": "110"},
+    "capacity": {"cpu": "4", "memory": "16Gi", "ephemeral-storage": "100Gi", "pods": "110"}
+  },
+  {
+    "name": "node-alpha-2",
+    "conditions": [
+      {"type": "Ready", "status": "True", "lastHeartbeatTime": "2024-03-15T10:40:00Z", "lastTransitionTime": "2024-03-14T08:00:00Z", "reason": "KubeletReady", "message": "kubelet is posting ready status"},
+      {"type": "MemoryPressure", "status": "False", "lastHeartbeatTime": "2024-03-15T10:40:00Z", "lastTransitionTime": "2024-03-14T08:00:00Z", "reason": "KubeletHasSufficientMemory", "message": "kubelet has sufficient memory available"},
+      {"type": "DiskPressure", "status": "False", "lastHeartbeatTime": "2024-03-15T10:40:00Z", "lastTransitionTime": "2024-03-14T08:00:00Z", "reason": "KubeletHasNoDiskPressure", "message": "kubelet has no disk pressure"},
+      {"type": "PIDPressure", "status": "False", "lastHeartbeatTime": "2024-03-15T10:40:00Z", "lastTransitionTime": "2024-03-14T08:00:00Z", "reason": "KubeletHasSufficientPID", "message": "kubelet has sufficient PID available"}
+    ],
+    "allocatable": {"cpu": "4", "memory": "16Gi", "ephemeral-storage": "100Gi", "pods": "110"},
+    "capacity": {"cpu": "4", "memory": "16Gi", "ephemeral-storage": "100Gi", "pods": "110"}
+  },
+  {
+    "name": "node-alpha-3",
+    "conditions": [
+      {"type": "Ready", "status": "True", "lastHeartbeatTime": "2024-03-15T10:40:00Z", "lastTransitionTime": "2024-03-14T08:00:00Z", "reason": "KubeletReady", "message": "kubelet is posting ready status"},
+      {"type": "MemoryPressure", "status": "True", "lastHeartbeatTime": "2024-03-15T10:22:00Z", "lastTransitionTime": "2024-03-15T10:22:00Z", "reason": "KubeletHasInsufficientMemory", "message": "kubelet has insufficient memory available: memory usage exceeds 90% threshold"},
+      {"type": "DiskPressure", "status": "False", "lastHeartbeatTime": "2024-03-15T10:40:00Z", "lastTransitionTime": "2024-03-14T08:00:00Z", "reason": "KubeletHasNoDiskPressure", "message": "kubelet has no disk pressure"},
+      {"type": "PIDPressure", "status": "False", "lastHeartbeatTime": "2024-03-15T10:40:00Z", "lastTransitionTime": "2024-03-14T08:00:00Z", "reason": "KubeletHasSufficientPID", "message": "kubelet has sufficient PID available"}
+    ],
+    "allocatable": {"cpu": "8", "memory": "32Gi", "ephemeral-storage": "200Gi", "pods": "110"},
+    "capacity": {"cpu": "8", "memory": "32Gi", "ephemeral-storage": "200Gi", "pods": "110"},
+    "taints": [
+      {"key": "node.kubernetes.io/memory-pressure", "effect": "NoSchedule"}
+    ]
+  }
+]

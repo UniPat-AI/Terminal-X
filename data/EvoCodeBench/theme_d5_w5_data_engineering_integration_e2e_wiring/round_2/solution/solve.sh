@@ -1,0 +1,1515 @@
+#!/bin/bash
+# Round 2 oracle: extend flowctl with SQLite input + group stage.
+#
+# This script replaces only the files it needs to replace, layered on top of
+# the round-1 source tree. It must still produce a working binary via
+#   go build -o /app/flowctl ./cmd/flowctl
+# from /app. Module: example.com/flowctl. No 3rd-party deps. sqlite3 CLI at
+# /usr/bin/sqlite3 is used to execute the user's SELECT and emit rows in a
+# form that preserves nulls vs empty strings and keeps column ordering.
+
+set -euo pipefail
+
+APP=/app
+
+# ---------- internal/config/config.go (extended with sqlite + group) ----------
+cat > "$APP/internal/config/config.go" <<'GO'
+package config
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+type Config struct {
+	InputPath    string
+	InputFmt     string
+	InputQuery   string // sqlite only
+	Stages       []StageConfig
+	OutputPath   string
+	OutputFmt    string
+	OutCols      []string
+	HasOutCols   bool
+	ConfigDir    string
+}
+
+type StageConfig struct {
+	Type    string
+	Filter  *FilterConfig
+	Project *ProjectConfig
+	Sort    *SortConfig
+	Limit   *LimitConfig
+	Group   *GroupConfig
+}
+
+type FilterConfig struct {
+	Column string
+	Op     string
+	Value  string
+}
+
+type ProjectConfig struct {
+	Columns []ProjectColumn
+}
+
+type ProjectColumn struct {
+	Name string
+	As   string
+}
+
+type SortConfig struct {
+	Keys []SortKey
+}
+
+type SortKey struct {
+	Column string
+	Order  string // asc | desc
+	As     string // string | number
+}
+
+type LimitConfig struct {
+	Count int
+}
+
+type GroupConfig struct {
+	By         []string
+	Aggregates []Aggregate
+}
+
+type Aggregate struct {
+	As     string
+	Op     string
+	Column string
+}
+
+func Load(path string) (*Config, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("read config: %w", err)
+	}
+	root, err := parseYAML(string(data))
+	if err != nil {
+		return nil, fmt.Errorf("config: parse: %w", err)
+	}
+	m, ok := root.(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("config: top-level must be a mapping")
+	}
+	cfg := &Config{ConfigDir: filepath.Dir(path)}
+
+	in, ok := m["input"]
+	if !ok {
+		return nil, fmt.Errorf("config: missing input")
+	}
+	inm, ok := in.(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("config: input must be a mapping")
+	}
+	ipath, _ := inm["path"].(string)
+	ifmt, _ := inm["format"].(string)
+	if ipath == "" || ifmt == "" {
+		return nil, fmt.Errorf("config: input.path and input.format are required")
+	}
+	switch ifmt {
+	case "csv", "ndjson":
+	case "sqlite":
+		q, _ := inm["query"].(string)
+		if strings.TrimSpace(q) == "" {
+			return nil, fmt.Errorf("config: input.query is required for sqlite")
+		}
+		cfg.InputQuery = q
+	default:
+		return nil, fmt.Errorf("config: unsupported input format: %s", ifmt)
+	}
+	cfg.InputFmt = ifmt
+	cfg.InputPath = resolvePath(cfg.ConfigDir, ipath)
+
+	stRaw, ok := m["stages"]
+	if !ok {
+		return nil, fmt.Errorf("config: missing stages")
+	}
+	stages, ok := stRaw.([]any)
+	if !ok {
+		return nil, fmt.Errorf("config: stages must be a list")
+	}
+	for i, s := range stages {
+		sm, ok := s.(map[string]any)
+		if !ok {
+			return nil, fmt.Errorf("config: stages[%d] must be a mapping", i)
+		}
+		sc, err := parseStage(sm)
+		if err != nil {
+			return nil, fmt.Errorf("config: stages[%d]: %w", i, err)
+		}
+		cfg.Stages = append(cfg.Stages, sc)
+	}
+
+	out, ok := m["output"]
+	if !ok {
+		return nil, fmt.Errorf("config: missing output")
+	}
+	om, ok := out.(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("config: output must be a mapping")
+	}
+	opath, _ := om["path"].(string)
+	ofmt, _ := om["format"].(string)
+	if opath == "" || ofmt == "" {
+		return nil, fmt.Errorf("config: output.path and output.format are required")
+	}
+	if ofmt != "jsonl" {
+		return nil, fmt.Errorf("config: unsupported output format: %s", ofmt)
+	}
+	cfg.OutputFmt = ofmt
+	if opath == "-" {
+		cfg.OutputPath = "-"
+	} else {
+		cfg.OutputPath = resolvePath(cfg.ConfigDir, opath)
+	}
+	if cols, ok := om["columns"]; ok {
+		cs, err := toStringList(cols)
+		if err != nil {
+			return nil, fmt.Errorf("config: output.columns: %w", err)
+		}
+		cfg.OutCols = cs
+		cfg.HasOutCols = true
+	}
+	return cfg, nil
+}
+
+func parseStage(m map[string]any) (StageConfig, error) {
+	t, _ := m["type"].(string)
+	switch t {
+	case "filter":
+		w, ok := m["where"].(map[string]any)
+		if !ok {
+			return StageConfig{}, fmt.Errorf("filter: missing where")
+		}
+		col, _ := w["column"].(string)
+		op, _ := w["op"].(string)
+		val := ""
+		switch v := w["value"].(type) {
+		case string:
+			val = v
+		default:
+			val = fmt.Sprint(v)
+		}
+		return StageConfig{Type: "filter", Filter: &FilterConfig{Column: col, Op: op, Value: val}}, nil
+	case "project":
+		colsRaw, ok := m["columns"].([]any)
+		if !ok {
+			return StageConfig{}, fmt.Errorf("project: missing columns")
+		}
+		var cols []ProjectColumn
+		seen := map[string]bool{}
+		for _, c := range colsRaw {
+			switch v := c.(type) {
+			case string:
+				if seen[v] {
+					return StageConfig{}, fmt.Errorf("project: rename collision on %q", v)
+				}
+				seen[v] = true
+				cols = append(cols, ProjectColumn{Name: v, As: v})
+			case map[string]any:
+				name, _ := v["name"].(string)
+				as, _ := v["as"].(string)
+				if name == "" || as == "" {
+					return StageConfig{}, fmt.Errorf("project: mapping entry needs name and as")
+				}
+				if seen[as] {
+					return StageConfig{}, fmt.Errorf("project: rename collision on %q", as)
+				}
+				seen[as] = true
+				cols = append(cols, ProjectColumn{Name: name, As: as})
+			default:
+				return StageConfig{}, fmt.Errorf("project: columns entry must be string or mapping")
+			}
+		}
+		return StageConfig{Type: "project", Project: &ProjectConfig{Columns: cols}}, nil
+	case "sort":
+		keysRaw, ok := m["keys"].([]any)
+		if !ok {
+			return StageConfig{}, fmt.Errorf("sort: missing keys")
+		}
+		var keys []SortKey
+		for _, k := range keysRaw {
+			km, ok := k.(map[string]any)
+			if !ok {
+				return StageConfig{}, fmt.Errorf("sort: key must be mapping")
+			}
+			col, _ := km["column"].(string)
+			if col == "" {
+				return StageConfig{}, fmt.Errorf("sort: key column required")
+			}
+			order, _ := km["order"].(string)
+			if order == "" {
+				order = "asc"
+			}
+			if order != "asc" && order != "desc" {
+				return StageConfig{}, fmt.Errorf("sort: key order must be asc or desc")
+			}
+			as, _ := km["as"].(string)
+			if as == "" {
+				as = "string"
+			}
+			if as != "string" && as != "number" {
+				return StageConfig{}, fmt.Errorf("sort: key as must be string or number")
+			}
+			keys = append(keys, SortKey{Column: col, Order: order, As: as})
+		}
+		return StageConfig{Type: "sort", Sort: &SortConfig{Keys: keys}}, nil
+	case "limit":
+		cntRaw, ok := m["count"]
+		if !ok {
+			return StageConfig{}, fmt.Errorf("limit: missing count")
+		}
+		cnt, err := toInt(cntRaw)
+		if err != nil || cnt < 0 {
+			return StageConfig{}, fmt.Errorf("limit: count must be a non-negative integer")
+		}
+		return StageConfig{Type: "limit", Limit: &LimitConfig{Count: cnt}}, nil
+	case "group":
+		byRaw, ok := m["by"]
+		if !ok {
+			return StageConfig{}, fmt.Errorf("group: missing by")
+		}
+		by, err := toStringList(byRaw)
+		if err != nil || len(by) == 0 {
+			return StageConfig{}, fmt.Errorf("group: by must be a non-empty list of column names")
+		}
+		aggsRaw, ok := m["aggregates"].([]any)
+		if !ok || len(aggsRaw) == 0 {
+			return StageConfig{}, fmt.Errorf("group: aggregates must be a non-empty list")
+		}
+		var aggs []Aggregate
+		seen := map[string]bool{}
+		for _, a := range aggsRaw {
+			am, ok := a.(map[string]any)
+			if !ok {
+				return StageConfig{}, fmt.Errorf("group: aggregate must be mapping")
+			}
+			as, _ := am["as"].(string)
+			op, _ := am["op"].(string)
+			col, _ := am["column"].(string)
+			if as == "" {
+				return StageConfig{}, fmt.Errorf("group: aggregate.as is required")
+			}
+			if seen[as] {
+				return StageConfig{}, fmt.Errorf("group: duplicate aggregate as %q", as)
+			}
+			seen[as] = true
+			switch op {
+			case "count":
+				// column ignored
+			case "sum", "min", "max", "avg":
+				if col == "" {
+					return StageConfig{}, fmt.Errorf("group: %s requires column", op)
+				}
+			default:
+				return StageConfig{}, fmt.Errorf("group: unknown op %q", op)
+			}
+			aggs = append(aggs, Aggregate{As: as, Op: op, Column: col})
+		}
+		return StageConfig{Type: "group", Group: &GroupConfig{By: by, Aggregates: aggs}}, nil
+	default:
+		return StageConfig{}, fmt.Errorf("unknown stage type: %s", t)
+	}
+}
+
+func toStringList(v any) ([]string, error) {
+	arr, ok := v.([]any)
+	if !ok {
+		return nil, fmt.Errorf("expected list")
+	}
+	var out []string
+	for _, e := range arr {
+		s, ok := e.(string)
+		if !ok {
+			return nil, fmt.Errorf("expected string in list")
+		}
+		out = append(out, s)
+	}
+	return out, nil
+}
+
+func toInt(v any) (int, error) {
+	switch x := v.(type) {
+	case int:
+		return x, nil
+	case int64:
+		return int(x), nil
+	case float64:
+		if x != float64(int(x)) {
+			return 0, fmt.Errorf("not integer")
+		}
+		return int(x), nil
+	case string:
+		var n int
+		var err error
+		if _, err = fmt.Sscanf(x, "%d", &n); err != nil {
+			return 0, err
+		}
+		return n, nil
+	}
+	return 0, fmt.Errorf("not integer")
+}
+
+func resolvePath(dir, p string) string {
+	if filepath.IsAbs(p) {
+		return p
+	}
+	return filepath.Join(dir, p)
+}
+GO
+
+# ---------- internal/config/yaml.go (unchanged, minimal parser) ----------
+cat > "$APP/internal/config/yaml.go" <<'GO'
+package config
+
+import (
+	"fmt"
+	"strconv"
+	"strings"
+)
+
+type line struct {
+	indent int
+	text   string
+}
+
+func parseYAML(src string) (any, error) {
+	raw := strings.Split(src, "\n")
+	var lines []line
+	for _, r := range raw {
+		// strip comments (only # that's not inside quotes)
+		stripped := stripComment(r)
+		trimmed := strings.TrimRight(stripped, " \t\r")
+		if strings.TrimSpace(trimmed) == "" {
+			continue
+		}
+		indent := 0
+		for indent < len(trimmed) && trimmed[indent] == ' ' {
+			indent++
+		}
+		lines = append(lines, line{indent: indent, text: trimmed[indent:]})
+	}
+	if len(lines) == 0 {
+		return map[string]any{}, nil
+	}
+	v, _, err := parseNode(lines, 0, 0)
+	return v, err
+}
+
+func stripComment(s string) string {
+	in := false
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if c == '"' {
+			in = !in
+		}
+		if c == '#' && !in {
+			return s[:i]
+		}
+	}
+	return s
+}
+
+func parseNode(lines []line, idx int, indent int) (any, int, error) {
+	if idx >= len(lines) {
+		return nil, idx, nil
+	}
+	if strings.HasPrefix(lines[idx].text, "- ") || lines[idx].text == "-" {
+		return parseSeq(lines, idx, indent)
+	}
+	return parseMap(lines, idx, indent)
+}
+
+func parseMap(lines []line, idx int, indent int) (map[string]any, int, error) {
+	out := map[string]any{}
+	for idx < len(lines) {
+		l := lines[idx]
+		if l.indent < indent {
+			return out, idx, nil
+		}
+		if l.indent > indent {
+			return nil, idx, fmt.Errorf("unexpected indent at line %q", l.text)
+		}
+		if strings.HasPrefix(l.text, "- ") || l.text == "-" {
+			return out, idx, nil
+		}
+		key, rest, err := splitKey(l.text)
+		if err != nil {
+			return nil, idx, err
+		}
+		idx++
+		if rest == "" {
+			// nested
+			if idx < len(lines) && lines[idx].indent > indent {
+				child, newIdx, err := parseNode(lines, idx, lines[idx].indent)
+				if err != nil {
+					return nil, idx, err
+				}
+				out[key] = child
+				idx = newIdx
+			} else {
+				out[key] = nil
+			}
+		} else {
+			v, err := parseInlineValue(rest)
+			if err != nil {
+				return nil, idx, err
+			}
+			out[key] = v
+		}
+	}
+	return out, idx, nil
+}
+
+func parseSeq(lines []line, idx int, indent int) ([]any, int, error) {
+	var out []any
+	for idx < len(lines) {
+		l := lines[idx]
+		if l.indent < indent {
+			return out, idx, nil
+		}
+		if l.indent > indent {
+			return nil, idx, fmt.Errorf("unexpected indent at %q", l.text)
+		}
+		if !strings.HasPrefix(l.text, "- ") && l.text != "-" {
+			return out, idx, nil
+		}
+		rest := ""
+		if l.text != "-" {
+			rest = strings.TrimSpace(l.text[2:])
+		}
+		idx++
+		if rest == "" {
+			if idx < len(lines) && lines[idx].indent > indent {
+				child, newIdx, err := parseNode(lines, idx, lines[idx].indent)
+				if err != nil {
+					return nil, idx, err
+				}
+				out = append(out, child)
+				idx = newIdx
+			} else {
+				out = append(out, nil)
+			}
+		} else if strings.Contains(rest, ":") && !strings.HasPrefix(rest, "\"") && !strings.HasPrefix(rest, "'") {
+			// a mapping inline on the - line, like "- name: foo"
+			key, val, err := splitKey(rest)
+			if err != nil {
+				return nil, idx, err
+			}
+			m := map[string]any{}
+			if val != "" {
+				v, err := parseInlineValue(val)
+				if err != nil {
+					return nil, idx, err
+				}
+				m[key] = v
+			} else {
+				// continuation lines may extend the mapping
+				if idx < len(lines) && lines[idx].indent > indent {
+					child, newIdx, err := parseNode(lines, idx, lines[idx].indent)
+					if err != nil {
+						return nil, idx, err
+					}
+					if cm, ok := child.(map[string]any); ok {
+						m[key] = nil
+						_ = cm // unused
+					}
+					m[key] = child
+					idx = newIdx
+				}
+			}
+			// absorb further keys at deeper indent belonging to this list item
+			for idx < len(lines) && lines[idx].indent > indent && !strings.HasPrefix(lines[idx].text, "- ") {
+				k2, r2, err := splitKey(lines[idx].text)
+				if err != nil {
+					return nil, idx, err
+				}
+				if r2 == "" {
+					idx++
+					if idx < len(lines) && lines[idx].indent > indent+2 {
+						child, newIdx, err := parseNode(lines, idx, lines[idx].indent)
+						if err != nil {
+							return nil, idx, err
+						}
+						m[k2] = child
+						idx = newIdx
+					} else {
+						m[k2] = nil
+					}
+				} else {
+					v, err := parseInlineValue(r2)
+					if err != nil {
+						return nil, idx, err
+					}
+					m[k2] = v
+					idx++
+				}
+			}
+			out = append(out, m)
+		} else {
+			v, err := parseInlineValue(rest)
+			if err != nil {
+				return nil, idx, err
+			}
+			out = append(out, v)
+		}
+	}
+	return out, idx, nil
+}
+
+func splitKey(s string) (string, string, error) {
+	// Find first ':' not inside quotes.
+	q := byte(0)
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if q == 0 && (c == '"' || c == '\'') {
+			q = c
+			continue
+		}
+		if q != 0 {
+			if c == q {
+				q = 0
+			}
+			continue
+		}
+		if c == ':' {
+			if i+1 < len(s) && s[i+1] != ' ' && s[i+1] != '\t' && s[i+1] != 0 {
+				// "a:b" without space — treat as key with whole rest
+			}
+			key := strings.TrimSpace(s[:i])
+			rest := strings.TrimSpace(s[i+1:])
+			key = unquote(key)
+			return key, rest, nil
+		}
+	}
+	return "", "", fmt.Errorf("missing ':' in %q", s)
+}
+
+func parseInlineValue(s string) (any, error) {
+	s = strings.TrimSpace(s)
+	if s == "" {
+		return nil, nil
+	}
+	if s == "[]" {
+		return []any{}, nil
+	}
+	if s == "{}" {
+		return map[string]any{}, nil
+	}
+	if strings.HasPrefix(s, "[") && strings.HasSuffix(s, "]") {
+		inner := strings.TrimSpace(s[1 : len(s)-1])
+		if inner == "" {
+			return []any{}, nil
+		}
+		parts := splitFlow(inner)
+		var arr []any
+		for _, p := range parts {
+			v, err := parseInlineValue(strings.TrimSpace(p))
+			if err != nil {
+				return nil, err
+			}
+			arr = append(arr, v)
+		}
+		return arr, nil
+	}
+	return parseScalar(s), nil
+}
+
+func splitFlow(s string) []string {
+	var parts []string
+	var cur strings.Builder
+	depth := 0
+	q := byte(0)
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if q == 0 && (c == '"' || c == '\'') {
+			q = c
+			cur.WriteByte(c)
+			continue
+		}
+		if q != 0 {
+			cur.WriteByte(c)
+			if c == q {
+				q = 0
+			}
+			continue
+		}
+		if c == '[' || c == '{' {
+			depth++
+		}
+		if c == ']' || c == '}' {
+			depth--
+		}
+		if c == ',' && depth == 0 {
+			parts = append(parts, cur.String())
+			cur.Reset()
+			continue
+		}
+		cur.WriteByte(c)
+	}
+	if cur.Len() > 0 {
+		parts = append(parts, cur.String())
+	}
+	return parts
+}
+
+func parseScalar(s string) any {
+	if len(s) >= 2 && ((s[0] == '"' && s[len(s)-1] == '"') || (s[0] == '\'' && s[len(s)-1] == '\'')) {
+		return unquote(s)
+	}
+	if s == "true" {
+		return true
+	}
+	if s == "false" {
+		return false
+	}
+	if s == "null" || s == "~" {
+		return nil
+	}
+	if i, err := strconv.ParseInt(s, 10, 64); err == nil {
+		return i
+	}
+	if f, err := strconv.ParseFloat(s, 64); err == nil {
+		return f
+	}
+	return s
+}
+
+func unquote(s string) string {
+	if len(s) >= 2 && s[0] == '"' && s[len(s)-1] == '"' {
+		inner := s[1 : len(s)-1]
+		// handle common escapes
+		inner = strings.ReplaceAll(inner, "\\\"", "\"")
+		inner = strings.ReplaceAll(inner, "\\\\", "\\")
+		inner = strings.ReplaceAll(inner, "\\n", "\n")
+		inner = strings.ReplaceAll(inner, "\\t", "\t")
+		return inner
+	}
+	if len(s) >= 2 && s[0] == '\'' && s[len(s)-1] == '\'' {
+		return s[1 : len(s)-1]
+	}
+	return s
+}
+GO
+
+# ---------- internal/source/source.go (add sqlite) ----------
+cat > "$APP/internal/source/source.go" <<'GO'
+package source
+
+import (
+	"bufio"
+	"encoding/csv"
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"os/exec"
+	"strconv"
+	"strings"
+)
+
+type Record struct {
+	Cols []string            // ordered column names
+	Data map[string]string
+}
+
+func Read(format, path, query string) ([]Record, error) {
+	switch format {
+	case "csv":
+		return readCSV(path)
+	case "ndjson":
+		return readNDJSON(path)
+	case "sqlite":
+		return readSQLite(path, query)
+	}
+	return nil, fmt.Errorf("unsupported format: %s", format)
+}
+
+func readCSV(path string) ([]Record, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("input: %w", err)
+	}
+	defer f.Close()
+	r := csv.NewReader(f)
+	r.FieldsPerRecord = -1
+	rows, err := r.ReadAll()
+	if err != nil {
+		return nil, fmt.Errorf("input: csv: %w", err)
+	}
+	if len(rows) == 0 {
+		return nil, nil
+	}
+	hdr := rows[0]
+	var out []Record
+	for i, row := range rows[1:] {
+		if len(row) != len(hdr) {
+			return nil, fmt.Errorf("input: csv: row %d has %d fields, want %d", i+2, len(row), len(hdr))
+		}
+		m := map[string]string{}
+		for j, c := range hdr {
+			m[c] = row[j]
+		}
+		cols := append([]string(nil), hdr...)
+		out = append(out, Record{Cols: cols, Data: m})
+	}
+	return out, nil
+}
+
+func readNDJSON(path string) ([]Record, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("input: %w", err)
+	}
+	defer f.Close()
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 0, 65536), 10*1024*1024)
+	var out []Record
+	for sc.Scan() {
+		ln := strings.TrimSpace(sc.Text())
+		if ln == "" {
+			continue
+		}
+		cols, data, err := decodeJSONObject(ln)
+		if err != nil {
+			return nil, fmt.Errorf("input: ndjson: %w", err)
+		}
+		out = append(out, Record{Cols: cols, Data: data})
+	}
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("input: ndjson: %w", err)
+	}
+	return out, nil
+}
+
+func decodeJSONObject(s string) ([]string, map[string]string, error) {
+	dec := json.NewDecoder(strings.NewReader(s))
+	dec.UseNumber()
+	t, err := dec.Token()
+	if err != nil {
+		return nil, nil, err
+	}
+	if d, ok := t.(json.Delim); !ok || d != '{' {
+		return nil, nil, fmt.Errorf("expected object")
+	}
+	var cols []string
+	data := map[string]string{}
+	for dec.More() {
+		kt, err := dec.Token()
+		if err != nil {
+			return nil, nil, err
+		}
+		key, ok := kt.(string)
+		if !ok {
+			return nil, nil, fmt.Errorf("expected string key")
+		}
+		vt, err := dec.Token()
+		if err != nil {
+			return nil, nil, err
+		}
+		sv, ok := vt.(string)
+		if !ok {
+			return nil, nil, fmt.Errorf("value for key %q must be a string", key)
+		}
+		cols = append(cols, key)
+		data[key] = sv
+	}
+	if _, err := dec.Token(); err != nil {
+		return nil, nil, err
+	}
+	return cols, data, nil
+}
+
+// readSQLite shells out to /usr/bin/sqlite3 with a mode that emits a header
+// row plus JSON objects preserving column order. We use "-cmd .headers on
+// -cmd .mode json" — sqlite3 json mode produces a JSON array of objects.
+// That array is then decoded; for each row we type-stringify each field so
+// output rendering matches the instruction's rules.
+func readSQLite(path, query string) ([]Record, error) {
+	if _, err := os.Stat(path); err != nil {
+		return nil, fmt.Errorf("input: sqlite: %w", err)
+	}
+	// Get column order via ".mode list" headers first (json doesn't guarantee order).
+	cmdCols := exec.Command("/usr/bin/sqlite3", "-cmd", ".headers on", "-cmd", ".mode tabs", path, query+";")
+	var headOut strings.Builder
+	var headErr strings.Builder
+	cmdCols.Stdout = &headOut
+	cmdCols.Stderr = &headErr
+	if err := cmdCols.Run(); err != nil {
+		msg := strings.TrimSpace(headErr.String())
+		if msg == "" {
+			msg = err.Error()
+		}
+		return nil, fmt.Errorf("input: sqlite: %s", msg)
+	}
+	// First line of tabs output is the header (tab-separated).
+	text := headOut.String()
+	if text == "" {
+		return nil, nil
+	}
+	lines := splitLines(text)
+	if len(lines) == 0 {
+		return nil, nil
+	}
+	hdr := strings.Split(lines[0], "\t")
+	// For typed output, call sqlite3 again with .mode json (types preserved for numbers).
+	cmdJSON := exec.Command("/usr/bin/sqlite3", "-cmd", ".mode json", path, query+";")
+	var jsonOut strings.Builder
+	var jsonErr strings.Builder
+	cmdJSON.Stdout = &jsonOut
+	cmdJSON.Stderr = &jsonErr
+	if err := cmdJSON.Run(); err != nil {
+		msg := strings.TrimSpace(jsonErr.String())
+		if msg == "" {
+			msg = err.Error()
+		}
+		return nil, fmt.Errorf("input: sqlite: %s", msg)
+	}
+	raw := strings.TrimSpace(jsonOut.String())
+	if raw == "" {
+		// No rows.
+		return nil, nil
+	}
+	// sqlite3 emits a JSON array of objects.
+	var arr []map[string]json.RawMessage
+	if err := json.Unmarshal([]byte(raw), &arr); err != nil {
+		return nil, fmt.Errorf("input: sqlite: decode: %w", err)
+	}
+	var out []Record
+	for i, row := range arr {
+		cols := append([]string(nil), hdr...)
+		data := map[string]string{}
+		for _, c := range cols {
+			rv, ok := row[c]
+			if !ok {
+				data[c] = ""
+				continue
+			}
+			s, err := renderSQLiteValue(rv)
+			if err != nil {
+				return nil, fmt.Errorf("input: sqlite: row %d col %q: %v", i+1, c, err)
+			}
+			data[c] = s
+		}
+		out = append(out, Record{Cols: cols, Data: data})
+	}
+	return out, nil
+}
+
+func renderSQLiteValue(raw json.RawMessage) (string, error) {
+	s := string(raw)
+	if s == "null" {
+		return "", nil
+	}
+	if len(s) > 0 && s[0] == '"' {
+		// TEXT value — decode JSON string.
+		var t string
+		if err := json.Unmarshal(raw, &t); err != nil {
+			return "", err
+		}
+		return t, nil
+	}
+	if len(s) > 0 && (s[0] == '-' || (s[0] >= '0' && s[0] <= '9')) {
+		// Number — decide integer vs float by presence of '.' / 'e' / 'E'.
+		if !strings.ContainsAny(s, ".eE") {
+			// integer
+			n, err := strconv.ParseInt(s, 10, 64)
+			if err != nil {
+				return "", err
+			}
+			return strconv.FormatInt(n, 10), nil
+		}
+		f, err := strconv.ParseFloat(s, 64)
+		if err != nil {
+			return "", err
+		}
+		if f == float64(int64(f)) && !strings.Contains(s, "e") && !strings.Contains(s, "E") {
+			return strconv.FormatInt(int64(f), 10), nil
+		}
+		return strconv.FormatFloat(f, 'g', -1, 64), nil
+	}
+	// Unknown (arrays, objects, bool) — treat as BLOB-ish or unsupported.
+	return "", fmt.Errorf("unsupported value %s", s)
+}
+
+func splitLines(s string) []string {
+	// split on \n but tolerate CRLF; drop trailing empty line.
+	var out []string
+	start := 0
+	for i := 0; i < len(s); i++ {
+		if s[i] == '\n' {
+			line := s[start:i]
+			line = strings.TrimRight(line, "\r")
+			out = append(out, line)
+			start = i + 1
+		}
+	}
+	if start < len(s) {
+		line := strings.TrimRight(s[start:], "\r")
+		out = append(out, line)
+	}
+	for len(out) > 0 && out[len(out)-1] == "" {
+		out = out[:len(out)-1]
+	}
+	return out
+}
+
+var _ io.Reader = (*strings.Reader)(nil)
+GO
+
+# ---------- internal/stages/stages.go (add group) ----------
+cat > "$APP/internal/stages/stages.go" <<'GO'
+package stages
+
+import (
+	"fmt"
+	"math"
+	"sort"
+	"strconv"
+	"strings"
+
+	"example.com/flowctl/internal/config"
+	"example.com/flowctl/internal/source"
+)
+
+type Counters struct {
+	DroppedNonNumeric int
+	DroppedMissing    int
+}
+
+type Context struct {
+	Strict       bool
+	Counters     Counters
+	missingSeen  map[string]bool
+}
+
+func NewContext(strict bool) *Context {
+	return &Context{Strict: strict, missingSeen: map[string]bool{}}
+}
+
+type indexedRecord struct {
+	Rec   source.Record
+	Input int // 1-based input index, set once at ingest
+}
+
+func Apply(ctx *Context, stages []config.StageConfig, recs []source.Record) ([]source.Record, error) {
+	idx := make([]indexedRecord, len(recs))
+	for i, r := range recs {
+		idx[i] = indexedRecord{Rec: r, Input: i + 1}
+	}
+	var err error
+	for _, s := range stages {
+		switch s.Type {
+		case "filter":
+			idx, err = applyFilter(ctx, s.Filter, idx)
+		case "project":
+			idx, err = applyProject(s.Project, idx)
+		case "sort":
+			idx, err = applySort(s.Sort, idx)
+		case "limit":
+			idx, err = applyLimit(s.Limit, idx)
+		case "group":
+			idx, err = applyGroup(s.Group, idx)
+		default:
+			err = fmt.Errorf("stages: unknown type %s", s.Type)
+		}
+		if err != nil {
+			return nil, err
+		}
+	}
+	out := make([]source.Record, len(idx))
+	for i, r := range idx {
+		out[i] = r.Rec
+	}
+	return out, nil
+}
+
+func applyFilter(ctx *Context, fc *config.FilterConfig, in []indexedRecord) ([]indexedRecord, error) {
+	var out []indexedRecord
+	for _, ir := range in {
+		v, ok := ir.Rec.Data[fc.Column]
+		if !ok {
+			ctx.Counters.DroppedMissing++
+			if !ctx.missingSeen[fc.Column] {
+				ctx.missingSeen[fc.Column] = true
+				fmt.Fprintf(stderrWriter, "flowctl: filter: missing column %s\n", fc.Column)
+				if ctx.Strict {
+					return nil, fmt.Errorf("strict: missing column %s", fc.Column)
+				}
+			} else if ctx.Strict {
+				return nil, fmt.Errorf("strict: missing column %s", fc.Column)
+			}
+			continue
+		}
+		keep, nonNumeric, err := evalFilter(fc, v)
+		if err != nil {
+			return nil, err
+		}
+		if nonNumeric {
+			ctx.Counters.DroppedNonNumeric++
+			fmt.Fprintf(stderrWriter, "flowctl: filter: drop non-numeric row %d\n", ir.Input)
+			if ctx.Strict {
+				return nil, fmt.Errorf("strict: non-numeric row %d", ir.Input)
+			}
+			continue
+		}
+		if keep {
+			out = append(out, ir)
+		}
+	}
+	return out, nil
+}
+
+func evalFilter(fc *config.FilterConfig, v string) (bool, bool, error) {
+	switch fc.Op {
+	case "==":
+		return v == fc.Value, false, nil
+	case "!=":
+		return v != fc.Value, false, nil
+	case "<", "<=", ">", ">=":
+		a, errA := parseFiniteFloat(v)
+		b, errB := parseFiniteFloat(fc.Value)
+		if errA != nil || errB != nil {
+			return false, true, nil
+		}
+		switch fc.Op {
+		case "<":
+			return a < b, false, nil
+		case "<=":
+			return a <= b, false, nil
+		case ">":
+			return a > b, false, nil
+		case ">=":
+			return a >= b, false, nil
+		}
+	}
+	return false, false, fmt.Errorf("unknown op: %s", fc.Op)
+}
+
+func parseFiniteFloat(s string) (float64, error) {
+	if s == "" {
+		return 0, fmt.Errorf("empty")
+	}
+	ls := strings.ToLower(s)
+	if ls == "nan" || ls == "inf" || ls == "+inf" || ls == "-inf" || ls == "infinity" || ls == "+infinity" || ls == "-infinity" {
+		return 0, fmt.Errorf("non-finite")
+	}
+	f, err := strconv.ParseFloat(s, 64)
+	if err != nil {
+		return 0, err
+	}
+	if math.IsNaN(f) || math.IsInf(f, 0) {
+		return 0, fmt.Errorf("non-finite")
+	}
+	return f, nil
+}
+
+func applyProject(pc *config.ProjectConfig, in []indexedRecord) ([]indexedRecord, error) {
+	out := make([]indexedRecord, len(in))
+	for i, ir := range in {
+		newCols := make([]string, 0, len(pc.Columns))
+		newData := make(map[string]string, len(pc.Columns))
+		for _, col := range pc.Columns {
+			v := ir.Rec.Data[col.Name]
+			newCols = append(newCols, col.As)
+			newData[col.As] = v
+		}
+		out[i] = indexedRecord{Rec: source.Record{Cols: newCols, Data: newData}, Input: ir.Input}
+	}
+	return out, nil
+}
+
+func applySort(sc *config.SortConfig, in []indexedRecord) ([]indexedRecord, error) {
+	type sortable struct {
+		ir  indexedRecord
+		idx int
+	}
+	items := make([]sortable, len(in))
+	for i, ir := range in {
+		items[i] = sortable{ir: ir, idx: i}
+	}
+	for _, k := range sc.Keys {
+		if k.As == "number" {
+			for _, it := range items {
+				v, ok := it.ir.Rec.Data[k.Column]
+				if !ok {
+					return nil, fmt.Errorf("sort: missing key column %s", k.Column)
+				}
+				if _, err := parseFiniteFloat(v); err != nil {
+					return nil, fmt.Errorf("sort: non-numeric value for column %s: %q", k.Column, v)
+				}
+			}
+		}
+	}
+	sort.SliceStable(items, func(i, j int) bool {
+		for _, k := range sc.Keys {
+			vi := items[i].ir.Rec.Data[k.Column]
+			vj := items[j].ir.Rec.Data[k.Column]
+			var cmp int
+			if k.As == "number" {
+				fi, _ := parseFiniteFloat(vi)
+				fj, _ := parseFiniteFloat(vj)
+				if fi < fj {
+					cmp = -1
+				} else if fi > fj {
+					cmp = 1
+				}
+			} else {
+				if vi < vj {
+					cmp = -1
+				} else if vi > vj {
+					cmp = 1
+				}
+			}
+			if cmp == 0 {
+				continue
+			}
+			if k.Order == "desc" {
+				cmp = -cmp
+			}
+			return cmp < 0
+		}
+		return items[i].idx < items[j].idx
+	})
+	out := make([]indexedRecord, len(items))
+	for i, it := range items {
+		out[i] = it.ir
+	}
+	return out, nil
+}
+
+func applyLimit(lc *config.LimitConfig, in []indexedRecord) ([]indexedRecord, error) {
+	n := lc.Count
+	if n > len(in) {
+		n = len(in)
+	}
+	return in[:n], nil
+}
+
+func applyGroup(gc *config.GroupConfig, in []indexedRecord) ([]indexedRecord, error) {
+	type groupState struct {
+		keyVals []string
+		count   int64
+		sums    map[string]float64
+		mins    map[string]float64
+		maxs    map[string]float64
+		order   int
+	}
+	groups := map[string]*groupState{}
+	var order []string
+	for _, ir := range in {
+		keyParts := make([]string, len(gc.By))
+		for i, c := range gc.By {
+			v, ok := ir.Rec.Data[c]
+			if !ok {
+				return nil, fmt.Errorf("group: missing by column %s at row %d", c, ir.Input)
+			}
+			keyParts[i] = v
+		}
+		key := strings.Join(keyParts, "\x00")
+		g, exists := groups[key]
+		if !exists {
+			g = &groupState{
+				keyVals: keyParts,
+				sums:    map[string]float64{},
+				mins:    map[string]float64{},
+				maxs:    map[string]float64{},
+				order:   len(order),
+			}
+			groups[key] = g
+			order = append(order, key)
+		}
+		g.count++
+		for _, a := range gc.Aggregates {
+			if a.Op == "count" {
+				continue
+			}
+			raw, ok := ir.Rec.Data[a.Column]
+			if !ok {
+				return nil, fmt.Errorf("group: non-numeric value in column %s at row %d", a.Column, ir.Input)
+			}
+			f, err := parseFiniteFloat(raw)
+			if err != nil {
+				return nil, fmt.Errorf("group: non-numeric value in column %s at row %d", a.Column, ir.Input)
+			}
+			switch a.Op {
+			case "sum", "avg":
+				g.sums[a.As] += f
+			case "min":
+				if _, seen := g.mins[a.As]; !seen || f < g.mins[a.As] {
+					g.mins[a.As] = f
+				}
+			case "max":
+				if _, seen := g.maxs[a.As]; !seen || f > g.maxs[a.As] {
+					g.maxs[a.As] = f
+				}
+			}
+		}
+	}
+	out := make([]indexedRecord, 0, len(order))
+	for i, k := range order {
+		g := groups[k]
+		cols := make([]string, 0, len(gc.By)+len(gc.Aggregates))
+		data := make(map[string]string, len(gc.By)+len(gc.Aggregates))
+		for j, c := range gc.By {
+			cols = append(cols, c)
+			data[c] = g.keyVals[j]
+		}
+		for _, a := range gc.Aggregates {
+			cols = append(cols, a.As)
+			switch a.Op {
+			case "count":
+				data[a.As] = strconv.FormatInt(g.count, 10)
+			case "sum":
+				data[a.As] = renderNumber(g.sums[a.As])
+			case "avg":
+				data[a.As] = renderNumber(g.sums[a.As] / float64(g.count))
+			case "min":
+				data[a.As] = renderNumber(g.mins[a.As])
+			case "max":
+				data[a.As] = renderNumber(g.maxs[a.As])
+			}
+		}
+		out = append(out, indexedRecord{Rec: source.Record{Cols: cols, Data: data}, Input: -1 - i})
+	}
+	return out, nil
+}
+
+func renderNumber(f float64) string {
+	if f == float64(int64(f)) {
+		return strconv.FormatInt(int64(f), 10)
+	}
+	return strconv.FormatFloat(f, 'g', -1, 64)
+}
+GO
+
+# ---------- internal/stages/stderr.go (unchanged from round 1) ----------
+cat > "$APP/internal/stages/stderr.go" <<'GO'
+package stages
+
+import (
+	"io"
+	"os"
+)
+
+var stderrWriter io.Writer = os.Stderr
+
+// SetStderr allows tests to capture the diagnostic stream if they want.
+func SetStderr(w io.Writer) { stderrWriter = w }
+GO
+
+# ---------- internal/sink/jsonl.go (unchanged) ----------
+# Keep round 1 sink — it handles file + stdout + optional schema.
+
+# ---------- internal/pipeline/pipeline.go (tiny update: pass query) ----------
+cat > "$APP/internal/pipeline/pipeline.go" <<'GO'
+package pipeline
+
+import (
+	"fmt"
+	"os"
+
+	"example.com/flowctl/internal/config"
+	"example.com/flowctl/internal/sink"
+	"example.com/flowctl/internal/source"
+	"example.com/flowctl/internal/stages"
+)
+
+type Pipeline struct {
+	Cfg    *config.Config
+	Strict bool
+}
+
+func (p *Pipeline) Run() error {
+	recs, err := source.Read(p.Cfg.InputFmt, p.Cfg.InputPath, p.Cfg.InputQuery)
+	if err != nil {
+		return err
+	}
+	ctx := stages.NewContext(p.Strict)
+	out, err := stages.Apply(ctx, p.Cfg.Stages, recs)
+	if err != nil {
+		return err
+	}
+	if err := sink.Write(p.Cfg.OutputPath, p.Cfg.OutputFmt, out, p.Cfg.OutCols, p.Cfg.HasOutCols); err != nil {
+		return err
+	}
+	fmt.Fprintf(os.Stderr, "flowctl: processed=%d emitted=%d dropped_nonnumeric=%d dropped_missing=%d\n",
+		len(recs), len(out), ctx.Counters.DroppedNonNumeric, ctx.Counters.DroppedMissing)
+	return nil
+}
+GO
+
+# ---------- internal/sink/jsonl.go ----------
+cat > "$APP/internal/sink/jsonl.go" <<'GO'
+package sink
+
+import (
+	"fmt"
+	"io"
+	"os"
+	"strings"
+
+	"example.com/flowctl/internal/source"
+)
+
+func Write(path, format string, recs []source.Record, cols []string, hasCols bool) error {
+	if format != "jsonl" {
+		return fmt.Errorf("sink: unsupported format %s", format)
+	}
+	if path == "-" {
+		return writeAll(os.Stdout, recs, cols, hasCols)
+	}
+	tmp := path + ".tmp"
+	f, err := os.Create(tmp)
+	if err != nil {
+		return fmt.Errorf("sink: %w", err)
+	}
+	if err := writeAll(f, recs, cols, hasCols); err != nil {
+		f.Close()
+		os.Remove(tmp)
+		return err
+	}
+	if err := f.Close(); err != nil {
+		os.Remove(tmp)
+		return err
+	}
+	return os.Rename(tmp, path)
+}
+
+func writeAll(w io.Writer, recs []source.Record, cols []string, hasCols bool) error {
+	for _, r := range recs {
+		var keys []string
+		if hasCols {
+			keys = cols
+		} else {
+			keys = r.Cols
+		}
+		var b strings.Builder
+		b.WriteByte('{')
+		for i, k := range keys {
+			if i > 0 {
+				b.WriteByte(',')
+			}
+			b.WriteByte('"')
+			writeJSONString(&b, k)
+			b.WriteByte('"')
+			b.WriteByte(':')
+			b.WriteByte('"')
+			writeJSONString(&b, r.Data[k])
+			b.WriteByte('"')
+		}
+		b.WriteByte('}')
+		b.WriteByte('\n')
+		if _, err := io.WriteString(w, b.String()); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func writeJSONString(b *strings.Builder, s string) {
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		switch c {
+		case '\\':
+			b.WriteString("\\\\")
+		case '"':
+			b.WriteString("\\\"")
+		case '\n':
+			b.WriteString("\\n")
+		case '\r':
+			b.WriteString("\\r")
+		case '\t':
+			b.WriteString("\\t")
+		default:
+			if c < 0x20 {
+				fmt.Fprintf(b, "\\u%04x", c)
+			} else {
+				b.WriteByte(c)
+			}
+		}
+	}
+}
+GO
+
+# ---------- cmd/flowctl/main.go (unchanged) ----------
+cat > "$APP/cmd/flowctl/main.go" <<'GO'
+package main
+
+import (
+	"fmt"
+	"os"
+
+	"example.com/flowctl/internal/config"
+	"example.com/flowctl/internal/pipeline"
+)
+
+func main() {
+	if len(os.Args) < 2 {
+		fatal("missing subcommand")
+	}
+	switch os.Args[1] {
+	case "run":
+		runCmd(os.Args[2:])
+	default:
+		fatal(fmt.Sprintf("unknown subcommand: %s", os.Args[1]))
+	}
+}
+
+func runCmd(args []string) {
+	var cfgPath string
+	strict := false
+	for i := 0; i < len(args); i++ {
+		a := args[i]
+		switch a {
+		case "--config", "-c":
+			if i+1 >= len(args) {
+				fatal("--config requires a value")
+			}
+			cfgPath = args[i+1]
+			i++
+		case "--strict":
+			strict = true
+		default:
+			if len(a) > 2 && a[:2] == "--" && len(a) > 9 && a[:9] == "--config=" {
+				cfgPath = a[9:]
+				continue
+			}
+			fatal(fmt.Sprintf("unknown argument: %s", a))
+		}
+	}
+	if cfgPath == "" {
+		fatal("missing --config")
+	}
+	cfg, err := config.Load(cfgPath)
+	if err != nil {
+		fatal(err.Error())
+	}
+	p := &pipeline.Pipeline{Cfg: cfg, Strict: strict}
+	if err := p.Run(); err != nil {
+		fatal(err.Error())
+	}
+}
+
+func fatal(msg string) {
+	fmt.Fprintf(os.Stderr, "flowctl: %s\n", msg)
+	os.Exit(1)
+}
+GO
+
+# ---------- go.mod (unchanged) ----------
+cat > "$APP/go.mod" <<'GO'
+module example.com/flowctl
+
+go 1.22
+GO
+
+# ---------- Build ----------
+cd "$APP"
+go build -o /app/flowctl ./cmd/flowctl

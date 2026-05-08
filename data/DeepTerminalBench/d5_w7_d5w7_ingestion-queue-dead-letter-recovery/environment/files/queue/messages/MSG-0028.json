@@ -1,0 +1,12 @@
+{
+  "event_id": "evt-0028",
+  "event_type": "user_action",
+  "event_timestamp": "2025-01-15T09:25:00Z",
+  "priority": 2,
+  "source_system": "web_frontend",
+  "data": {
+    "action": "click",
+    "element": "buy_button"
+  },
+  "unknown_extra_field": "this_should_not_be_here"
+}

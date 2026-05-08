@@ -1,0 +1,21 @@
+{
+  "count": 2,
+  "products": [
+    {
+      "id": 5,
+      "in_stock": false,
+      "name": "Webcam HD",
+      "price": 59.99,
+      "quantity": 0,
+      "sku": "WC-005"
+    },
+    {
+      "id": 12,
+      "in_stock": false,
+      "name": "Mouse Pad XL",
+      "price": 15.99,
+      "quantity": 0,
+      "sku": "MP-012"
+    }
+  ]
+}

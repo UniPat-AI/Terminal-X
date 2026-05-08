@@ -1,0 +1,7 @@
+Name:	nginx-worker
+State:	S
+Pid:	101
+PPid:	100
+CpuPercent:	12.0
+VmRSS:	262144 kB
+Threads:	1

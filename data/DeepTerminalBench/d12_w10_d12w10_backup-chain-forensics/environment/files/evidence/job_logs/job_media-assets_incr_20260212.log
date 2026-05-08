@@ -1,0 +1,4 @@
+[2026-02-12 00:01:00] INFO: Starting backup job incr_20260212_000000 for service media-assets
+[2026-02-12 00:01:00] INFO: Backup type: incremental, parent: full_20260205_000000
+[2026-02-12 00:01:00] ERROR: Backup job incr_20260212_000000 FAILED: I/O error reading source volume /data/media
+[2026-02-12 00:01:05] ERROR: Sector read failure at offset 0x1FA8000. Possible disk degradation.

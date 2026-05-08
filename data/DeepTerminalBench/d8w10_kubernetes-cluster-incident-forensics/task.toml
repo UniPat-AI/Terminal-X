@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+task_id = "d8w10_kubernetes_cluster_incident_forensics"
+title = "Kubernetes Cluster Incident Forensics"
+difficulty = "hard"
+topics = [ "kubernetes", "forensics", "incident-response", "devops", "multi-cluster",]
+estimated_time_minutes = 120
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0

@@ -1,0 +1,20 @@
+// If-else control flow
+let x = 10;
+if (x > 5) {
+    print 1;
+} else {
+    print 0;
+}
+
+if (x > 20) {
+    print 100;
+} else if (x > 8) {
+    print 50;
+} else {
+    print 0;
+}
+
+let y = 3;
+if (y == 3) {
+    print 999;
+}

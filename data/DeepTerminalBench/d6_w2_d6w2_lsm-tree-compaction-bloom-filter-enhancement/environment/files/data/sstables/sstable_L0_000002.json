@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "id": "sst_pre_002",
+    "level": 0,
+    "created_at": 1700000002.0,
+    "entry_count": 12,
+    "min_key": "account:1002",
+    "max_key": "user:zoe"
+  },
+  "entries": [
+    {"key": "account:1002", "value": "{\"name\":\"Bob\",\"balance\":4500}"},
+    {"key": "account:1006", "value": "{\"name\":\"Frank\",\"balance\":2200}"},
+    {"key": "log:error:001", "value": "connection_timeout"},
+    {"key": "log:error:002", "value": "disk_full"},
+    {"key": "log:warning:001", "value": "high_memory"},
+    {"key": "metric:cpu", "value": "72.5"},
+    {"key": "metric:disk", "value": "85.2"},
+    {"key": "metric:memory", "value": "64.1"},
+    {"key": "session:abc123", "value": "{\"user\":\"alice\",\"expires\":1700003600}"},
+    {"key": "session:def456", "value": "{\"user\":\"bob\",\"expires\":1700003600}"},
+    {"key": "user:alice", "value": "{\"role\":\"admin\",\"active\":true}"},
+    {"key": "user:zoe", "value": "{\"role\":\"viewer\",\"active\":true}"}
+  ]
+}

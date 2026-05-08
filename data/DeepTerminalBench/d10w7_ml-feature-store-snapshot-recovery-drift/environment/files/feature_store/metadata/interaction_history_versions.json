@@ -1,0 +1,142 @@
+[
+  {
+    "group_name": "interaction_history",
+    "version_id": "v1",
+    "timestamp": "2025-12-01T00:00:00",
+    "timestamp_epoch": 1764518400,
+    "row_count": 80,
+    "schema_hash": "1ac5fa27e40cdd16",
+    "status": "complete",
+    "columns": [
+      {
+        "name": "interaction_id",
+        "type": "int"
+      },
+      {
+        "name": "user_id",
+        "type": "int"
+      },
+      {
+        "name": "item_id",
+        "type": "int"
+      },
+      {
+        "name": "action_type",
+        "type": "str"
+      },
+      {
+        "name": "action_value",
+        "type": "float"
+      },
+      {
+        "name": "timestamp_epoch",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "group_name": "interaction_history",
+    "version_id": "v2",
+    "timestamp": "2025-12-08T00:00:00",
+    "timestamp_epoch": 1765123200,
+    "row_count": 120,
+    "schema_hash": "1ac5fa27e40cdd16",
+    "status": "complete",
+    "columns": [
+      {
+        "name": "interaction_id",
+        "type": "int"
+      },
+      {
+        "name": "user_id",
+        "type": "int"
+      },
+      {
+        "name": "item_id",
+        "type": "int"
+      },
+      {
+        "name": "action_type",
+        "type": "str"
+      },
+      {
+        "name": "action_value",
+        "type": "float"
+      },
+      {
+        "name": "timestamp_epoch",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "group_name": "interaction_history",
+    "version_id": "v3",
+    "timestamp": "2025-12-15T00:00:00",
+    "timestamp_epoch": 1765728000,
+    "row_count": 150,
+    "schema_hash": "1ac5fa27e40cdd16",
+    "status": "complete",
+    "columns": [
+      {
+        "name": "interaction_id",
+        "type": "int"
+      },
+      {
+        "name": "user_id",
+        "type": "int"
+      },
+      {
+        "name": "item_id",
+        "type": "int"
+      },
+      {
+        "name": "action_type",
+        "type": "str"
+      },
+      {
+        "name": "action_value",
+        "type": "float"
+      },
+      {
+        "name": "timestamp_epoch",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "group_name": "interaction_history",
+    "version_id": "v4",
+    "timestamp": "2025-12-22T00:00:00",
+    "timestamp_epoch": 1766332800,
+    "row_count": 60,
+    "schema_hash": "1ac5fa27e40cdd16",
+    "status": "partial",
+    "columns": [
+      {
+        "name": "interaction_id",
+        "type": "int"
+      },
+      {
+        "name": "user_id",
+        "type": "int"
+      },
+      {
+        "name": "item_id",
+        "type": "int"
+      },
+      {
+        "name": "action_type",
+        "type": "str"
+      },
+      {
+        "name": "action_value",
+        "type": "float"
+      },
+      {
+        "name": "timestamp_epoch",
+        "type": "int"
+      }
+    ]
+  }
+]

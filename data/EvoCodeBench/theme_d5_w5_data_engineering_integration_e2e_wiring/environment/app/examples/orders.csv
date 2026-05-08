@@ -1,0 +1,4 @@
+order_id,customer,amount,currency,status
+1001,alice,42.50,USD,paid
+1002,bob,17.00,USD,pending
+1003,carol,120.00,EUR,paid

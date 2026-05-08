@@ -1,0 +1,16 @@
+[metadata]
+task_id = "d11w8_signal-processing-pipeline-security-hardening"
+name = "Signal Processing Pipeline Security Remediation"
+difficulty = 7
+language = "python"
+tags = ["security", "scientific-computing", "signal-processing", "vulnerability-remediation"]
+
+[verifier]
+type = "custom"
+timeout_sec = 300
+
+[agent]
+model = "oracle"
+
+[environment]
+dockerfile = "environment/Dockerfile"

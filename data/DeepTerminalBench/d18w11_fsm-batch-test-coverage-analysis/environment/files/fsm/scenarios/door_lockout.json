@@ -1,0 +1,7 @@
+{
+  "description": "Too many wrong attempts triggers alarm",
+  "machine": "door_lock",
+  "events": ["wrong_code", "wrong_code", "wrong_code", "wrong_code"],
+  "context": {"attempts": 2, "has_master_key": false},
+  "expected_final_state": "alarmed"
+}

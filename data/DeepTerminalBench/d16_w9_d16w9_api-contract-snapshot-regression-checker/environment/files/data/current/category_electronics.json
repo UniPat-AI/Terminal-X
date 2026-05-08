@@ -1,0 +1,103 @@
+{
+  "category": "Electronics",
+  "content_type": "application/json; charset=utf-8",
+  "count": 8,
+  "products": [
+    {
+      "id": 1,
+      "in_stock": true,
+      "name": "Wireless Mouse",
+      "price": 29.99,
+      "sku": "WM-001",
+      "tags": [
+        "ergonomic",
+        "usb",
+        "wireless"
+      ]
+    },
+    {
+      "id": 2,
+      "in_stock": true,
+      "name": "Mechanical Keyboard",
+      "price": 89.95,
+      "sku": "MK-002",
+      "tags": [
+        "gaming",
+        "mechanical",
+        "rgb"
+      ]
+    },
+    {
+      "id": 3,
+      "in_stock": true,
+      "name": "USB-C Hub",
+      "price": 45.5,
+      "sku": "UH-003",
+      "tags": [
+        "hdmi",
+        "hub",
+        "usb-c"
+      ]
+    },
+    {
+      "id": 5,
+      "in_stock": false,
+      "name": "Webcam HD",
+      "price": 59.99,
+      "sku": "WC-005",
+      "tags": [
+        "hd",
+        "microphone",
+        "webcam"
+      ]
+    },
+    {
+      "id": 8,
+      "in_stock": true,
+      "name": "Wireless Charger",
+      "price": 19.99,
+      "sku": "WC-008",
+      "tags": [
+        "charger",
+        "qi",
+        "wireless"
+      ]
+    },
+    {
+      "id": 10,
+      "in_stock": true,
+      "name": "Noise Cancelling Headphones",
+      "price": 149.99,
+      "sku": "NC-010",
+      "tags": [
+        "bluetooth",
+        "noise-cancelling",
+        "over-ear"
+      ]
+    },
+    {
+      "id": 13,
+      "in_stock": true,
+      "name": "USB Microphone",
+      "price": 79.5,
+      "sku": "UM-013",
+      "tags": [
+        "microphone",
+        "streaming",
+        "usb"
+      ]
+    },
+    {
+      "id": 15,
+      "in_stock": true,
+      "name": "Bluetooth Speaker",
+      "price": 39.99,
+      "sku": "BS-015",
+      "tags": [
+        "bluetooth",
+        "portable",
+        "speaker"
+      ]
+    }
+  ]
+}

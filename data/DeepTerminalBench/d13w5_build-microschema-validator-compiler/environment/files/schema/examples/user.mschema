@@ -1,0 +1,15 @@
+// User schema with address reference
+type Address {
+    street: string required;
+    city: string [minlen=1] required;
+    zip: string [pattern="^[0-9]{5}$"] required;
+}
+
+type User {
+    name: string [minlen=1, maxlen=100] required;
+    age: int [min=0, max=150] required;
+    email: string [pattern="^[^@]+@[^@]+$"] required;
+    score: float [min=0.0, max=100.0];
+    active: bool;
+    address: Address required;
+}

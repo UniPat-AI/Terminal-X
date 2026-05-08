@@ -1,0 +1,30 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`TypesForScalarDecorators: dump 1`] = `
+[
+  "import { Entity, type Opt, PrimaryKey, PrimaryKeyProp, Property } from '@mikro-orm/core';
+
+@Entity()
+export class Users {
+
+  [PrimaryKeyProp]?: 'userId';
+
+  @PrimaryKey({ type: 'integer' })
+  userId!: number;
+
+  @Property({ type: 'string' })
+  username!: string;
+
+  @Property({ type: 'bigint', unsigned: true })
+  views!: bigint;
+
+  @Property({ type: 'boolean' })
+  enabled!: boolean;
+
+  @Property({ type: 'datetime', defaultRaw: \`CURRENT_TIMESTAMP\` })
+  createdAt!: Date & Opt;
+
+}
+",
+]
+`;

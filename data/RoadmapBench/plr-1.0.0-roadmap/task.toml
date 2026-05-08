@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "plr-1.0.0-roadmap"
+description = "Introduce Schema class, split replace/replace_strict, rename melt to unpivot, add extract_many and json_normalize, restructure exceptions, fix clip null propagation"
+category    = "software_engineering"
+difficulty  = "hard"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__plr-1.0.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

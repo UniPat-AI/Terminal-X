@@ -1,0 +1,29 @@
+{
+  "count": 3,
+  "products": [
+    {
+      "id": 5,
+      "in_stock": false,
+      "name": "Webcam HD",
+      "price": 59.99,
+      "quantity": 0,
+      "sku": "WC-005"
+    },
+    {
+      "id": 12,
+      "in_stock": false,
+      "name": "Mouse Pad XL",
+      "price": 15.99,
+      "quantity": 0,
+      "sku": "MP-012"
+    },
+    {
+      "id": 15,
+      "in_stock": true,
+      "name": "Bluetooth Speaker",
+      "price": 39.99,
+      "quantity": 180,
+      "sku": "BS-015"
+    }
+  ]
+}

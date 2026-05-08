@@ -1,0 +1,10 @@
+{
+  "name": "target_13",
+  "type": "module",
+  "sources": [
+    "source_files/module_3/helper_5.py",
+    "source_files/module_3/helper_6.py",
+    "source_files/module_3/helper_7.py"
+  ],
+  "dependencies": ["target_08", "target_05"]
+}

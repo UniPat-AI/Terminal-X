@@ -1,0 +1,13 @@
+{
+  "id": "doc011",
+  "title": "Machine Learning with Python",
+  "body": "Machine learning enables computers to learn patterns from data without explicit programming. Supervised learning includes classification and regression tasks. Unsupervised learning discovers hidden patterns through clustering and dimensionality reduction. Python libraries like scikit-learn, TensorFlow, and PyTorch provide tools for building and training models. Feature engineering and cross-validation are crucial for model performance.",
+  "author": "Alice Chen",
+  "tags": [
+    "python",
+    "machine-learning",
+    "data-science"
+  ],
+  "year": 2024,
+  "category": "programming"
+}

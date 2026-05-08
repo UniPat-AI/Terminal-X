@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+task_id = "d5w6_json_log_aggregation_and_indexing_pipeline"
+title = "JSON Log Aggregation and Indexing Pipeline"
+difficulty = "hard"
+topics = [ "bash", "data-engineering", "log-processing", "performance-optimization",]
+estimated_time_minutes = 120
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0

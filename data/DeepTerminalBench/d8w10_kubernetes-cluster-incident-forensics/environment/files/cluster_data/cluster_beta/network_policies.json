@@ -1,0 +1,52 @@
+[
+  {
+    "metadata": {
+      "name": "order-service-ingress",
+      "namespace": "order-service",
+      "creationTimestamp": "2024-03-01T00:00:00Z",
+      "resourceVersion": "61000"
+    },
+    "spec": {
+      "podSelector": {
+        "matchLabels": {
+          "app": "order-service"
+        }
+      },
+      "ingress": [
+        {
+          "from": [
+            {
+              "namespaceSelector": {
+                "matchLabels": {
+                  "name": "analytics"
+                }
+              }
+            },
+            {
+              "ipBlock": {
+                "cidr": "10.0.0.0/8"
+              }
+            }
+          ],
+          "ports": [
+            {"protocol": "TCP", "port": 8080},
+            {"protocol": "TCP", "port": 8443}
+          ]
+        }
+      ],
+      "policyTypes": ["Ingress"]
+    }
+  },
+  {
+    "metadata": {
+      "name": "inventory-default-deny",
+      "namespace": "inventory",
+      "creationTimestamp": "2024-03-01T00:00:00Z",
+      "resourceVersion": "61100"
+    },
+    "spec": {
+      "podSelector": {},
+      "policyTypes": ["Ingress"]
+    }
+  }
+]

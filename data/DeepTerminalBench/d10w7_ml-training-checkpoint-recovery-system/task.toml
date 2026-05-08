@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+task_id = "d10w7_ml-checkpoint-corruption-recovery"
+title = "ML Training Checkpoint Recovery System"
+difficulty = "hard"
+topics = [ "machine-learning", "binary-parsing", "reliability", "recovery",]
+estimated_time_minutes = 90
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0

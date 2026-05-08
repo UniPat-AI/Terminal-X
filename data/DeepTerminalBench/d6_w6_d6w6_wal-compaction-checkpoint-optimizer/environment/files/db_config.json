@@ -1,0 +1,10 @@
+{
+  "page_size_bytes": 4096,
+  "wal_segment_size_mb": 16,
+  "max_wal_size_mb": 128,
+  "checkpoint_timeout_sec": 300,
+  "checkpoint_completion_target": 0.5,
+  "max_dirty_pages": 1000,
+  "io_bandwidth_mbps": 100,
+  "target_recovery_time_sec": 30
+}

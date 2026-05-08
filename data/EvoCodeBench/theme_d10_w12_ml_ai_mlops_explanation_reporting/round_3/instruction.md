@@ -1,0 +1,7 @@
+The specification has been updated to v3 (`/app/docs/spec_v3.md`). The changes from v2 include:
+
+1. **Metric Direction-Aware Regression Detection (conflict with v2)**: The `compare` command's regression detection now distinguishes between "higher-is-better" metrics (accuracy, precision, recall, f1, auc_roc, r_squared, etc.) and "lower-is-better" metrics (mse, rmse, mae, log_loss, smape). Previously, all metrics used the same delta direction for regression checks (`delta < min_absolute_delta`). Now, higher-is-better metrics regress when they decrease, and lower-is-better metrics regress when they increase. The regression config format changes from `min_absolute_delta`/`min_relative_delta` to `max_delta`/`max_relative_delta` (non-negative values representing maximum allowed worsening). Old config field names must still be accepted for backward compatibility. The regression analysis output now includes a "direction" field.
+
+2. **Split Filtering (extension)**: The `evaluate` command now accepts a `--split` flag to filter evaluation to specific splits. Comma-separated split names are supported. Only specified splits appear in the output.
+
+Update the implementation to match the new specification. All existing functionality from v1/v2 must continue to work (with the regression detection direction change applied). Old-format regression configs using `min_absolute_delta`/`min_relative_delta` must still be accepted.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document>
+  <doc_id>doc-0052</doc_id>
+  <doc_type>inventory_manifest</doc_type>
+  <content><item sku="A100" qty="50"><item sku="B200" qty="30">
+  </content>
+  <metadata><warehouse>west-01</warehouse></metadata>
+</document>

@@ -1,0 +1,2536 @@
+#!/bin/bash
+# Round 5 oracle: cumulative through round 5 (adds `rank` stage).
+
+set -euo pipefail
+APP=/app
+
+# ---------- config.go ----------
+cat > "$APP/internal/config/config.go" <<'GO'
+package config
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+)
+
+type Config struct {
+	InputPath  string
+	InputFmt   string
+	InputQuery string
+	Stages     []StageConfig
+	OutputPath string
+	OutputFmt  string
+	OutCols    []string
+	HasOutCols bool
+	ConfigDir  string
+}
+
+type StageConfig struct {
+	Type    string
+	Filter  *FilterConfig
+	Project *ProjectConfig
+	Sort    *SortConfig
+	Limit   *LimitConfig
+	Group   *GroupConfig
+	Join    *JoinConfig
+	Dedup   *DedupConfig
+	Rank    *RankConfig
+}
+
+type DedupConfig struct {
+	By       []string
+	Keep     string // "first" | "last" | "min" | "max" | "unique"
+	On       string // required when keep is min/max; otherwise empty
+	Fallback string // optional; "first" | "last"; only meaningful with keep=min/max
+	When     *FilterConfig // optional; if set, only records matching When participate
+}
+
+type RankConfig struct {
+	PartitionBy []string
+	OrderBy     []RankSortKey
+	Method      string // "dense" | "rank" | "row" | "percent"
+	Into        string
+	Start       int
+	SkipNulls   bool
+	EmitPeers   string
+	ResetOn     string
+	HasBounds   bool
+	BoundsMin   int
+	BoundsMax   int
+}
+
+type RankSortKey struct {
+	Column       string
+	Order        string // asc | desc
+	As           string // string | number
+	NullPosition string // first | last
+}
+
+type FilterConfig struct {
+	Column string
+	Op     string
+	Value  string
+}
+
+type ProjectConfig struct{ Columns []ProjectColumn }
+type ProjectColumn struct{ Name, As string }
+
+type SortConfig struct{ Keys []SortKey }
+type SortKey struct{ Column, Order, As string }
+
+type LimitConfig struct{ Count int }
+
+type GroupConfig struct {
+	By         []string
+	Aggregates []Aggregate
+}
+type Aggregate struct{ As, Op, Column string }
+
+type JoinConfig struct {
+	Kind      string   // inner | left
+	On        []string
+	RightPath string
+	RightFmt  string
+	RightQry  string
+	Select    []string
+	HasSelect bool
+	Prefix    string
+	ConfigDir string
+}
+
+func Load(path string) (*Config, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("read config: %w", err)
+	}
+	root, err := parseYAML(string(data))
+	if err != nil {
+		return nil, fmt.Errorf("config: parse: %w", err)
+	}
+	m, ok := root.(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("config: top-level must be a mapping")
+	}
+	cfg := &Config{ConfigDir: filepath.Dir(path)}
+	inm, err := asMap(m["input"], "input")
+	if err != nil {
+		return nil, err
+	}
+	cfg.InputPath, cfg.InputFmt, cfg.InputQuery, err = parseSourceBlock(cfg.ConfigDir, inm)
+	if err != nil {
+		return nil, err
+	}
+	stRaw, ok := m["stages"]
+	if !ok {
+		return nil, fmt.Errorf("config: missing stages")
+	}
+	stages, ok := stRaw.([]any)
+	if !ok {
+		return nil, fmt.Errorf("config: stages must be a list")
+	}
+	for i, s := range stages {
+		sm, ok := s.(map[string]any)
+		if !ok {
+			return nil, fmt.Errorf("config: stages[%d] must be a mapping", i)
+		}
+		sc, err := parseStage(cfg.ConfigDir, sm)
+		if err != nil {
+			return nil, fmt.Errorf("config: stages[%d]: %w", i, err)
+		}
+		cfg.Stages = append(cfg.Stages, sc)
+	}
+	om, err := asMap(m["output"], "output")
+	if err != nil {
+		return nil, err
+	}
+	opath, _ := om["path"].(string)
+	ofmt, _ := om["format"].(string)
+	if opath == "" || ofmt == "" {
+		return nil, fmt.Errorf("config: output.path and output.format are required")
+	}
+	if ofmt != "jsonl" {
+		return nil, fmt.Errorf("config: unsupported output format: %s", ofmt)
+	}
+	cfg.OutputFmt = ofmt
+	if opath == "-" {
+		cfg.OutputPath = "-"
+	} else {
+		cfg.OutputPath = resolvePath(cfg.ConfigDir, opath)
+	}
+	if cols, ok := om["columns"]; ok {
+		cs, err := toStringList(cols)
+		if err != nil {
+			return nil, fmt.Errorf("config: output.columns: %w", err)
+		}
+		cfg.OutCols = cs
+		cfg.HasOutCols = true
+	}
+	return cfg, nil
+}
+
+func asMap(v any, name string) (map[string]any, error) {
+	if v == nil {
+		return nil, fmt.Errorf("config: missing %s", name)
+	}
+	mm, ok := v.(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("config: %s must be a mapping", name)
+	}
+	return mm, nil
+}
+
+func parseSourceBlock(configDir string, m map[string]any) (string, string, string, error) {
+	ipath, _ := m["path"].(string)
+	ifmt, _ := m["format"].(string)
+	if ipath == "" || ifmt == "" {
+		return "", "", "", fmt.Errorf("config: source: path and format are required")
+	}
+	var q string
+	switch ifmt {
+	case "csv", "ndjson":
+	case "sqlite":
+		q, _ = m["query"].(string)
+		if strings.TrimSpace(q) == "" {
+			return "", "", "", fmt.Errorf("config: source: query is required for sqlite")
+		}
+	default:
+		return "", "", "", fmt.Errorf("config: unsupported format: %s", ifmt)
+	}
+	return resolvePath(configDir, ipath), ifmt, q, nil
+}
+
+func parseStage(configDir string, m map[string]any) (StageConfig, error) {
+	t, _ := m["type"].(string)
+	switch t {
+	case "filter":
+		w, ok := m["where"].(map[string]any)
+		if !ok {
+			return StageConfig{}, fmt.Errorf("filter: missing where")
+		}
+		col, _ := w["column"].(string)
+		op, _ := w["op"].(string)
+		val := ""
+		switch v := w["value"].(type) {
+		case string:
+			val = v
+		default:
+			val = fmt.Sprint(v)
+		}
+		return StageConfig{Type: "filter", Filter: &FilterConfig{Column: col, Op: op, Value: val}}, nil
+	case "project":
+		colsRaw, ok := m["columns"].([]any)
+		if !ok {
+			return StageConfig{}, fmt.Errorf("project: missing columns")
+		}
+		var cols []ProjectColumn
+		seen := map[string]bool{}
+		for _, c := range colsRaw {
+			switch v := c.(type) {
+			case string:
+				if seen[v] {
+					return StageConfig{}, fmt.Errorf("project: rename collision on %q", v)
+				}
+				seen[v] = true
+				cols = append(cols, ProjectColumn{Name: v, As: v})
+			case map[string]any:
+				name, _ := v["name"].(string)
+				as, _ := v["as"].(string)
+				if name == "" || as == "" {
+					return StageConfig{}, fmt.Errorf("project: mapping entry needs name and as")
+				}
+				if seen[as] {
+					return StageConfig{}, fmt.Errorf("project: rename collision on %q", as)
+				}
+				seen[as] = true
+				cols = append(cols, ProjectColumn{Name: name, As: as})
+			default:
+				return StageConfig{}, fmt.Errorf("project: columns entry must be string or mapping")
+			}
+		}
+		return StageConfig{Type: "project", Project: &ProjectConfig{Columns: cols}}, nil
+	case "sort":
+		keysRaw, ok := m["keys"].([]any)
+		if !ok {
+			return StageConfig{}, fmt.Errorf("sort: missing keys")
+		}
+		var keys []SortKey
+		for _, k := range keysRaw {
+			km, ok := k.(map[string]any)
+			if !ok {
+				return StageConfig{}, fmt.Errorf("sort: key must be mapping")
+			}
+			col, _ := km["column"].(string)
+			if col == "" {
+				return StageConfig{}, fmt.Errorf("sort: key column required")
+			}
+			order, _ := km["order"].(string)
+			if order == "" {
+				order = "asc"
+			}
+			if order != "asc" && order != "desc" {
+				return StageConfig{}, fmt.Errorf("sort: key order must be asc or desc")
+			}
+			as, _ := km["as"].(string)
+			if as == "" {
+				as = "string"
+			}
+			if as != "string" && as != "number" {
+				return StageConfig{}, fmt.Errorf("sort: key as must be string or number")
+			}
+			keys = append(keys, SortKey{Column: col, Order: order, As: as})
+		}
+		return StageConfig{Type: "sort", Sort: &SortConfig{Keys: keys}}, nil
+	case "limit":
+		cntRaw, ok := m["count"]
+		if !ok {
+			return StageConfig{}, fmt.Errorf("limit: missing count")
+		}
+		cnt, err := toInt(cntRaw)
+		if err != nil || cnt < 0 {
+			return StageConfig{}, fmt.Errorf("limit: count must be a non-negative integer")
+		}
+		return StageConfig{Type: "limit", Limit: &LimitConfig{Count: cnt}}, nil
+	case "group":
+		byRaw, ok := m["by"]
+		if !ok {
+			return StageConfig{}, fmt.Errorf("group: missing by")
+		}
+		by, err := toStringList(byRaw)
+		if err != nil || len(by) == 0 {
+			return StageConfig{}, fmt.Errorf("group: by must be a non-empty list of column names")
+		}
+		aggsRaw, ok := m["aggregates"].([]any)
+		if !ok || len(aggsRaw) == 0 {
+			return StageConfig{}, fmt.Errorf("group: aggregates must be a non-empty list")
+		}
+		var aggs []Aggregate
+		seen := map[string]bool{}
+		for _, a := range aggsRaw {
+			am, ok := a.(map[string]any)
+			if !ok {
+				return StageConfig{}, fmt.Errorf("group: aggregate must be mapping")
+			}
+			as, _ := am["as"].(string)
+			op, _ := am["op"].(string)
+			col, _ := am["column"].(string)
+			if as == "" {
+				return StageConfig{}, fmt.Errorf("group: aggregate.as is required")
+			}
+			if seen[as] {
+				return StageConfig{}, fmt.Errorf("group: duplicate aggregate as %q", as)
+			}
+			seen[as] = true
+			switch op {
+			case "count":
+			case "sum", "min", "max", "avg":
+				if col == "" {
+					return StageConfig{}, fmt.Errorf("group: %s requires column", op)
+				}
+			default:
+				return StageConfig{}, fmt.Errorf("group: unknown op %q", op)
+			}
+			aggs = append(aggs, Aggregate{As: as, Op: op, Column: col})
+		}
+		return StageConfig{Type: "group", Group: &GroupConfig{By: by, Aggregates: aggs}}, nil
+	case "join":
+		kind, _ := m["kind"].(string)
+		if kind != "inner" && kind != "left" {
+			return StageConfig{}, fmt.Errorf("join: kind must be inner or left")
+		}
+		onRaw, ok := m["on"]
+		if !ok {
+			return StageConfig{}, fmt.Errorf("join: missing on")
+		}
+		on, err := toStringList(onRaw)
+		if err != nil || len(on) == 0 {
+			return StageConfig{}, fmt.Errorf("join: on must be a non-empty list")
+		}
+		rightRaw, ok := m["right"].(map[string]any)
+		if !ok {
+			return StageConfig{}, fmt.Errorf("join: missing right")
+		}
+		inmRaw, ok := rightRaw["input"].(map[string]any)
+		if !ok {
+			return StageConfig{}, fmt.Errorf("join: missing right.input")
+		}
+		rp, rf, rq, err := parseSourceBlock(configDir, inmRaw)
+		if err != nil {
+			return StageConfig{}, err
+		}
+		jc := &JoinConfig{Kind: kind, On: on, RightPath: rp, RightFmt: rf, RightQry: rq, ConfigDir: configDir}
+		if sel, ok := rightRaw["select"]; ok {
+			selList, err := toStringList(sel)
+			if err != nil {
+				return StageConfig{}, fmt.Errorf("join: select: %w", err)
+			}
+			jc.Select = selList
+			jc.HasSelect = true
+		}
+		if px, ok := rightRaw["prefix"].(string); ok {
+			jc.Prefix = px
+		}
+		return StageConfig{Type: "join", Join: jc}, nil
+	case "dedup":
+		byRaw, ok := m["by"]
+		if !ok {
+			return StageConfig{}, fmt.Errorf("dedup: missing by")
+		}
+		by, err := toStringList(byRaw)
+		if err != nil || len(by) == 0 {
+			return StageConfig{}, fmt.Errorf("dedup: by must be a non-empty list")
+		}
+		keep := "first"
+		if kRaw, ok := m["keep"]; ok {
+			ks, sOk := kRaw.(string)
+			if !sOk {
+				return StageConfig{}, fmt.Errorf("dedup: keep must be first, last, min, max, or unique")
+			}
+			if ks != "first" && ks != "last" && ks != "min" && ks != "max" && ks != "unique" {
+				return StageConfig{}, fmt.Errorf("dedup: keep must be first, last, min, max, or unique")
+			}
+			keep = ks
+		}
+		on := ""
+		if oRaw, ok := m["on"]; ok {
+			os, sOk := oRaw.(string)
+			if !sOk || os == "" {
+				return StageConfig{}, fmt.Errorf("dedup: on must be a non-empty column name string")
+			}
+			on = os
+		}
+		fallback := ""
+		if fRaw, ok := m["fallback"]; ok {
+			fs, sOk := fRaw.(string)
+			if !sOk {
+				return StageConfig{}, fmt.Errorf("dedup: fallback must be first or last")
+			}
+			if fs != "first" && fs != "last" {
+				return StageConfig{}, fmt.Errorf("dedup: fallback must be first or last")
+			}
+			fallback = fs
+		}
+		if keep == "min" || keep == "max" {
+			if on == "" {
+				return StageConfig{}, fmt.Errorf("dedup: on is required when keep is %s", keep)
+			}
+			if fallback == "" {
+				fallback = "first"
+			}
+		} else {
+			if on != "" {
+				return StageConfig{}, fmt.Errorf("dedup: on must be absent when keep is %s", keep)
+			}
+			if fallback != "" {
+				return StageConfig{}, fmt.Errorf("dedup: fallback must be absent when keep is %s", keep)
+			}
+		}
+		var when *FilterConfig
+		if wRaw, ok := m["when"]; ok {
+			wm, wOk := wRaw.(map[string]any)
+			if !wOk {
+				return StageConfig{}, fmt.Errorf("dedup: when must be a mapping")
+			}
+			wcol, _ := wm["column"].(string)
+			wop, _ := wm["op"].(string)
+			if wcol == "" || wop == "" {
+				return StageConfig{}, fmt.Errorf("dedup: when must have column and op")
+			}
+			wval := ""
+			if v, exists := wm["value"]; exists {
+				switch vt := v.(type) {
+				case string:
+					wval = vt
+				default:
+					wval = fmt.Sprint(vt)
+				}
+			}
+			switch wop {
+			case "==", "!=", ">", ">=", "<", "<=":
+			default:
+				return StageConfig{}, fmt.Errorf("dedup: when.op %q is not supported", wop)
+			}
+			when = &FilterConfig{Column: wcol, Op: wop, Value: wval}
+		}
+		return StageConfig{Type: "dedup", Dedup: &DedupConfig{By: by, Keep: keep, On: on, Fallback: fallback, When: when}}, nil
+	case "rank":
+		allowed := map[string]bool{"type": true, "partition_by": true, "order_by": true, "method": true, "into": true, "start": true, "skip_nulls": true, "emit_peers": true, "reset_on": true, "bounds": true}
+		for k := range m {
+			if !allowed[k] {
+				return StageConfig{}, fmt.Errorf("rank: unknown field %s", k)
+			}
+		}
+		var partBy []string
+		if pRaw, ok := m["partition_by"]; ok {
+			pb, err := toStringList(pRaw)
+			if err != nil {
+				return StageConfig{}, fmt.Errorf("rank: partition_by must be a list of strings")
+			}
+			partBy = pb
+		}
+		obRaw, ok := m["order_by"]
+		if !ok {
+			return StageConfig{}, fmt.Errorf("rank: order_by is required")
+		}
+		obArr, obOk := obRaw.([]any)
+		if !obOk || len(obArr) == 0 {
+			return StageConfig{}, fmt.Errorf("rank: order_by must be a non-empty list")
+		}
+		var orderBy []RankSortKey
+		for _, ei := range obArr {
+			em, emOk := ei.(map[string]any)
+			if !emOk {
+				return StageConfig{}, fmt.Errorf("rank: order_by entry must be a mapping")
+			}
+			col, _ := em["column"].(string)
+			as, _ := em["as"].(string)
+			ord, _ := em["order"].(string)
+			np, _ := em["null_position"].(string)
+			if col == "" {
+				return StageConfig{}, fmt.Errorf("rank: order_by entry missing column")
+			}
+			if as != "string" && as != "number" {
+				return StageConfig{}, fmt.Errorf("rank: order_by entry as must be string or number")
+			}
+			if ord != "asc" && ord != "desc" {
+				return StageConfig{}, fmt.Errorf("rank: order_by entry order must be asc or desc")
+			}
+			if np != "first" && np != "last" {
+				return StageConfig{}, fmt.Errorf("rank: null_position must be first or last")
+			}
+			orderBy = append(orderBy, RankSortKey{Column: col, As: as, Order: ord, NullPosition: np})
+		}
+		method := "dense"
+		if mRaw, ok := m["method"]; ok {
+			ms, sOk := mRaw.(string)
+			if !sOk || (ms != "dense" && ms != "rank" && ms != "row" && ms != "percent") {
+				return StageConfig{}, fmt.Errorf("rank: method must be dense, rank, row, or percent")
+			}
+			method = ms
+		}
+		intoRaw, iok := m["into"]
+		if !iok {
+			return StageConfig{}, fmt.Errorf("rank: into is required")
+		}
+		into, intoOk := intoRaw.(string)
+		if !intoOk || into == "" {
+			return StageConfig{}, fmt.Errorf("rank: into must be a non-empty string")
+		}
+		start := 1
+		startSpecified := false
+		if sRaw, ok := m["start"]; ok {
+			startSpecified = true
+			var ss string
+			switch v := sRaw.(type) {
+			case string:
+				ss = v
+			case int64:
+				if v < 0 {
+					return StageConfig{}, fmt.Errorf("rank: start must be a non-negative integer literal")
+				}
+				ss = strconv.FormatInt(v, 10)
+			default:
+				return StageConfig{}, fmt.Errorf("rank: start must be a non-negative integer literal")
+			}
+			if len(ss) == 0 {
+				return StageConfig{}, fmt.Errorf("rank: start must be a non-negative integer literal")
+			}
+			for _, c := range ss {
+				if c < '0' || c > '9' {
+					return StageConfig{}, fmt.Errorf("rank: start must be a non-negative integer literal")
+				}
+			}
+			if len(ss) > 1 && ss[0] == '0' {
+				return StageConfig{}, fmt.Errorf("rank: start must be a non-negative integer literal")
+			}
+			iv := 0
+			for _, c := range ss {
+				iv = iv*10 + int(c-'0')
+			}
+			start = iv
+		}
+		if method == "percent" && startSpecified {
+			return StageConfig{}, fmt.Errorf("rank: percent does not accept start")
+		}
+		skipNulls := false
+		if snRaw, ok := m["skip_nulls"]; ok {
+			switch v := snRaw.(type) {
+			case bool:
+				skipNulls = v
+			case string:
+				if v != "true" && v != "false" {
+					return StageConfig{}, fmt.Errorf("rank: skip_nulls must be true or false")
+				}
+				skipNulls = v == "true"
+			default:
+				return StageConfig{}, fmt.Errorf("rank: skip_nulls must be true or false")
+			}
+		}
+		emitPeers := ""
+		if epRaw, ok := m["emit_peers"]; ok {
+			eps, epOk := epRaw.(string)
+			if !epOk || eps == "" {
+				return StageConfig{}, fmt.Errorf("rank: emit_peers must be a non-empty string")
+			}
+			if eps == into {
+				return StageConfig{}, fmt.Errorf("rank: emit_peers must differ from into")
+			}
+			emitPeers = eps
+		}
+		resetOn := ""
+		if roRaw, ok := m["reset_on"]; ok {
+			ros, roOk := roRaw.(string)
+			if !roOk || ros == "" {
+				return StageConfig{}, fmt.Errorf("rank: reset_on must be a non-empty string")
+			}
+			if method == "percent" {
+				return StageConfig{}, fmt.Errorf("rank: reset_on not allowed with percent")
+			}
+			if ros == into {
+				return StageConfig{}, fmt.Errorf("rank: reset_on must differ from into")
+			}
+			if emitPeers != "" && ros == emitPeers {
+				return StageConfig{}, fmt.Errorf("rank: reset_on must differ from emit_peers")
+			}
+			resetOn = ros
+		}
+		hasBounds := false
+		boundsMin := 0
+		boundsMax := 0
+		if bRaw, ok := m["bounds"]; ok {
+			if method == "percent" {
+				return StageConfig{}, fmt.Errorf("rank: bounds not allowed with percent")
+			}
+			bm, bmOk := bRaw.(map[string]any)
+			if !bmOk {
+				return StageConfig{}, fmt.Errorf("rank: bounds must be a mapping with min and max")
+			}
+			parseBoundInt := func(key string) (int, error) {
+				v, present := bm[key]
+				if !present {
+					return 0, fmt.Errorf("rank: bounds missing %s", key)
+				}
+				var ss string
+				switch vv := v.(type) {
+				case string:
+					ss = vv
+				case int64:
+					if vv < 0 {
+						return 0, fmt.Errorf("rank: bounds %s must be a non-negative integer literal", key)
+					}
+					ss = strconv.FormatInt(vv, 10)
+				default:
+					return 0, fmt.Errorf("rank: bounds %s must be a non-negative integer literal", key)
+				}
+				if len(ss) == 0 {
+					return 0, fmt.Errorf("rank: bounds %s must be a non-negative integer literal", key)
+				}
+				for _, c := range ss {
+					if c < '0' || c > '9' {
+						return 0, fmt.Errorf("rank: bounds %s must be a non-negative integer literal", key)
+					}
+				}
+				if len(ss) > 1 && ss[0] == '0' {
+					return 0, fmt.Errorf("rank: bounds %s must be a non-negative integer literal", key)
+				}
+				iv := 0
+				for _, c := range ss {
+					iv = iv*10 + int(c-'0')
+				}
+				return iv, nil
+			}
+			var berr error
+			boundsMin, berr = parseBoundInt("min")
+			if berr != nil {
+				return StageConfig{}, berr
+			}
+			boundsMax, berr = parseBoundInt("max")
+			if berr != nil {
+				return StageConfig{}, berr
+			}
+			if boundsMax < boundsMin {
+				return StageConfig{}, fmt.Errorf("rank: bounds max (%d) must be >= min (%d)", boundsMax, boundsMin)
+			}
+			hasBounds = true
+		}
+		return StageConfig{Type: "rank", Rank: &RankConfig{PartitionBy: partBy, OrderBy: orderBy, Method: method, Into: into, Start: start, SkipNulls: skipNulls, EmitPeers: emitPeers, ResetOn: resetOn, HasBounds: hasBounds, BoundsMin: boundsMin, BoundsMax: boundsMax}}, nil
+	default:
+		return StageConfig{}, fmt.Errorf("unknown stage type: %s", t)
+	}
+}
+
+func toStringList(v any) ([]string, error) {
+	arr, ok := v.([]any)
+	if !ok {
+		return nil, fmt.Errorf("expected list")
+	}
+	var out []string
+	for _, e := range arr {
+		s, ok := e.(string)
+		if !ok {
+			return nil, fmt.Errorf("expected string in list")
+		}
+		out = append(out, s)
+	}
+	return out, nil
+}
+
+func toInt(v any) (int, error) {
+	switch x := v.(type) {
+	case int:
+		return x, nil
+	case int64:
+		return int(x), nil
+	case float64:
+		if x != float64(int(x)) {
+			return 0, fmt.Errorf("not integer")
+		}
+		return int(x), nil
+	case string:
+		var n int
+		if _, err := fmt.Sscanf(x, "%d", &n); err != nil {
+			return 0, err
+		}
+		return n, nil
+	}
+	return 0, fmt.Errorf("not integer")
+}
+
+func resolvePath(dir, p string) string {
+	if filepath.IsAbs(p) {
+		return p
+	}
+	return filepath.Join(dir, p)
+}
+GO
+
+# ---------- yaml.go (from round 2, unchanged) ----------
+cat > "$APP/internal/config/yaml.go" <<'GO'
+package config
+
+import (
+	"fmt"
+	"strconv"
+	"strings"
+)
+
+type line struct {
+	indent int
+	text   string
+}
+
+func parseYAML(src string) (any, error) {
+	raw := strings.Split(src, "\n")
+	var lines []line
+	for _, r := range raw {
+		stripped := stripComment(r)
+		trimmed := strings.TrimRight(stripped, " \t\r")
+		if strings.TrimSpace(trimmed) == "" {
+			continue
+		}
+		indent := 0
+		for indent < len(trimmed) && trimmed[indent] == ' ' {
+			indent++
+		}
+		lines = append(lines, line{indent: indent, text: trimmed[indent:]})
+	}
+	if len(lines) == 0 {
+		return map[string]any{}, nil
+	}
+	v, _, err := parseNode(lines, 0, 0)
+	return v, err
+}
+
+func stripComment(s string) string {
+	in := false
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if c == '"' {
+			in = !in
+		}
+		if c == '#' && !in {
+			return s[:i]
+		}
+	}
+	return s
+}
+
+func parseNode(lines []line, idx int, indent int) (any, int, error) {
+	if idx >= len(lines) {
+		return nil, idx, nil
+	}
+	if strings.HasPrefix(lines[idx].text, "- ") || lines[idx].text == "-" {
+		return parseSeq(lines, idx, indent)
+	}
+	return parseMap(lines, idx, indent)
+}
+
+func parseMap(lines []line, idx int, indent int) (map[string]any, int, error) {
+	out := map[string]any{}
+	for idx < len(lines) {
+		l := lines[idx]
+		if l.indent < indent {
+			return out, idx, nil
+		}
+		if l.indent > indent {
+			return nil, idx, fmt.Errorf("unexpected indent at line %q", l.text)
+		}
+		if strings.HasPrefix(l.text, "- ") || l.text == "-" {
+			return out, idx, nil
+		}
+		key, rest, err := splitKey(l.text)
+		if err != nil {
+			return nil, idx, err
+		}
+		idx++
+		if rest == "" {
+			if idx < len(lines) && lines[idx].indent > indent {
+				child, newIdx, err := parseNode(lines, idx, lines[idx].indent)
+				if err != nil {
+					return nil, idx, err
+				}
+				out[key] = child
+				idx = newIdx
+			} else {
+				out[key] = nil
+			}
+		} else {
+			v, err := parseInlineValue(rest)
+			if err != nil {
+				return nil, idx, err
+			}
+			out[key] = v
+		}
+	}
+	return out, idx, nil
+}
+
+func parseSeq(lines []line, idx int, indent int) ([]any, int, error) {
+	var out []any
+	for idx < len(lines) {
+		l := lines[idx]
+		if l.indent < indent {
+			return out, idx, nil
+		}
+		if l.indent > indent {
+			return nil, idx, fmt.Errorf("unexpected indent at %q", l.text)
+		}
+		if !strings.HasPrefix(l.text, "- ") && l.text != "-" {
+			return out, idx, nil
+		}
+		rest := ""
+		if l.text != "-" {
+			rest = strings.TrimSpace(l.text[2:])
+		}
+		idx++
+		if rest == "" {
+			if idx < len(lines) && lines[idx].indent > indent {
+				child, newIdx, err := parseNode(lines, idx, lines[idx].indent)
+				if err != nil {
+					return nil, idx, err
+				}
+				out = append(out, child)
+				idx = newIdx
+			} else {
+				out = append(out, nil)
+			}
+		} else if strings.Contains(rest, ":") && !strings.HasPrefix(rest, "\"") && !strings.HasPrefix(rest, "'") {
+			key, val, err := splitKey(rest)
+			if err != nil {
+				return nil, idx, err
+			}
+			m := map[string]any{}
+			if val != "" {
+				v, err := parseInlineValue(val)
+				if err != nil {
+					return nil, idx, err
+				}
+				m[key] = v
+			} else {
+				if idx < len(lines) && lines[idx].indent > indent {
+					child, newIdx, err := parseNode(lines, idx, lines[idx].indent)
+					if err != nil {
+						return nil, idx, err
+					}
+					m[key] = child
+					idx = newIdx
+				}
+			}
+			for idx < len(lines) && lines[idx].indent > indent && !strings.HasPrefix(lines[idx].text, "- ") {
+				k2, r2, err := splitKey(lines[idx].text)
+				if err != nil {
+					return nil, idx, err
+				}
+				if r2 == "" {
+					idx++
+					if idx < len(lines) && lines[idx].indent > indent+2 {
+						child, newIdx, err := parseNode(lines, idx, lines[idx].indent)
+						if err != nil {
+							return nil, idx, err
+						}
+						m[k2] = child
+						idx = newIdx
+					} else {
+						m[k2] = nil
+					}
+				} else {
+					v, err := parseInlineValue(r2)
+					if err != nil {
+						return nil, idx, err
+					}
+					m[k2] = v
+					idx++
+				}
+			}
+			out = append(out, m)
+		} else {
+			v, err := parseInlineValue(rest)
+			if err != nil {
+				return nil, idx, err
+			}
+			out = append(out, v)
+		}
+	}
+	return out, idx, nil
+}
+
+func splitKey(s string) (string, string, error) {
+	q := byte(0)
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if q == 0 && (c == '"' || c == '\'') {
+			q = c
+			continue
+		}
+		if q != 0 {
+			if c == q {
+				q = 0
+			}
+			continue
+		}
+		if c == ':' {
+			key := strings.TrimSpace(s[:i])
+			rest := strings.TrimSpace(s[i+1:])
+			key = unquote(key)
+			return key, rest, nil
+		}
+	}
+	return "", "", fmt.Errorf("missing ':' in %q", s)
+}
+
+func parseInlineValue(s string) (any, error) {
+	s = strings.TrimSpace(s)
+	if s == "" {
+		return nil, nil
+	}
+	if s == "[]" {
+		return []any{}, nil
+	}
+	if s == "{}" {
+		return map[string]any{}, nil
+	}
+	if strings.HasPrefix(s, "[") && strings.HasSuffix(s, "]") {
+		inner := strings.TrimSpace(s[1 : len(s)-1])
+		if inner == "" {
+			return []any{}, nil
+		}
+		parts := splitFlow(inner)
+		var arr []any
+		for _, p := range parts {
+			v, err := parseInlineValue(strings.TrimSpace(p))
+			if err != nil {
+				return nil, err
+			}
+			arr = append(arr, v)
+		}
+		return arr, nil
+	}
+	return parseScalar(s), nil
+}
+
+func splitFlow(s string) []string {
+	var parts []string
+	var cur strings.Builder
+	depth := 0
+	q := byte(0)
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if q == 0 && (c == '"' || c == '\'') {
+			q = c
+			cur.WriteByte(c)
+			continue
+		}
+		if q != 0 {
+			cur.WriteByte(c)
+			if c == q {
+				q = 0
+			}
+			continue
+		}
+		if c == '[' || c == '{' {
+			depth++
+		}
+		if c == ']' || c == '}' {
+			depth--
+		}
+		if c == ',' && depth == 0 {
+			parts = append(parts, cur.String())
+			cur.Reset()
+			continue
+		}
+		cur.WriteByte(c)
+	}
+	if cur.Len() > 0 {
+		parts = append(parts, cur.String())
+	}
+	return parts
+}
+
+func parseScalar(s string) any {
+	if len(s) >= 2 && ((s[0] == '"' && s[len(s)-1] == '"') || (s[0] == '\'' && s[len(s)-1] == '\'')) {
+		return unquote(s)
+	}
+	if s == "true" {
+		return true
+	}
+	if s == "false" {
+		return false
+	}
+	if s == "null" || s == "~" {
+		return nil
+	}
+	if i, err := strconv.ParseInt(s, 10, 64); err == nil {
+		return i
+	}
+	if f, err := strconv.ParseFloat(s, 64); err == nil {
+		return f
+	}
+	return s
+}
+
+func unquote(s string) string {
+	if len(s) >= 2 && s[0] == '"' && s[len(s)-1] == '"' {
+		inner := s[1 : len(s)-1]
+		inner = strings.ReplaceAll(inner, "\\\"", "\"")
+		inner = strings.ReplaceAll(inner, "\\\\", "\\")
+		inner = strings.ReplaceAll(inner, "\\n", "\n")
+		inner = strings.ReplaceAll(inner, "\\t", "\t")
+		return inner
+	}
+	if len(s) >= 2 && s[0] == '\'' && s[len(s)-1] == '\'' {
+		return s[1 : len(s)-1]
+	}
+	return s
+}
+GO
+
+# ---------- source.go (unchanged from round 2) ----------
+cat > "$APP/internal/source/source.go" <<'GO'
+package source
+
+import (
+	"bufio"
+	"encoding/csv"
+	"encoding/json"
+	"fmt"
+	"os"
+	"os/exec"
+	"strconv"
+	"strings"
+)
+
+type Record struct {
+	Cols []string
+	Data map[string]string
+}
+
+func Read(format, path, query string) ([]Record, error) {
+	switch format {
+	case "csv":
+		return readCSV(path)
+	case "ndjson":
+		return readNDJSON(path)
+	case "sqlite":
+		return readSQLite(path, query)
+	}
+	return nil, fmt.Errorf("unsupported format: %s", format)
+}
+
+func readCSV(path string) ([]Record, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("input: %w", err)
+	}
+	defer f.Close()
+	r := csv.NewReader(f)
+	r.FieldsPerRecord = -1
+	rows, err := r.ReadAll()
+	if err != nil {
+		return nil, fmt.Errorf("input: csv: %w", err)
+	}
+	if len(rows) == 0 {
+		return nil, nil
+	}
+	hdr := rows[0]
+	var out []Record
+	for i, row := range rows[1:] {
+		if len(row) != len(hdr) {
+			return nil, fmt.Errorf("input: csv: row %d has %d fields, want %d", i+2, len(row), len(hdr))
+		}
+		m := map[string]string{}
+		for j, c := range hdr {
+			m[c] = row[j]
+		}
+		cols := append([]string(nil), hdr...)
+		out = append(out, Record{Cols: cols, Data: m})
+	}
+	return out, nil
+}
+
+func readNDJSON(path string) ([]Record, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("input: %w", err)
+	}
+	defer f.Close()
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 0, 65536), 10*1024*1024)
+	var out []Record
+	for sc.Scan() {
+		ln := strings.TrimSpace(sc.Text())
+		if ln == "" {
+			continue
+		}
+		cols, data, err := decodeJSONObject(ln)
+		if err != nil {
+			return nil, fmt.Errorf("input: ndjson: %w", err)
+		}
+		out = append(out, Record{Cols: cols, Data: data})
+	}
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("input: ndjson: %w", err)
+	}
+	return out, nil
+}
+
+func decodeJSONObject(s string) ([]string, map[string]string, error) {
+	dec := json.NewDecoder(strings.NewReader(s))
+	dec.UseNumber()
+	t, err := dec.Token()
+	if err != nil {
+		return nil, nil, err
+	}
+	if d, ok := t.(json.Delim); !ok || d != '{' {
+		return nil, nil, fmt.Errorf("expected object")
+	}
+	var cols []string
+	data := map[string]string{}
+	for dec.More() {
+		kt, err := dec.Token()
+		if err != nil {
+			return nil, nil, err
+		}
+		key, ok := kt.(string)
+		if !ok {
+			return nil, nil, fmt.Errorf("expected string key")
+		}
+		vt, err := dec.Token()
+		if err != nil {
+			return nil, nil, err
+		}
+		sv, ok := vt.(string)
+		if !ok {
+			return nil, nil, fmt.Errorf("value for key %q must be a string", key)
+		}
+		cols = append(cols, key)
+		data[key] = sv
+	}
+	if _, err := dec.Token(); err != nil {
+		return nil, nil, err
+	}
+	return cols, data, nil
+}
+
+func readSQLite(path, query string) ([]Record, error) {
+	if _, err := os.Stat(path); err != nil {
+		return nil, fmt.Errorf("input: sqlite: %w", err)
+	}
+	cmdCols := exec.Command("/usr/bin/sqlite3", "-cmd", ".headers on", "-cmd", ".mode tabs", path, query+";")
+	var headOut, headErr strings.Builder
+	cmdCols.Stdout = &headOut
+	cmdCols.Stderr = &headErr
+	if err := cmdCols.Run(); err != nil {
+		msg := strings.TrimSpace(headErr.String())
+		if msg == "" {
+			msg = err.Error()
+		}
+		return nil, fmt.Errorf("input: sqlite: %s", msg)
+	}
+	text := headOut.String()
+	if text == "" {
+		return nil, nil
+	}
+	lines := splitLines(text)
+	if len(lines) == 0 {
+		return nil, nil
+	}
+	hdr := strings.Split(lines[0], "\t")
+	cmdJSON := exec.Command("/usr/bin/sqlite3", "-cmd", ".mode json", path, query+";")
+	var jsonOut, jsonErr strings.Builder
+	cmdJSON.Stdout = &jsonOut
+	cmdJSON.Stderr = &jsonErr
+	if err := cmdJSON.Run(); err != nil {
+		msg := strings.TrimSpace(jsonErr.String())
+		if msg == "" {
+			msg = err.Error()
+		}
+		return nil, fmt.Errorf("input: sqlite: %s", msg)
+	}
+	raw := strings.TrimSpace(jsonOut.String())
+	if raw == "" {
+		return nil, nil
+	}
+	var arr []map[string]json.RawMessage
+	if err := json.Unmarshal([]byte(raw), &arr); err != nil {
+		return nil, fmt.Errorf("input: sqlite: decode: %w", err)
+	}
+	var out []Record
+	for i, row := range arr {
+		cols := append([]string(nil), hdr...)
+		data := map[string]string{}
+		for _, c := range cols {
+			rv, ok := row[c]
+			if !ok {
+				data[c] = ""
+				continue
+			}
+			s, err := renderSQLiteValue(rv)
+			if err != nil {
+				return nil, fmt.Errorf("input: sqlite: row %d col %q: %v", i+1, c, err)
+			}
+			data[c] = s
+		}
+		out = append(out, Record{Cols: cols, Data: data})
+	}
+	return out, nil
+}
+
+func renderSQLiteValue(raw json.RawMessage) (string, error) {
+	s := string(raw)
+	if s == "null" {
+		return "", nil
+	}
+	if len(s) > 0 && s[0] == '"' {
+		var t string
+		if err := json.Unmarshal(raw, &t); err != nil {
+			return "", err
+		}
+		return t, nil
+	}
+	if len(s) > 0 && (s[0] == '-' || (s[0] >= '0' && s[0] <= '9')) {
+		if !strings.ContainsAny(s, ".eE") {
+			n, err := strconv.ParseInt(s, 10, 64)
+			if err != nil {
+				return "", err
+			}
+			return strconv.FormatInt(n, 10), nil
+		}
+		f, err := strconv.ParseFloat(s, 64)
+		if err != nil {
+			return "", err
+		}
+		if f == float64(int64(f)) && !strings.Contains(s, "e") && !strings.Contains(s, "E") {
+			return strconv.FormatInt(int64(f), 10), nil
+		}
+		return strconv.FormatFloat(f, 'g', -1, 64), nil
+	}
+	return "", fmt.Errorf("unsupported value %s", s)
+}
+
+func splitLines(s string) []string {
+	var out []string
+	start := 0
+	for i := 0; i < len(s); i++ {
+		if s[i] == '\n' {
+			line := s[start:i]
+			line = strings.TrimRight(line, "\r")
+			out = append(out, line)
+			start = i + 1
+		}
+	}
+	if start < len(s) {
+		line := strings.TrimRight(s[start:], "\r")
+		out = append(out, line)
+	}
+	for len(out) > 0 && out[len(out)-1] == "" {
+		out = out[:len(out)-1]
+	}
+	return out
+}
+GO
+
+# ---------- stages.go ----------
+cat > "$APP/internal/stages/stages.go" <<'GO'
+package stages
+
+import (
+	"fmt"
+	"math"
+	"sort"
+	"strconv"
+	"strings"
+
+	"example.com/flowctl/internal/config"
+	"example.com/flowctl/internal/source"
+)
+
+type Counters struct {
+	DroppedNonNumeric int
+	DroppedMissing    int
+}
+
+type Context struct {
+	Strict      bool
+	Counters    Counters
+	missingSeen map[string]bool
+}
+
+func NewContext(strict bool) *Context {
+	return &Context{Strict: strict, missingSeen: map[string]bool{}}
+}
+
+type indexedRecord struct {
+	Rec   source.Record
+	Input int
+}
+
+func Apply(ctx *Context, stages []config.StageConfig, recs []source.Record) ([]source.Record, error) {
+	idx := make([]indexedRecord, len(recs))
+	for i, r := range recs {
+		idx[i] = indexedRecord{Rec: r, Input: i + 1}
+	}
+	var err error
+	for _, s := range stages {
+		switch s.Type {
+		case "filter":
+			idx, err = applyFilter(ctx, s.Filter, idx)
+		case "project":
+			idx, err = applyProject(s.Project, idx)
+		case "sort":
+			idx, err = applySort(s.Sort, idx)
+		case "limit":
+			idx, err = applyLimit(s.Limit, idx)
+		case "group":
+			idx, err = applyGroup(s.Group, idx)
+		case "join":
+			idx, err = applyJoin(s.Join, idx)
+		case "dedup":
+			idx, err = applyDedup(s.Dedup, idx)
+		case "rank":
+			idx, err = applyRank(s.Rank, idx)
+		default:
+			err = fmt.Errorf("stages: unknown type %s", s.Type)
+		}
+		if err != nil {
+			return nil, err
+		}
+	}
+	out := make([]source.Record, len(idx))
+	for i, r := range idx {
+		out[i] = r.Rec
+	}
+	return out, nil
+}
+
+func applyFilter(ctx *Context, fc *config.FilterConfig, in []indexedRecord) ([]indexedRecord, error) {
+	var out []indexedRecord
+	for _, ir := range in {
+		v, ok := ir.Rec.Data[fc.Column]
+		if !ok {
+			ctx.Counters.DroppedMissing++
+			if !ctx.missingSeen[fc.Column] {
+				ctx.missingSeen[fc.Column] = true
+				fmt.Fprintf(stderrWriter, "flowctl: filter: missing column %s\n", fc.Column)
+				if ctx.Strict {
+					return nil, fmt.Errorf("strict: missing column %s", fc.Column)
+				}
+			} else if ctx.Strict {
+				return nil, fmt.Errorf("strict: missing column %s", fc.Column)
+			}
+			continue
+		}
+		keep, nonNumeric, err := evalFilter(fc, v)
+		if err != nil {
+			return nil, err
+		}
+		if nonNumeric {
+			ctx.Counters.DroppedNonNumeric++
+			fmt.Fprintf(stderrWriter, "flowctl: filter: drop non-numeric row %d\n", ir.Input)
+			if ctx.Strict {
+				return nil, fmt.Errorf("strict: non-numeric row %d", ir.Input)
+			}
+			continue
+		}
+		if keep {
+			out = append(out, ir)
+		}
+	}
+	return out, nil
+}
+
+func evalFilter(fc *config.FilterConfig, v string) (bool, bool, error) {
+	switch fc.Op {
+	case "==":
+		return v == fc.Value, false, nil
+	case "!=":
+		return v != fc.Value, false, nil
+	case "<", "<=", ">", ">=":
+		a, errA := parseFiniteFloat(v)
+		b, errB := parseFiniteFloat(fc.Value)
+		if errA != nil || errB != nil {
+			return false, true, nil
+		}
+		switch fc.Op {
+		case "<":
+			return a < b, false, nil
+		case "<=":
+			return a <= b, false, nil
+		case ">":
+			return a > b, false, nil
+		case ">=":
+			return a >= b, false, nil
+		}
+	}
+	return false, false, fmt.Errorf("unknown op: %s", fc.Op)
+}
+
+func parseFiniteFloat(s string) (float64, error) {
+	if s == "" {
+		return 0, fmt.Errorf("empty")
+	}
+	ls := strings.ToLower(s)
+	if ls == "nan" || ls == "inf" || ls == "+inf" || ls == "-inf" || ls == "infinity" || ls == "+infinity" || ls == "-infinity" {
+		return 0, fmt.Errorf("non-finite")
+	}
+	f, err := strconv.ParseFloat(s, 64)
+	if err != nil {
+		return 0, err
+	}
+	if math.IsNaN(f) || math.IsInf(f, 0) {
+		return 0, fmt.Errorf("non-finite")
+	}
+	return f, nil
+}
+
+func applyProject(pc *config.ProjectConfig, in []indexedRecord) ([]indexedRecord, error) {
+	out := make([]indexedRecord, len(in))
+	for i, ir := range in {
+		newCols := make([]string, 0, len(pc.Columns))
+		newData := make(map[string]string, len(pc.Columns))
+		for _, col := range pc.Columns {
+			v := ir.Rec.Data[col.Name]
+			newCols = append(newCols, col.As)
+			newData[col.As] = v
+		}
+		out[i] = indexedRecord{Rec: source.Record{Cols: newCols, Data: newData}, Input: ir.Input}
+	}
+	return out, nil
+}
+
+func applySort(sc *config.SortConfig, in []indexedRecord) ([]indexedRecord, error) {
+	type sortable struct {
+		ir  indexedRecord
+		idx int
+	}
+	items := make([]sortable, len(in))
+	for i, ir := range in {
+		items[i] = sortable{ir: ir, idx: i}
+	}
+	// Round-4 correction: for number keys, missing or empty values are a
+	// sentinel "less than all finite numbers", not a hard error. Non-numeric
+	// but present/non-empty values are still a hard error.
+	for _, k := range sc.Keys {
+		if k.As == "number" {
+			for _, it := range items {
+				v, ok := it.ir.Rec.Data[k.Column]
+				if !ok || v == "" {
+					continue
+				}
+				if _, err := parseFiniteFloat(v); err != nil {
+					return nil, fmt.Errorf("sort: non-numeric value for column %s: %q", k.Column, v)
+				}
+			}
+		}
+	}
+	sort.SliceStable(items, func(i, j int) bool {
+		for _, k := range sc.Keys {
+			vi, iOk := items[i].ir.Rec.Data[k.Column]
+			vj, jOk := items[j].ir.Rec.Data[k.Column]
+			var cmp int
+			if k.As == "number" {
+				iMissing := !iOk || vi == ""
+				jMissing := !jOk || vj == ""
+				switch {
+				case iMissing && jMissing:
+					cmp = 0
+				case iMissing && !jMissing:
+					cmp = -1 // missing < finite in asc
+				case !iMissing && jMissing:
+					cmp = 1
+				default:
+					fi, _ := parseFiniteFloat(vi)
+					fj, _ := parseFiniteFloat(vj)
+					if fi < fj {
+						cmp = -1
+					} else if fi > fj {
+						cmp = 1
+					}
+				}
+			} else {
+				if vi < vj {
+					cmp = -1
+				} else if vi > vj {
+					cmp = 1
+				}
+			}
+			if cmp == 0 {
+				continue
+			}
+			if k.Order == "desc" {
+				cmp = -cmp
+			}
+			return cmp < 0
+		}
+		return items[i].idx < items[j].idx
+	})
+	out := make([]indexedRecord, len(items))
+	for i, it := range items {
+		out[i] = it.ir
+	}
+	return out, nil
+}
+
+func applyLimit(lc *config.LimitConfig, in []indexedRecord) ([]indexedRecord, error) {
+	n := lc.Count
+	if n > len(in) {
+		n = len(in)
+	}
+	return in[:n], nil
+}
+
+func applyGroup(gc *config.GroupConfig, in []indexedRecord) ([]indexedRecord, error) {
+	type groupState struct {
+		keyVals []string
+		count   int64
+		sums    map[string]float64
+		mins    map[string]float64
+		maxs    map[string]float64
+		order   int
+	}
+	groups := map[string]*groupState{}
+	var order []string
+	for _, ir := range in {
+		keyParts := make([]string, len(gc.By))
+		for i, c := range gc.By {
+			v, ok := ir.Rec.Data[c]
+			if !ok {
+				return nil, fmt.Errorf("group: missing by column %s at row %d", c, ir.Input)
+			}
+			keyParts[i] = v
+		}
+		key := strings.Join(keyParts, "\x00")
+		g, exists := groups[key]
+		if !exists {
+			g = &groupState{keyVals: keyParts, sums: map[string]float64{}, mins: map[string]float64{}, maxs: map[string]float64{}, order: len(order)}
+			groups[key] = g
+			order = append(order, key)
+		}
+		g.count++
+		for _, a := range gc.Aggregates {
+			if a.Op == "count" {
+				continue
+			}
+			raw, ok := ir.Rec.Data[a.Column]
+			if !ok {
+				return nil, fmt.Errorf("group: non-numeric value in column %s at row %d", a.Column, ir.Input)
+			}
+			f, err := parseFiniteFloat(raw)
+			if err != nil {
+				return nil, fmt.Errorf("group: non-numeric value in column %s at row %d", a.Column, ir.Input)
+			}
+			switch a.Op {
+			case "sum", "avg":
+				g.sums[a.As] += f
+			case "min":
+				if _, seen := g.mins[a.As]; !seen || f < g.mins[a.As] {
+					g.mins[a.As] = f
+				}
+			case "max":
+				if _, seen := g.maxs[a.As]; !seen || f > g.maxs[a.As] {
+					g.maxs[a.As] = f
+				}
+			}
+		}
+	}
+	out := make([]indexedRecord, 0, len(order))
+	for i, k := range order {
+		g := groups[k]
+		cols := make([]string, 0, len(gc.By)+len(gc.Aggregates))
+		data := make(map[string]string, len(gc.By)+len(gc.Aggregates))
+		for j, c := range gc.By {
+			cols = append(cols, c)
+			data[c] = g.keyVals[j]
+		}
+		for _, a := range gc.Aggregates {
+			cols = append(cols, a.As)
+			switch a.Op {
+			case "count":
+				data[a.As] = strconv.FormatInt(g.count, 10)
+			case "sum":
+				data[a.As] = renderNumber(g.sums[a.As])
+			case "avg":
+				data[a.As] = renderNumber(g.sums[a.As] / float64(g.count))
+			case "min":
+				data[a.As] = renderNumber(g.mins[a.As])
+			case "max":
+				data[a.As] = renderNumber(g.maxs[a.As])
+			}
+		}
+		out = append(out, indexedRecord{Rec: source.Record{Cols: cols, Data: data}, Input: -1 - i})
+	}
+	return out, nil
+}
+
+func renderNumber(f float64) string {
+	if f == float64(int64(f)) {
+		return strconv.FormatInt(int64(f), 10)
+	}
+	return strconv.FormatFloat(f, 'g', -1, 64)
+}
+
+func applyJoin(jc *config.JoinConfig, in []indexedRecord) ([]indexedRecord, error) {
+	// Load right source.
+	rightRecs, err := source.Read(jc.RightFmt, jc.RightPath, jc.RightQry)
+	if err != nil {
+		return nil, err
+	}
+	// Optional select: compute right columns as appearing post-select.
+	rightRender := func(r source.Record) ([]string, map[string]string, error) {
+		if !jc.HasSelect {
+			cols := append([]string(nil), r.Cols...)
+			data := make(map[string]string, len(r.Cols))
+			for _, c := range r.Cols {
+				data[c] = r.Data[c]
+			}
+			return cols, data, nil
+		}
+		cols := append([]string(nil), jc.Select...)
+		data := map[string]string{}
+		for _, c := range cols {
+			if v, ok := r.Data[c]; ok {
+				data[c] = v
+			} else {
+				data[c] = ""
+			}
+		}
+		return cols, data, nil
+	}
+	// Validate right records have `on` columns, and build key index preserving order.
+	onSet := map[string]bool{}
+	for _, k := range jc.On {
+		onSet[k] = true
+	}
+	type rightIdx struct {
+		cols []string
+		data map[string]string
+	}
+	var rightList []rightIdx
+	keyMap := map[string][]int{}
+	for ri, r := range rightRecs {
+		for _, k := range jc.On {
+			if _, ok := r.Data[k]; !ok {
+				return nil, fmt.Errorf("join: right record %d missing on column %s", ri+1, k)
+			}
+		}
+		cols, data, err := rightRender(r)
+		if err != nil {
+			return nil, err
+		}
+		keyParts := make([]string, len(jc.On))
+		hasEmpty := false
+		for i, k := range jc.On {
+			v := r.Data[k]
+			keyParts[i] = v
+			if v == "" {
+				hasEmpty = true
+			}
+		}
+		rightList = append(rightList, rightIdx{cols: cols, data: data})
+		if hasEmpty {
+			// Right rows with any empty on-column value are excluded from the index.
+			continue
+		}
+		key := strings.Join(keyParts, "\x00")
+		keyMap[key] = append(keyMap[key], len(rightList)-1)
+	}
+	// Resolve right-side schema (fixed for the whole stage).
+	var rightSchema []string
+	if jc.HasSelect {
+		rightSchema = append([]string(nil), jc.Select...)
+	} else if len(rightList) > 0 {
+		rightSchema = append([]string(nil), rightList[0].cols...)
+	}
+	// Non-on right schema columns, in fixed order.
+	var nonOnCols []string
+	for _, c := range rightSchema {
+		if !onSet[c] {
+			nonOnCols = append(nonOnCols, c)
+		}
+	}
+	// Collision detection vs left schema (use the first left record's cols if any,
+	// else defer — no output is possible without a left record).
+	if len(in) > 0 {
+		leftCols := map[string]bool{}
+		for _, c := range in[0].Rec.Cols {
+			leftCols[c] = true
+		}
+		for _, c := range nonOnCols {
+			outName := jc.Prefix + c
+			if leftCols[outName] {
+				return nil, fmt.Errorf("config: join: column name collision: %s", outName)
+			}
+		}
+	}
+	// Emit order: for a matching left row, right matches in right ingest order.
+	var out []indexedRecord
+	for _, ir := range in {
+		// Validate left on columns exist.
+		keyParts := make([]string, len(jc.On))
+		leftHasEmpty := false
+		for i, k := range jc.On {
+			v, ok := ir.Rec.Data[k]
+			if !ok {
+				return nil, fmt.Errorf("join: left record %d missing on column %s", ir.Input, k)
+			}
+			keyParts[i] = v
+			if v == "" {
+				leftHasEmpty = true
+			}
+		}
+		var matches []int
+		if !leftHasEmpty {
+			key := strings.Join(keyParts, "\x00")
+			matches = keyMap[key]
+		}
+		if len(matches) == 0 {
+			if jc.Kind == "inner" {
+				continue
+			}
+			// left join: one output row with empties for non-on right cols.
+			newCols := append([]string(nil), ir.Rec.Cols...)
+			newData := make(map[string]string, len(ir.Rec.Data))
+			for k, v := range ir.Rec.Data {
+				newData[k] = v
+			}
+			for _, c := range nonOnCols {
+				outName := jc.Prefix + c
+				newCols = append(newCols, outName)
+				newData[outName] = ""
+			}
+			out = append(out, indexedRecord{Rec: source.Record{Cols: newCols, Data: newData}, Input: ir.Input})
+			continue
+		}
+		for _, mi := range matches {
+			r := rightList[mi]
+			newCols := append([]string(nil), ir.Rec.Cols...)
+			newData := make(map[string]string, len(ir.Rec.Data)+len(nonOnCols))
+			for k, v := range ir.Rec.Data {
+				newData[k] = v
+			}
+			for _, c := range nonOnCols {
+				outName := jc.Prefix + c
+				v, ok := r.data[c]
+				if !ok {
+					v = ""
+				}
+				newCols = append(newCols, outName)
+				newData[outName] = v
+			}
+			out = append(out, indexedRecord{Rec: source.Record{Cols: newCols, Data: newData}, Input: ir.Input})
+		}
+	}
+	return out, nil
+}
+
+func applyDedup(dc *config.DedupConfig, in []indexedRecord) ([]indexedRecord, error) {
+	// Partition into participating (matches `when`) and pass-through sets.
+	// Absent `when` → every record participates.
+	participates := make([]bool, len(in))
+	if dc.When == nil {
+		for i := range in {
+			participates[i] = true
+		}
+	} else {
+		fc := dc.When
+		for i, ir := range in {
+			v, ok := ir.Rec.Data[fc.Column]
+			if !ok {
+				participates[i] = false
+				continue
+			}
+			keep, nonNumeric, err := evalFilter(fc, v)
+			if err != nil {
+				return nil, err
+			}
+			if nonNumeric {
+				participates[i] = false
+				continue
+			}
+			participates[i] = keep
+		}
+	}
+
+	// Validate by presence only for participating records.
+	for i, ir := range in {
+		if !participates[i] {
+			continue
+		}
+		for _, k := range dc.By {
+			if _, ok := ir.Rec.Data[k]; !ok {
+				return nil, fmt.Errorf("dedup: missing by column %s at row %d", k, ir.Input)
+			}
+		}
+	}
+
+	// For keep=min/max, eagerly validate that every `on` value is either
+	// missing/empty (sentinel) OR finite-numeric parseable — among
+	// participating records only.
+	if dc.Keep == "min" || dc.Keep == "max" {
+		for i, ir := range in {
+			if !participates[i] {
+				continue
+			}
+			v, present := ir.Rec.Data[dc.On]
+			if !present || v == "" {
+				continue
+			}
+			if _, err := strconv.ParseFloat(v, 64); err != nil {
+				return nil, fmt.Errorf("dedup: non-numeric on column %s value %q at row %d", dc.On, v, ir.Input)
+			}
+			f, _ := strconv.ParseFloat(v, 64)
+			if math.IsInf(f, 0) || math.IsNaN(f) {
+				return nil, fmt.Errorf("dedup: non-finite on column %s value %q at row %d", dc.On, v, ir.Input)
+			}
+		}
+	}
+
+	keyOf := func(ir indexedRecord) string {
+		parts := make([]string, len(dc.By))
+		for j, k := range dc.By {
+			parts[j] = ir.Rec.Data[k]
+		}
+		return strings.Join(parts, "\x00")
+	}
+
+	survivorSet := map[int]bool{}
+	switch dc.Keep {
+	case "first", "last":
+		keptIdx := map[string]int{}
+		for i, ir := range in {
+			if !participates[i] {
+				continue
+			}
+			key := keyOf(ir)
+			if _, ok := keptIdx[key]; ok {
+				if dc.Keep == "last" {
+					keptIdx[key] = i
+				}
+			} else {
+				keptIdx[key] = i
+			}
+		}
+		for _, idx := range keptIdx {
+			survivorSet[idx] = true
+		}
+	case "min", "max":
+		groupMembers := map[string][]int{}
+		groupOrder := []string{}
+		for i, ir := range in {
+			if !participates[i] {
+				continue
+			}
+			key := keyOf(ir)
+			if _, ok := groupMembers[key]; !ok {
+				groupOrder = append(groupOrder, key)
+			}
+			groupMembers[key] = append(groupMembers[key], i)
+		}
+		for _, key := range groupOrder {
+			members := groupMembers[key]
+			finiteIdxs := []int{}
+			for _, mi := range members {
+				v, present := in[mi].Rec.Data[dc.On]
+				if !present || v == "" {
+					continue
+				}
+				finiteIdxs = append(finiteIdxs, mi)
+			}
+			var winner int
+			if len(finiteIdxs) == 0 {
+				if dc.Fallback == "last" {
+					winner = members[len(members)-1]
+				} else {
+					winner = members[0]
+				}
+			} else {
+				var bestVal float64
+				bestIdx := -1
+				for _, fi := range finiteIdxs {
+					v, _ := strconv.ParseFloat(in[fi].Rec.Data[dc.On], 64)
+					if bestIdx == -1 {
+						bestVal = v
+						bestIdx = fi
+						continue
+					}
+					if dc.Keep == "min" {
+						if v < bestVal {
+							bestVal = v
+							bestIdx = fi
+						} else if v == bestVal && dc.Fallback == "last" {
+							bestIdx = fi
+						}
+					} else {
+						if v > bestVal {
+							bestVal = v
+							bestIdx = fi
+						} else if v == bestVal && dc.Fallback == "last" {
+							bestIdx = fi
+						}
+					}
+				}
+				winner = bestIdx
+			}
+			survivorSet[winner] = true
+		}
+	case "unique":
+		groupMembers := map[string][]int{}
+		for i, ir := range in {
+			if !participates[i] {
+				continue
+			}
+			key := keyOf(ir)
+			groupMembers[key] = append(groupMembers[key], i)
+		}
+		for _, members := range groupMembers {
+			if len(members) == 1 {
+				survivorSet[members[0]] = true
+			}
+		}
+	}
+	out := make([]indexedRecord, 0, len(in))
+	for i, ir := range in {
+		if !participates[i] {
+			out = append(out, ir)
+		} else if survivorSet[i] {
+			out = append(out, ir)
+		}
+	}
+	return out, nil
+}
+
+func applyRank(rc *config.RankConfig, in []indexedRecord) ([]indexedRecord, error) {
+	// participates[i] = whether record i goes through ranking.
+	participates := make([]bool, len(in))
+	if !rc.SkipNulls {
+		for i := range in {
+			participates[i] = true
+		}
+	} else {
+		for i, ir := range in {
+			allSentinel := true
+			for _, k := range rc.OrderBy {
+				v, present := ir.Rec.Data[k.Column]
+				if k.As == "number" {
+					if !present || v == "" {
+						continue
+					}
+					allSentinel = false
+					break
+				} else {
+					if present && v != "" {
+						allSentinel = false
+						break
+					}
+				}
+			}
+			participates[i] = !allSentinel
+		}
+	}
+
+	// Validate partition_by column presence on participating records.
+	for i, ir := range in {
+		if !participates[i] {
+			continue
+		}
+		for _, col := range rc.PartitionBy {
+			if _, ok := ir.Rec.Data[col]; !ok {
+				return nil, fmt.Errorf("rank: missing partition_by column %s at row %d", col, ir.Input)
+			}
+		}
+	}
+
+	// Validate `into` column not already present on participating records.
+	for i, ir := range in {
+		if !participates[i] {
+			continue
+		}
+		if _, exists := ir.Rec.Data[rc.Into]; exists {
+			return nil, fmt.Errorf("rank: into column %s already present at row %d", rc.Into, ir.Input)
+		}
+		if rc.EmitPeers != "" {
+			if _, exists := ir.Rec.Data[rc.EmitPeers]; exists {
+				return nil, fmt.Errorf("rank: emit_peers column %s already present at row %d", rc.EmitPeers, ir.Input)
+			}
+		}
+	}
+
+	// Validate order_by numeric columns on participating records.
+	for _, k := range rc.OrderBy {
+		if k.As != "number" {
+			continue
+		}
+		for i, ir := range in {
+			if !participates[i] {
+				continue
+			}
+			v, present := ir.Rec.Data[k.Column]
+			if !present || v == "" {
+				continue
+			}
+			if _, err := parseFiniteFloat(v); err != nil {
+				return nil, fmt.Errorf("rank: non-numeric value for column %s: %q", k.Column, v)
+			}
+		}
+	}
+
+	partKey := func(ir indexedRecord) string {
+		parts := make([]string, len(rc.PartitionBy))
+		for j, c := range rc.PartitionBy {
+			parts[j] = ir.Rec.Data[c]
+		}
+		return strings.Join(parts, "\x00")
+	}
+
+	// Group participating record indices by partition.
+	partitions := map[string][]int{}
+	var partOrder []string
+	for i, ir := range in {
+		if !participates[i] {
+			continue
+		}
+		key := partKey(ir)
+		if _, ok := partitions[key]; !ok {
+			partOrder = append(partOrder, key)
+		}
+		partitions[key] = append(partitions[key], i)
+	}
+
+	// Compute rank per participating record index.
+	ranks := make(map[int]string, len(in))
+	peers := make(map[int]int, len(in))
+
+	isSentinel := func(k config.RankSortKey, v string, present bool) bool {
+		if k.As == "number" {
+			return !present || v == ""
+		}
+		return v == ""
+	}
+	orderByLess := func(a, b indexedRecord) int {
+		for _, k := range rc.OrderBy {
+			vi, iOk := a.Rec.Data[k.Column]
+			vj, jOk := b.Rec.Data[k.Column]
+			iSent := isSentinel(k, vi, iOk)
+			jSent := isSentinel(k, vj, jOk)
+			if iSent != jSent {
+				if k.NullPosition == "first" {
+					if iSent {
+						return -1
+					}
+					return 1
+				}
+				if iSent {
+					return 1
+				}
+				return -1
+			}
+			if iSent && jSent {
+				continue
+			}
+			var cmp int
+			if k.As == "number" {
+				fi, _ := parseFiniteFloat(vi)
+				fj, _ := parseFiniteFloat(vj)
+				if fi < fj {
+					cmp = -1
+				} else if fi > fj {
+					cmp = 1
+				}
+			} else {
+				if vi < vj {
+					cmp = -1
+				} else if vi > vj {
+					cmp = 1
+				}
+			}
+			if cmp == 0 {
+				continue
+			}
+			if k.Order == "desc" {
+				cmp = -cmp
+			}
+			return cmp
+		}
+		return 0
+	}
+
+	tupleEq := func(a, b indexedRecord) bool {
+		for _, k := range rc.OrderBy {
+			vi, iOk := a.Rec.Data[k.Column]
+			vj, jOk := b.Rec.Data[k.Column]
+			if k.As == "number" {
+				iMissing := !iOk || vi == ""
+				jMissing := !jOk || vj == ""
+				if iMissing != jMissing {
+					return false
+				}
+				if iMissing && jMissing {
+					continue
+				}
+				fi, _ := parseFiniteFloat(vi)
+				fj, _ := parseFiniteFloat(vj)
+				if fi != fj {
+					return false
+				}
+			} else {
+				if vi != vj {
+					return false
+				}
+			}
+		}
+		return true
+	}
+
+	for _, pk := range partOrder {
+		members := partitions[pk]
+		sortedIdx := make([]int, len(members))
+		copy(sortedIdx, members)
+		sort.SliceStable(sortedIdx, func(a, b int) bool {
+			ci := orderByLess(in[sortedIdx[a]], in[sortedIdx[b]])
+			if ci != 0 {
+				return ci < 0
+			}
+			return sortedIdx[a] < sortedIdx[b]
+		})
+		// Split sortedIdx into runs by reset_on, then compute ranks per run.
+		runs := [][]int{}
+		if rc.ResetOn == "" || rc.Method == "percent" {
+			runs = append(runs, sortedIdx)
+		} else {
+			runStart := 0
+			for i := 1; i < len(sortedIdx); i++ {
+				prev := in[sortedIdx[i-1]].Rec.Data[rc.ResetOn]
+				cur := in[sortedIdx[i]].Rec.Data[rc.ResetOn]
+				if prev != cur {
+					runs = append(runs, sortedIdx[runStart:i])
+					runStart = i
+				}
+			}
+			if runStart < len(sortedIdx) {
+				runs = append(runs, sortedIdx[runStart:])
+			}
+		}
+		intRanks := make([]int, len(sortedIdx))
+		posBase := 0
+		computeRun := func(runIdx []int, base int) {
+			switch rc.Method {
+			case "dense":
+				currentRank := rc.Start
+				for pos := range runIdx {
+					if pos == 0 {
+						intRanks[base+pos] = currentRank
+						continue
+					}
+					if !tupleEq(in[runIdx[pos-1]], in[runIdx[pos]]) {
+						currentRank++
+					}
+					intRanks[base+pos] = currentRank
+				}
+			case "rank":
+				for pos := range runIdx {
+					if pos == 0 {
+						intRanks[base+pos] = rc.Start
+						continue
+					}
+					if tupleEq(in[runIdx[pos-1]], in[runIdx[pos]]) {
+						intRanks[base+pos] = intRanks[base+pos-1]
+					} else {
+						intRanks[base+pos] = rc.Start + pos
+					}
+				}
+			case "row":
+				for pos := range runIdx {
+					intRanks[base+pos] = rc.Start + pos
+				}
+			}
+		}
+		if rc.Method != "percent" {
+			for _, run := range runs {
+				computeRun(run, posBase)
+				posBase += len(run)
+			}
+		}
+		switch rc.Method {
+		case "dense", "rank", "row":
+			// ranks already computed above
+		case "percent":
+			// Classic rank() starting at 1 (ignore rc.Start).
+			classic := make([]int, len(sortedIdx))
+			for pos := range sortedIdx {
+				if pos == 0 {
+					classic[pos] = 1
+					continue
+				}
+				if tupleEq(in[sortedIdx[pos-1]], in[sortedIdx[pos]]) {
+					classic[pos] = classic[pos-1]
+				} else {
+					classic[pos] = 1 + pos
+				}
+			}
+			nPart := len(sortedIdx)
+			for pos, mi := range sortedIdx {
+				var p float64
+				if nPart <= 1 {
+					p = 0
+				} else {
+					p = float64(classic[pos]-1) / float64(nPart-1)
+				}
+				ranks[mi] = formatPercent6(p)
+			}
+		}
+		if rc.Method != "percent" {
+			if rc.HasBounds {
+				for pos := range sortedIdx {
+					r := intRanks[pos]
+					if r < rc.BoundsMin || r > rc.BoundsMax {
+						return nil, fmt.Errorf("rank: rank %d out of bounds [%d, %d]", r, rc.BoundsMin, rc.BoundsMax)
+					}
+				}
+			}
+			for pos, mi := range sortedIdx {
+				ranks[mi] = strconv.Itoa(intRanks[pos])
+			}
+		}
+		// Peer counts.
+		if rc.EmitPeers != "" {
+			if rc.Method == "row" {
+				for _, mi := range sortedIdx {
+					peers[mi] = 1
+				}
+			} else {
+				start := 0
+				for start < len(sortedIdx) {
+					end := start + 1
+					for end < len(sortedIdx) && tupleEq(in[sortedIdx[start]], in[sortedIdx[end]]) {
+						end++
+					}
+					count := end - start
+					for j := start; j < end; j++ {
+						peers[sortedIdx[j]] = count
+					}
+					start = end
+				}
+			}
+		}
+	}
+
+	out := make([]indexedRecord, 0, len(in))
+	for i, ir := range in {
+		if !participates[i] {
+			out = append(out, ir)
+			continue
+		}
+		newCols := append([]string(nil), ir.Rec.Cols...)
+		newCols = append(newCols, rc.Into)
+		if rc.EmitPeers != "" {
+			newCols = append(newCols, rc.EmitPeers)
+		}
+		newData := make(map[string]string, len(ir.Rec.Data)+2)
+		for k, v := range ir.Rec.Data {
+			newData[k] = v
+		}
+		newData[rc.Into] = ranks[i]
+		if rc.EmitPeers != "" {
+			newData[rc.EmitPeers] = strconv.Itoa(peers[i])
+		}
+		out = append(out, indexedRecord{Input: ir.Input, Rec: source.Record{Cols: newCols, Data: newData}})
+	}
+	return out, nil
+}
+
+// formatPercent6 formats p in [0,1] (or slightly outside due to fp) as
+// a decimal string with exactly 6 fractional digits using half-to-even
+// rounding, with a single leading 0 for values below 1.
+func formatPercent6(p float64) string {
+	if p <= 0 {
+		return "0.000000"
+	}
+	if p >= 1 {
+		return "1.000000"
+	}
+	scaled := p * 1000000
+	floor := math.Floor(scaled)
+	diff := scaled - floor
+	var n int64
+	switch {
+	case diff < 0.5:
+		n = int64(floor)
+	case diff > 0.5:
+		n = int64(floor) + 1
+	default:
+		if int64(floor)%2 == 0 {
+			n = int64(floor)
+		} else {
+			n = int64(floor) + 1
+		}
+	}
+	if n >= 1000000 {
+		return "1.000000"
+	}
+	if n <= 0 {
+		return "0.000000"
+	}
+	whole := n / 1000000
+	frac := n % 1000000
+	return fmt.Sprintf("%d.%06d", whole, frac)
+}
+GO
+
+# ---------- stderr.go ----------
+cat > "$APP/internal/stages/stderr.go" <<'GO'
+package stages
+
+import (
+	"io"
+	"os"
+)
+
+var stderrWriter io.Writer = os.Stderr
+func SetStderr(w io.Writer) { stderrWriter = w }
+GO
+
+# ---------- sink jsonl ----------
+cat > "$APP/internal/sink/jsonl.go" <<'GO'
+package sink
+
+import (
+	"fmt"
+	"io"
+	"os"
+	"strings"
+
+	"example.com/flowctl/internal/source"
+)
+
+func Write(path, format string, recs []source.Record, cols []string, hasCols bool) error {
+	if format != "jsonl" {
+		return fmt.Errorf("sink: unsupported format %s", format)
+	}
+	if path == "-" {
+		return writeAll(os.Stdout, recs, cols, hasCols)
+	}
+	tmp := path + ".tmp"
+	f, err := os.Create(tmp)
+	if err != nil {
+		return fmt.Errorf("sink: %w", err)
+	}
+	if err := writeAll(f, recs, cols, hasCols); err != nil {
+		f.Close()
+		os.Remove(tmp)
+		return err
+	}
+	if err := f.Close(); err != nil {
+		os.Remove(tmp)
+		return err
+	}
+	return os.Rename(tmp, path)
+}
+
+func writeAll(w io.Writer, recs []source.Record, cols []string, hasCols bool) error {
+	for _, r := range recs {
+		var keys []string
+		if hasCols {
+			keys = cols
+		} else {
+			keys = r.Cols
+		}
+		var b strings.Builder
+		b.WriteByte('{')
+		for i, k := range keys {
+			if i > 0 {
+				b.WriteByte(',')
+			}
+			b.WriteByte('"')
+			writeJSONString(&b, k)
+			b.WriteByte('"')
+			b.WriteByte(':')
+			b.WriteByte('"')
+			writeJSONString(&b, r.Data[k])
+			b.WriteByte('"')
+		}
+		b.WriteByte('}')
+		b.WriteByte('\n')
+		if _, err := io.WriteString(w, b.String()); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func writeJSONString(b *strings.Builder, s string) {
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		switch c {
+		case '\\':
+			b.WriteString("\\\\")
+		case '"':
+			b.WriteString("\\\"")
+		case '\n':
+			b.WriteString("\\n")
+		case '\r':
+			b.WriteString("\\r")
+		case '\t':
+			b.WriteString("\\t")
+		default:
+			if c < 0x20 {
+				fmt.Fprintf(b, "\\u%04x", c)
+			} else {
+				b.WriteByte(c)
+			}
+		}
+	}
+}
+GO
+
+# ---------- pipeline.go ----------
+cat > "$APP/internal/pipeline/pipeline.go" <<'GO'
+package pipeline
+
+import (
+	"fmt"
+	"os"
+
+	"example.com/flowctl/internal/config"
+	"example.com/flowctl/internal/sink"
+	"example.com/flowctl/internal/source"
+	"example.com/flowctl/internal/stages"
+)
+
+type Pipeline struct {
+	Cfg    *config.Config
+	Strict bool
+}
+
+func (p *Pipeline) Run() error {
+	recs, err := source.Read(p.Cfg.InputFmt, p.Cfg.InputPath, p.Cfg.InputQuery)
+	if err != nil {
+		return err
+	}
+	ctx := stages.NewContext(p.Strict)
+	out, err := stages.Apply(ctx, p.Cfg.Stages, recs)
+	if err != nil {
+		return err
+	}
+	if err := sink.Write(p.Cfg.OutputPath, p.Cfg.OutputFmt, out, p.Cfg.OutCols, p.Cfg.HasOutCols); err != nil {
+		return err
+	}
+	fmt.Fprintf(os.Stderr, "flowctl: processed=%d emitted=%d dropped_nonnumeric=%d dropped_missing=%d\n",
+		len(recs), len(out), ctx.Counters.DroppedNonNumeric, ctx.Counters.DroppedMissing)
+	return nil
+}
+GO
+
+# ---------- cmd main ----------
+cat > "$APP/cmd/flowctl/main.go" <<'GO'
+package main
+
+import (
+	"fmt"
+	"os"
+
+	"example.com/flowctl/internal/config"
+	"example.com/flowctl/internal/pipeline"
+)
+
+func main() {
+	if len(os.Args) < 2 {
+		fatal("missing subcommand")
+	}
+	switch os.Args[1] {
+	case "run":
+		runCmd(os.Args[2:])
+	default:
+		fatal(fmt.Sprintf("unknown subcommand: %s", os.Args[1]))
+	}
+}
+
+func runCmd(args []string) {
+	var cfgPath string
+	strict := false
+	for i := 0; i < len(args); i++ {
+		a := args[i]
+		switch a {
+		case "--config", "-c":
+			if i+1 >= len(args) {
+				fatal("--config requires a value")
+			}
+			cfgPath = args[i+1]
+			i++
+		case "--strict":
+			strict = true
+		default:
+			if len(a) > 9 && a[:9] == "--config=" {
+				cfgPath = a[9:]
+				continue
+			}
+			fatal(fmt.Sprintf("unknown argument: %s", a))
+		}
+	}
+	if cfgPath == "" {
+		fatal("missing --config")
+	}
+	cfg, err := config.Load(cfgPath)
+	if err != nil {
+		fatal(err.Error())
+	}
+	p := &pipeline.Pipeline{Cfg: cfg, Strict: strict}
+	if err := p.Run(); err != nil {
+		fatal(err.Error())
+	}
+}
+
+func fatal(msg string) {
+	fmt.Fprintf(os.Stderr, "flowctl: %s\n", msg)
+	os.Exit(1)
+}
+GO
+
+cat > "$APP/go.mod" <<'GO'
+module example.com/flowctl
+
+go 1.22
+GO
+
+cd "$APP"
+go build -o /app/flowctl ./cmd/flowctl

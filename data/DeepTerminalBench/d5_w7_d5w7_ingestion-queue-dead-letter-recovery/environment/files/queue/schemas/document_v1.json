@@ -1,0 +1,15 @@
+{
+  "title": "Document XML v1",
+  "root_element": "document",
+  "required_elements": [
+    "doc_id",
+    "doc_type",
+    "content",
+    "metadata"
+  ],
+  "doc_types": [
+    "config_update",
+    "inventory_manifest",
+    "audit_record"
+  ]
+}

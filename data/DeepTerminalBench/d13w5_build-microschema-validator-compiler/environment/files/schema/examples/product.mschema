@@ -1,0 +1,8 @@
+// Simple product schema (no cross-references)
+type Product {
+    id: int [min=1] required;
+    name: string [minlen=1, maxlen=200] required;
+    price: float [min=0.0] required;
+    in_stock: bool required;
+    description: string [maxlen=1000];
+}

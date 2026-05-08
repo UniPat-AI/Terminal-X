@@ -1,0 +1,11 @@
+id,name,value,date
+1,Good Row,100.50,2024-01-15
+2,Missing Value,,2024-02-20
+3,Bad Date,200.00,not-a-date
+4,Extra,Fields,Here,Too,Many
+5,"Quoted, Field",300.00,2024-03-10
+6,Normal,  400.00  ,2024-04-01
+7,,500.00,2024-05-15
+8,Unicode Tëst,600.00,2024-06-20
+9,Whitespace Only,   ,2024-07-25
+10,Negative,-100.00,2024-08-30

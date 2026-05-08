@@ -1,0 +1,16 @@
+[package]
+name = svc-auth
+version = 2.0.1
+type = service
+
+[deps]
+deps = libcrypto,libstore
+
+[build]
+command = make
+test_command = make test
+output = build/svc-auth
+
+[meta]
+description = Authentication and authorization service
+tags = auth,security,service

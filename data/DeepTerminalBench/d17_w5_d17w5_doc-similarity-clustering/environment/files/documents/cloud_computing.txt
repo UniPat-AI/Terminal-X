@@ -1,0 +1,7 @@
+Cloud computing delivers computing resources over the internet as scalable on demand services. Infrastructure as a service provides virtual machines storage and networking. Platform as a service offers application development environments and deployment tools. Software as a service delivers complete applications through web browsers.
+
+Container technology packages applications with their dependencies for consistent deployment. Docker containers share the host operating system kernel making them lightweight and portable. Container orchestration platforms like Kubernetes manage deployment scaling and networking of containerized applications across clusters.
+
+Microservices architecture decomposes applications into small independently deployable services. Each microservice handles a specific business function communicating through APIs and message queues. Service mesh provides infrastructure for service to service communication including load balancing encryption and observability.
+
+Cloud native development embraces automation continuous integration and continuous deployment. Infrastructure as code defines cloud resources through configuration files enabling version control and reproducibility. Serverless computing executes code in response to events without managing server infrastructure. Monitoring and observability tools track application performance metrics logs and distributed traces.

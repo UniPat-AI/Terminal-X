@@ -1,0 +1,14 @@
+{
+  "id": "doc004",
+  "title": "NoSQL Database Systems Overview",
+  "body": "NoSQL databases provide alternatives to relational databases for specific use cases. Document stores like MongoDB use JSON-like documents. Key-value stores like Redis offer fast lookups. Column-family stores like Cassandra handle large-scale distributed data. Graph databases like Neo4j excel at relationship-heavy queries. Each type has trade-offs in consistency, availability, and partition tolerance.",
+  "author": "David Kim",
+  "tags": [
+    "database",
+    "nosql",
+    "mongodb",
+    "redis"
+  ],
+  "year": 2023,
+  "category": "databases"
+}

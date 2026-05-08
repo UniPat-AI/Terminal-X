@@ -1,0 +1,30 @@
+{
+  "by_category": [
+    {
+      "name": "Accessories",
+      "product_count": 3,
+      "total_value": 53.48
+    },
+    {
+      "name": "Electronics",
+      "product_count": 8,
+      "total_value": 514.9
+    },
+    {
+      "name": "Furniture",
+      "product_count": 4,
+      "total_value": 565.98
+    }
+  ],
+  "report_id": "report-109a263b835f9f4e",
+  "stock_status": {
+    "in_stock": 13,
+    "out_of_stock": 2,
+    "stock_rate": 86.67
+  },
+  "summary": {
+    "average_price": 75.62,
+    "total_inventory_value": 1134.36,
+    "total_products": 15
+  }
+}

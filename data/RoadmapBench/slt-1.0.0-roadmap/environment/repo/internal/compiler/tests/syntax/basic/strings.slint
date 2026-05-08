@@ -1,0 +1,13 @@
+// Copyright © SixtyFPS GmbH <info@slint-ui.com>
+// SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-Slint-commercial
+
+export Test := Window {
+    Text {
+        text: "hel\lo";
+        //    ^error{Cannot parse string literal}
+    }
+    property <string> p1: "hello\"world";
+    property <string> p2: "hello\\";
+    property <string> p3: "hello\world";
+//                        ^error{Cannot parse string literal}
+}

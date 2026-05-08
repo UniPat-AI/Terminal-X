@@ -1,0 +1,16 @@
+[package]
+name = libcrypto
+version = 1.2.0
+type = library
+
+[deps]
+deps = libbase
+
+[build]
+command = make
+test_command = make test
+output = build/libcrypto.a
+
+[meta]
+description = Cryptographic primitives for signing and verification
+tags = crypto,security,hashing

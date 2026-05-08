@@ -1,0 +1,23 @@
+{
+  "max_retries": 5,
+  "base_backoff_seconds": 30,
+  "backoff_multiplier": 2.0,
+  "max_backoff_seconds": 3600,
+  "cooldown_window_seconds": 60,
+  "transient_failure_reasons": [
+    "timeout",
+    "rate_limited"
+  ],
+  "recoverable_failure_reasons": [
+    "schema_version_mismatch",
+    "dependency_missing",
+    "partial_batch_failure"
+  ],
+  "permanent_failure_reasons": [
+    "corrupt_payload",
+    "encoding_error"
+  ],
+  "conditionally_recoverable": [
+    "schema_violation"
+  ]
+}

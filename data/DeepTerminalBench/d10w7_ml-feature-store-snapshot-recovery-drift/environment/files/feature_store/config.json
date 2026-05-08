@@ -1,0 +1,391 @@
+{
+  "feature_store_name": "recommendation_feature_store",
+  "crash_timestamp": "2025-12-22T00:00:00",
+  "crash_timestamp_epoch": 1766332800,
+  "feature_groups": {
+    "user_profile": {
+      "primary_key": "user_id",
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 1,
+            "max": 999999
+          }
+        },
+        {
+          "name": "age",
+          "type": "int",
+          "constraints": {
+            "not_null": false,
+            "min": 13,
+            "max": 120
+          }
+        },
+        {
+          "name": "gender",
+          "type": "str",
+          "constraints": {
+            "not_null": false,
+            "allowed": [
+              "M",
+              "F",
+              "NB",
+              "U"
+            ]
+          }
+        },
+        {
+          "name": "country",
+          "type": "str",
+          "constraints": {
+            "not_null": false
+          }
+        },
+        {
+          "name": "signup_days_ago",
+          "type": "int",
+          "constraints": {
+            "not_null": false,
+            "min": 0,
+            "max": 3650
+          }
+        },
+        {
+          "name": "account_tier",
+          "type": "str",
+          "constraints": {
+            "not_null": false,
+            "allowed": [
+              "free",
+              "basic",
+              "premium",
+              "enterprise"
+            ]
+          }
+        },
+        {
+          "name": "avg_session_minutes",
+          "type": "float",
+          "constraints": {
+            "not_null": false,
+            "min": 0.0,
+            "max": 1440.0
+          }
+        }
+      ]
+    },
+    "item_catalog": {
+      "primary_key": "item_id",
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 1,
+            "max": 999999
+          }
+        },
+        {
+          "name": "category",
+          "type": "str",
+          "constraints": {
+            "not_null": true,
+            "allowed": [
+              "electronics",
+              "books",
+              "clothing",
+              "food",
+              "sports",
+              "home",
+              "toys"
+            ]
+          }
+        },
+        {
+          "name": "price",
+          "type": "float",
+          "constraints": {
+            "not_null": true,
+            "min": 0.01,
+            "max": 99999.99
+          }
+        },
+        {
+          "name": "rating",
+          "type": "float",
+          "constraints": {
+            "not_null": false,
+            "min": 0.0,
+            "max": 5.0
+          }
+        },
+        {
+          "name": "stock_count",
+          "type": "int",
+          "constraints": {
+            "not_null": false,
+            "min": 0,
+            "max": 1000000
+          }
+        },
+        {
+          "name": "created_days_ago",
+          "type": "int",
+          "constraints": {
+            "not_null": false,
+            "min": 0,
+            "max": 3650
+          }
+        }
+      ]
+    },
+    "interaction_history": {
+      "primary_key": "interaction_id",
+      "foreign_keys": [
+        {
+          "column": "user_id",
+          "references_group": "user_profile",
+          "references_column": "user_id"
+        },
+        {
+          "column": "item_id",
+          "references_group": "item_catalog",
+          "references_column": "item_id"
+        }
+      ],
+      "columns": [
+        {
+          "name": "interaction_id",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 1,
+            "max": 9999999
+          }
+        },
+        {
+          "name": "user_id",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 1,
+            "max": 999999
+          }
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 1,
+            "max": 999999
+          }
+        },
+        {
+          "name": "action_type",
+          "type": "str",
+          "constraints": {
+            "not_null": true,
+            "allowed": [
+              "view",
+              "click",
+              "purchase",
+              "rate",
+              "wishlist"
+            ]
+          }
+        },
+        {
+          "name": "action_value",
+          "type": "float",
+          "constraints": {
+            "not_null": false,
+            "min": 0.0,
+            "max": 5.0
+          }
+        },
+        {
+          "name": "timestamp_epoch",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 1700000000,
+            "max": 1800000000
+          }
+        }
+      ]
+    },
+    "user_embeddings": {
+      "primary_key": "user_id",
+      "foreign_keys": [
+        {
+          "column": "user_id",
+          "references_group": "user_profile",
+          "references_column": "user_id"
+        }
+      ],
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 1,
+            "max": 999999
+          }
+        },
+        {
+          "name": "embedding_dim_0",
+          "type": "float",
+          "constraints": {
+            "not_null": true,
+            "min": -10.0,
+            "max": 10.0
+          }
+        },
+        {
+          "name": "embedding_dim_1",
+          "type": "float",
+          "constraints": {
+            "not_null": true,
+            "min": -10.0,
+            "max": 10.0
+          }
+        },
+        {
+          "name": "embedding_dim_2",
+          "type": "float",
+          "constraints": {
+            "not_null": true,
+            "min": -10.0,
+            "max": 10.0
+          }
+        },
+        {
+          "name": "embedding_dim_3",
+          "type": "float",
+          "constraints": {
+            "not_null": true,
+            "min": -10.0,
+            "max": 10.0
+          }
+        },
+        {
+          "name": "model_version",
+          "type": "str",
+          "constraints": {
+            "not_null": true
+          }
+        },
+        {
+          "name": "computed_epoch",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 1700000000,
+            "max": 1800000000
+          }
+        }
+      ]
+    },
+    "context_features": {
+      "primary_key": "context_id",
+      "foreign_keys": [
+        {
+          "column": "user_id",
+          "references_group": "user_profile",
+          "references_column": "user_id"
+        }
+      ],
+      "columns": [
+        {
+          "name": "context_id",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 1,
+            "max": 9999999
+          }
+        },
+        {
+          "name": "user_id",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 1,
+            "max": 999999
+          }
+        },
+        {
+          "name": "device_type",
+          "type": "str",
+          "constraints": {
+            "not_null": true,
+            "allowed": [
+              "mobile",
+              "desktop",
+              "tablet",
+              "smart_tv"
+            ]
+          }
+        },
+        {
+          "name": "hour_of_day",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 0,
+            "max": 23
+          }
+        },
+        {
+          "name": "day_of_week",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 0,
+            "max": 6
+          }
+        },
+        {
+          "name": "is_weekend",
+          "type": "int",
+          "constraints": {
+            "not_null": true,
+            "min": 0,
+            "max": 1
+          }
+        }
+      ]
+    }
+  },
+  "freshness_slas": {
+    "user_profile": {
+      "max_staleness_seconds": 1209600,
+      "warning_threshold_pct": 80
+    },
+    "item_catalog": {
+      "max_staleness_seconds": 604800,
+      "warning_threshold_pct": 80
+    },
+    "interaction_history": {
+      "max_staleness_seconds": 259200,
+      "warning_threshold_pct": 80
+    },
+    "user_embeddings": {
+      "max_staleness_seconds": 604800,
+      "warning_threshold_pct": 80
+    },
+    "context_features": {
+      "max_staleness_seconds": 432000,
+      "warning_threshold_pct": 80
+    }
+  },
+  "column_constraints": {}
+}

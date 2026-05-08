@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual envs
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Run outputs
+.runs/
+.happypass/
+.batch_logs/
+*/harbor_jobs/
+*/post_logs/
+*.stderr
+trajectories/
+
+# Secrets
+.env

@@ -1,0 +1,681 @@
+#!/bin/bash
+
+# Test script for Round 1: ML Checkpoint Reproducibility Verification Engine
+# Tests all subcommands: verify-checkpoint, compare-outputs, validate-manifest, audit-lineage, generate-report
+
+PASS=0
+FAIL=0
+TOTAL=0
+
+check() {
+    TOTAL=$((TOTAL + 1))
+    local desc="$1"
+    local condition="$2"
+    if eval "$condition"; then
+        PASS=$((PASS + 1))
+        echo "PASS: $desc"
+    else
+        FAIL=$((FAIL + 1))
+        echo "FAIL: $desc"
+    fi
+}
+
+# Build the tool
+cd /app
+go build -o repro-verify . 2>/tmp/build_err.txt || true
+check "Binary builds successfully" "[ -x /app/repro-verify ]"
+
+# Helper: create a valid MLCK checkpoint file using Python
+python3 << 'PYEOF'
+import struct
+import hashlib
+import json
+import os
+
+def write_checkpoint(filename, metadata, tensors):
+    """Write a valid MLCK checkpoint file."""
+    meta_json = json.dumps(metadata).encode('utf-8')
+
+    # Header
+    buf = b'MLCK'
+    buf += struct.pack('<I', 1)  # version
+    buf += struct.pack('<I', len(tensors))  # num_tensors
+    buf += struct.pack('<I', len(meta_json))  # metadata_length
+
+    # Metadata
+    buf += meta_json
+
+    # Tensors
+    dtype_sizes = {0: 4, 1: 8, 2: 4, 3: 8}
+    for name, dtype, shape, data in tensors:
+        name_bytes = name.encode('utf-8')
+        buf += struct.pack('<I', len(name_bytes))
+        buf += name_bytes
+        buf += struct.pack('B', dtype)
+        buf += struct.pack('<I', len(shape))
+        for dim in shape:
+            buf += struct.pack('<I', dim)
+        buf += data
+
+    # Footer: SHA-256 of all preceding
+    checksum = hashlib.sha256(buf).digest()
+    buf += checksum
+
+    with open(filename, 'wb') as f:
+        f.write(buf)
+
+# Create test data directory
+os.makedirs('/tmp/testdata', exist_ok=True)
+
+# === Valid checkpoint with 2 float32 tensors ===
+import struct as st
+t1_data = b''
+for i in range(12):  # 3x4 float32
+    t1_data += st.pack('<f', float(i) * 0.1)
+
+t2_data = b''
+for i in range(6):  # 2x3 float32
+    t2_data += st.pack('<f', float(i) * 0.5)
+
+metadata1 = {"name": "test-model-v1", "framework": "pytorch", "seed": 42, "timestamp": "2024-01-15T10:30:00Z"}
+write_checkpoint('/tmp/testdata/valid.bin', metadata1, [
+    ("layer1.weight", 0, [3, 4], t1_data),
+    ("layer2.bias", 0, [2, 3], t2_data),
+])
+
+# === Second checkpoint with same tensors but slightly different values (for compare) ===
+t1_data_close = b''
+for i in range(12):
+    t1_data_close += st.pack('<f', float(i) * 0.1 + 1e-8)  # within tolerance
+
+t2_data_close = b''
+for i in range(6):
+    t2_data_close += st.pack('<f', float(i) * 0.5 + 1e-8)
+
+write_checkpoint('/tmp/testdata/valid_close.bin', metadata1, [
+    ("layer1.weight", 0, [3, 4], t1_data_close),
+    ("layer2.bias", 0, [2, 3], t2_data_close),
+])
+
+# === Checkpoint with different values (should NOT match with default tolerance) ===
+t1_data_diff = b''
+for i in range(12):
+    t1_data_diff += st.pack('<f', float(i) * 0.1 + 0.5)  # far from original
+
+write_checkpoint('/tmp/testdata/valid_diff.bin', metadata1, [
+    ("layer1.weight", 0, [3, 4], t1_data_diff),
+    ("layer2.bias", 0, [2, 3], t2_data),
+])
+
+# === Checkpoint with extra tensor ===
+t3_data = b''
+for i in range(4):
+    t3_data += st.pack('<f', float(i))
+
+write_checkpoint('/tmp/testdata/valid_extra.bin', metadata1, [
+    ("layer1.weight", 0, [3, 4], t1_data),
+    ("layer2.bias", 0, [2, 3], t2_data),
+    ("extra_tensor", 0, [2, 2], t3_data),
+])
+
+# === Invalid: bad magic ===
+with open('/tmp/testdata/bad_magic.bin', 'wb') as f:
+    f.write(b'XXXX' + b'\x00' * 44)
+
+# === Invalid: bad version ===
+buf = b'MLCK'
+buf += struct.pack('<I', 99)  # bad version
+buf += struct.pack('<I', 0)   # 0 tensors
+buf += struct.pack('<I', 2)   # metadata length 2
+buf += b'{}'
+checksum = hashlib.sha256(buf).digest()
+buf += checksum
+with open('/tmp/testdata/bad_version.bin', 'wb') as f:
+    f.write(buf)
+
+# === Invalid: truncated file ===
+with open('/tmp/testdata/truncated.bin', 'wb') as f:
+    f.write(b'MLCK\x01\x00\x00\x00')  # only 8 bytes
+
+# === Invalid: checksum mismatch ===
+with open('/tmp/testdata/valid.bin', 'rb') as f:
+    data = f.read()
+bad_checksum = data[:-32] + b'\x00' * 32
+with open('/tmp/testdata/bad_checksum.bin', 'wb') as f:
+    f.write(bad_checksum)
+
+# === Float64 tensor checkpoint ===
+t_f64 = b''
+for i in range(6):
+    t_f64 += st.pack('<d', float(i) * 1.5)  # 2x3 float64
+
+write_checkpoint('/tmp/testdata/valid_f64.bin',
+    {"name": "f64-model", "framework": "jax", "seed": 123, "timestamp": "2024-03-01T00:00:00Z"},
+    [("dense.weight", 1, [2, 3], t_f64)])
+
+# === Int32 tensor checkpoint ===
+t_i32 = b''
+for i in range(4):
+    t_i32 += st.pack('<i', i * 10)  # shape [4]
+
+write_checkpoint('/tmp/testdata/valid_i32.bin',
+    {"name": "int-model", "framework": "custom", "seed": 0, "timestamp": "2024-02-01T00:00:00Z"},
+    [("indices", 2, [4], t_i32)])
+
+print("Test data created successfully")
+PYEOF
+
+# ============ TEST: verify-checkpoint ============
+
+# Test valid checkpoint
+OUTPUT=$(/app/repro-verify verify-checkpoint /tmp/testdata/valid.bin)
+EXIT_CODE=$?
+check "verify-checkpoint valid file exits 0" "[ $EXIT_CODE -eq 0 ]"
+check "verify-checkpoint valid file reports valid=true" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==True\""
+check "verify-checkpoint reports format_version=1" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['format_version']==1\""
+check "verify-checkpoint reports num_tensors=2" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['num_tensors']==2\""
+check "verify-checkpoint reports correct metadata name" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['metadata']['name']=='test-model-v1'\""
+check "verify-checkpoint reports correct metadata seed" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['metadata']['seed']==42\""
+check "verify-checkpoint has tensor list with correct names" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); names=[t['name'] for t in d['tensors']]; assert 'layer1.weight' in names and 'layer2.bias' in names\""
+check "verify-checkpoint tensor has correct shape" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); t=[x for x in d['tensors'] if x['name']=='layer1.weight'][0]; assert t['shape']==[3,4]\""
+check "verify-checkpoint tensor has correct dtype" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); t=[x for x in d['tensors'] if x['name']=='layer1.weight'][0]; assert t['dtype']=='float32'\""
+check "verify-checkpoint has file_checksum" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert len(d['file_checksum'])==64\""
+check "verify-checkpoint tensor has checksum (64 hex chars)" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert len(d['tensors'][0]['checksum'])==64\""
+
+# Test float64 checkpoint
+OUTPUT=$(/app/repro-verify verify-checkpoint /tmp/testdata/valid_f64.bin)
+check "verify-checkpoint float64 reports valid" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==True\""
+check "verify-checkpoint float64 correct dtype" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['tensors'][0]['dtype']=='float64'\""
+check "verify-checkpoint float64 correct shape" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['tensors'][0]['shape']==[2,3]\""
+
+# Test int32 checkpoint
+OUTPUT=$(/app/repro-verify verify-checkpoint /tmp/testdata/valid_i32.bin)
+check "verify-checkpoint int32 reports valid" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==True\""
+check "verify-checkpoint int32 correct dtype" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['tensors'][0]['dtype']=='int32'\""
+
+# Test invalid: bad magic
+OUTPUT=$(/app/repro-verify verify-checkpoint /tmp/testdata/bad_magic.bin 2>/dev/null)
+EXIT_CODE=$?
+check "verify-checkpoint bad magic exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "verify-checkpoint bad magic reports valid=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==False\""
+check "verify-checkpoint bad magic has error message" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert len(d['error'])>0\""
+
+# Test invalid: bad version
+OUTPUT=$(/app/repro-verify verify-checkpoint /tmp/testdata/bad_version.bin 2>/dev/null)
+EXIT_CODE=$?
+check "verify-checkpoint bad version exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "verify-checkpoint bad version reports valid=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==False\""
+
+# Test invalid: truncated
+OUTPUT=$(/app/repro-verify verify-checkpoint /tmp/testdata/truncated.bin 2>/dev/null)
+EXIT_CODE=$?
+check "verify-checkpoint truncated exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "verify-checkpoint truncated reports valid=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==False\""
+
+# Test invalid: checksum mismatch
+OUTPUT=$(/app/repro-verify verify-checkpoint /tmp/testdata/bad_checksum.bin 2>/dev/null)
+EXIT_CODE=$?
+check "verify-checkpoint checksum mismatch exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "verify-checkpoint checksum mismatch valid=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==False\""
+check "verify-checkpoint checksum mismatch has error" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert len(d['error'])>0\""
+
+# ============ TEST: compare-outputs ============
+
+# Same file should match
+OUTPUT=$(/app/repro-verify compare-outputs /tmp/testdata/valid.bin /tmp/testdata/valid.bin)
+EXIT_CODE=$?
+check "compare-outputs same file exits 0" "[ $EXIT_CODE -eq 0 ]"
+check "compare-outputs same file match=true" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['match']==True\""
+check "compare-outputs same file max_abs_diff=0" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert all(t['max_abs_diff']==0 for t in d['tensor_results'])\""
+
+# Close values within tolerance
+OUTPUT=$(/app/repro-verify compare-outputs /tmp/testdata/valid.bin /tmp/testdata/valid_close.bin)
+EXIT_CODE=$?
+check "compare-outputs close values exits 0" "[ $EXIT_CODE -eq 0 ]"
+check "compare-outputs close values match=true" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['match']==True\""
+
+# Different values should not match
+OUTPUT=$(/app/repro-verify compare-outputs /tmp/testdata/valid.bin /tmp/testdata/valid_diff.bin 2>/dev/null)
+EXIT_CODE=$?
+check "compare-outputs diff values exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "compare-outputs diff values match=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['match']==False\""
+check "compare-outputs diff values has num_mismatches>0" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert any(t['num_mismatches']>0 for t in d['tensor_results'])\""
+
+# Extra tensor should cause mismatch
+OUTPUT=$(/app/repro-verify compare-outputs /tmp/testdata/valid.bin /tmp/testdata/valid_extra.bin 2>/dev/null)
+EXIT_CODE=$?
+check "compare-outputs extra tensor exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "compare-outputs extra tensor match=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['match']==False\""
+check "compare-outputs reports missing_in_file1" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert 'extra_tensor' in d['missing_in_file1']\""
+
+# Test mode flag
+check "compare-outputs reports mode field" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert 'mode' in d\""
+
+# Test relaxed mode with diff values
+OUTPUT=$(/app/repro-verify compare-outputs /tmp/testdata/valid.bin /tmp/testdata/valid_diff.bin --mode relaxed 2>/dev/null)
+check "compare-outputs relaxed mode has mode=relaxed" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['mode']=='relaxed'\""
+
+# Test custom tolerance
+OUTPUT=$(/app/repro-verify compare-outputs /tmp/testdata/valid.bin /tmp/testdata/valid_diff.bin --atol 1.0 --rtol 1.0 2>/dev/null)
+check "compare-outputs with large tolerance reports atol" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['atol']==1.0\""
+
+# ============ TEST: validate-manifest ============
+
+# Create valid manifest
+cat > /tmp/testdata/valid_manifest.toml << 'TOMLEOF'
+[experiment]
+name = "resnet50-training"
+timestamp = "2024-01-15T10:30:00Z"
+
+[environment]
+python_version = "3.10.12"
+seed = 42
+deterministic = true
+gpu_id = "0"
+cuda_version = "11.8"
+
+[[dependencies]]
+name = "torch"
+version = "2.1.0"
+
+[[dependencies]]
+name = "numpy"
+version = "1.24.0"
+
+[outputs]
+checkpoint_path = "/models/resnet50_epoch10.pt"
+
+[outputs.metrics]
+accuracy = 0.956
+loss = 0.123
+
+[git]
+commit = "abc123def456"
+branch = "main"
+TOMLEOF
+
+OUTPUT=$(/app/repro-verify validate-manifest /tmp/testdata/valid_manifest.toml)
+EXIT_CODE=$?
+check "validate-manifest valid exits 0" "[ $EXIT_CODE -eq 0 ]"
+check "validate-manifest valid reports valid=true" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==True\""
+
+# Create manifest missing required fields
+cat > /tmp/testdata/invalid_manifest.toml << 'TOMLEOF'
+[experiment]
+timestamp = "not-a-timestamp"
+
+[environment]
+python_version = "3.10.12"
+TOMLEOF
+
+OUTPUT=$(/app/repro-verify validate-manifest /tmp/testdata/invalid_manifest.toml 2>/dev/null)
+EXIT_CODE=$?
+check "validate-manifest invalid exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "validate-manifest invalid reports valid=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==False\""
+check "validate-manifest reports missing experiment.name" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert any('experiment.name' in e for e in d['errors'])\""
+check "validate-manifest reports invalid timestamp" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert any('timestamp' in e.lower() for e in d['errors'])\""
+
+# Create manifest with optional fields missing (should generate warnings)
+cat > /tmp/testdata/minimal_manifest.toml << 'TOMLEOF'
+[experiment]
+name = "test-experiment"
+timestamp = "2024-06-01T00:00:00Z"
+
+[environment]
+python_version = "3.11.0"
+seed = 0
+deterministic = false
+
+[[dependencies]]
+name = "scikit-learn"
+version = "1.3.0"
+
+[outputs]
+checkpoint_path = "/tmp/model.pkl"
+
+[outputs.metrics]
+f1_score = 0.89
+TOMLEOF
+
+OUTPUT=$(/app/repro-verify validate-manifest /tmp/testdata/minimal_manifest.toml)
+EXIT_CODE=$?
+check "validate-manifest minimal valid exits 0" "[ $EXIT_CODE -eq 0 ]"
+check "validate-manifest minimal has warnings" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert len(d.get('warnings', [])) > 0\""
+check "validate-manifest warns about gpu_id" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert any('gpu_id' in w for w in d.get('warnings', []))\""
+
+# ============ TEST: audit-lineage ============
+
+# Create valid lineage
+cat > /tmp/testdata/valid_lineage.json << 'JSONEOF'
+{
+  "experiments": [
+    {"id": "exp-001", "name": "base-training", "parents": [], "checkpoint_hash": "aabbccdd", "timestamp": "2024-01-10T08:00:00Z"},
+    {"id": "exp-002", "name": "fine-tune-v1", "parents": ["exp-001"], "checkpoint_hash": "eeff0011", "timestamp": "2024-01-12T14:00:00Z"},
+    {"id": "exp-003", "name": "fine-tune-v2", "parents": ["exp-001"], "checkpoint_hash": "22334455", "timestamp": "2024-01-13T09:00:00Z"},
+    {"id": "exp-004", "name": "ensemble", "parents": ["exp-002", "exp-003"], "checkpoint_hash": "66778899", "timestamp": "2024-01-15T16:00:00Z"}
+  ]
+}
+JSONEOF
+
+OUTPUT=$(/app/repro-verify audit-lineage /tmp/testdata/valid_lineage.json)
+EXIT_CODE=$?
+check "audit-lineage valid exits 0" "[ $EXIT_CODE -eq 0 ]"
+check "audit-lineage valid reports valid=true" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==True\""
+check "audit-lineage reports num_experiments=4" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['num_experiments']==4\""
+check "audit-lineage reports num_roots=1" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['num_roots']==1\""
+check "audit-lineage reports num_leaves=1" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['num_leaves']==1\""
+check "audit-lineage reports max_depth=3" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['max_depth']==3\""
+check "audit-lineage has topological_order" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert len(d['topological_order'])==4\""
+check "audit-lineage topo order has root first" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['topological_order'][0]=='exp-001'\""
+check "audit-lineage topo order has leaf last" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['topological_order'][-1]=='exp-004'\""
+
+# Create lineage with cycle
+cat > /tmp/testdata/cycle_lineage.json << 'JSONEOF'
+{
+  "experiments": [
+    {"id": "exp-A", "name": "a", "parents": ["exp-C"], "checkpoint_hash": "h1", "timestamp": "2024-01-01T00:00:00Z"},
+    {"id": "exp-B", "name": "b", "parents": ["exp-A"], "checkpoint_hash": "h2", "timestamp": "2024-01-02T00:00:00Z"},
+    {"id": "exp-C", "name": "c", "parents": ["exp-B"], "checkpoint_hash": "h3", "timestamp": "2024-01-03T00:00:00Z"}
+  ]
+}
+JSONEOF
+
+OUTPUT=$(/app/repro-verify audit-lineage /tmp/testdata/cycle_lineage.json 2>/dev/null)
+EXIT_CODE=$?
+check "audit-lineage cycle exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "audit-lineage cycle reports valid=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==False\""
+check "audit-lineage cycle mentions cycle" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert any('cycle' in e.lower() for e in d['errors'])\""
+
+# Create lineage with timestamp violation
+cat > /tmp/testdata/timestamp_lineage.json << 'JSONEOF'
+{
+  "experiments": [
+    {"id": "exp-X", "name": "parent", "parents": [], "checkpoint_hash": "hx", "timestamp": "2024-06-15T00:00:00Z"},
+    {"id": "exp-Y", "name": "child", "parents": ["exp-X"], "checkpoint_hash": "hy", "timestamp": "2024-01-01T00:00:00Z"}
+  ]
+}
+JSONEOF
+
+OUTPUT=$(/app/repro-verify audit-lineage /tmp/testdata/timestamp_lineage.json 2>/dev/null)
+EXIT_CODE=$?
+check "audit-lineage timestamp violation exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "audit-lineage timestamp violation valid=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==False\""
+check "audit-lineage timestamp violation mentions timestamp" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert any('timestamp' in e.lower() for e in d['errors'])\""
+
+# Create lineage with duplicate IDs
+cat > /tmp/testdata/dup_lineage.json << 'JSONEOF'
+{
+  "experiments": [
+    {"id": "exp-001", "name": "first", "parents": [], "checkpoint_hash": "h1", "timestamp": "2024-01-01T00:00:00Z"},
+    {"id": "exp-001", "name": "duplicate", "parents": [], "checkpoint_hash": "h2", "timestamp": "2024-01-02T00:00:00Z"}
+  ]
+}
+JSONEOF
+
+OUTPUT=$(/app/repro-verify audit-lineage /tmp/testdata/dup_lineage.json 2>/dev/null)
+EXIT_CODE=$?
+check "audit-lineage duplicate ID exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "audit-lineage duplicate ID valid=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==False\""
+
+# Create lineage with unresolved parent
+cat > /tmp/testdata/unresolved_lineage.json << 'JSONEOF'
+{
+  "experiments": [
+    {"id": "exp-001", "name": "orphan-child", "parents": ["nonexistent"], "checkpoint_hash": "h1", "timestamp": "2024-01-01T00:00:00Z"}
+  ]
+}
+JSONEOF
+
+OUTPUT=$(/app/repro-verify audit-lineage /tmp/testdata/unresolved_lineage.json 2>/dev/null)
+EXIT_CODE=$?
+check "audit-lineage unresolved parent exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "audit-lineage unresolved parent valid=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==False\""
+
+# ============ TEST: generate-report ============
+
+# Generate report with valid manifest + valid checkpoint
+OUTPUT=$(/app/repro-verify generate-report /tmp/testdata/valid_manifest.toml --checkpoint /tmp/testdata/valid.bin --lineage /tmp/testdata/valid_lineage.json)
+EXIT_CODE=$?
+check "generate-report all valid exits 0" "[ $EXIT_CODE -eq 0 ]"
+check "generate-report has report_version" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['report_version']=='1.0'\""
+check "generate-report has timestamp" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert 'timestamp' in d\""
+check "generate-report manifest valid" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['manifest']['valid']==True\""
+check "generate-report checkpoint valid" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['checkpoint']['valid']==True\""
+check "generate-report lineage valid" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['lineage']['valid']==True\""
+check "generate-report overall_reproducible=true" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['overall_reproducible']==True\""
+check "generate-report issues empty" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert len(d['issues'])==0\""
+
+# Generate report with comparison that fails
+OUTPUT=$(/app/repro-verify generate-report /tmp/testdata/valid_manifest.toml --checkpoint /tmp/testdata/valid.bin --compare /tmp/testdata/valid_diff.bin 2>/dev/null)
+EXIT_CODE=$?
+check "generate-report comparison fail exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "generate-report comparison fail overall_reproducible=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['overall_reproducible']==False\""
+check "generate-report comparison fail has issues" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert len(d['issues'])>0\""
+
+# Generate report with invalid manifest
+OUTPUT=$(/app/repro-verify generate-report /tmp/testdata/invalid_manifest.toml 2>/dev/null)
+EXIT_CODE=$?
+check "generate-report invalid manifest exits 1" "[ $EXIT_CODE -eq 1 ]"
+check "generate-report invalid manifest overall=false" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['overall_reproducible']==False\""
+
+# ============ TEST: merge-checkpoints ============
+
+# Create additional test data for merge
+python3 << 'PYEOF2'
+import struct
+import hashlib
+import json
+import os
+
+def write_checkpoint(filename, metadata, tensors):
+    meta_json = json.dumps(metadata).encode('utf-8')
+    buf = b'MLCK'
+    buf += struct.pack('<I', 1)
+    buf += struct.pack('<I', len(tensors))
+    buf += struct.pack('<I', len(meta_json))
+    buf += meta_json
+    for name, dtype, shape, data in tensors:
+        name_bytes = name.encode('utf-8')
+        buf += struct.pack('<I', len(name_bytes))
+        buf += name_bytes
+        buf += struct.pack('B', dtype)
+        buf += struct.pack('<I', len(shape))
+        for dim in shape:
+            buf += struct.pack('<I', dim)
+        buf += data
+    checksum = hashlib.sha256(buf).digest()
+    buf += checksum
+    with open(filename, 'wb') as f:
+        f.write(buf)
+
+# Merge test: file_a has tensor "alpha" (float32, 2x2) and "beta" (float32, 3)
+alpha_a = b''
+for v in [1.0, 2.0, 3.0, 4.0]:
+    alpha_a += struct.pack('<f', v)
+beta_a = b''
+for v in [10.0, 20.0, 30.0]:
+    beta_a += struct.pack('<f', v)
+write_checkpoint('/tmp/testdata/merge_a.bin',
+    {"name": "model-a", "framework": "pytorch"},
+    [("alpha", 0, [2, 2], alpha_a), ("beta", 0, [3], beta_a)])
+
+# file_b has tensor "alpha" (float32, 2x2) different values, and "gamma" (float64, 2)
+alpha_b = b''
+for v in [5.0, 6.0, 7.0, 8.0]:
+    alpha_b += struct.pack('<f', v)
+gamma_b = b''
+for v in [100.0, 200.0]:
+    gamma_b += struct.pack('<d', v)
+write_checkpoint('/tmp/testdata/merge_b.bin',
+    {"name": "model-b", "framework": "jax", "extra": "field"},
+    [("alpha", 0, [2, 2], alpha_b), ("gamma", 1, [2], gamma_b)])
+
+# file_c has tensor "alpha" (float64, 2x2) for dtype promotion test
+alpha_c = b''
+for v in [9.0, 12.0, 15.0, 18.0]:
+    alpha_c += struct.pack('<d', v)
+write_checkpoint('/tmp/testdata/merge_c.bin',
+    {"name": "model-c"},
+    [("alpha", 1, [2, 2], alpha_c)])
+
+# Drift test: 4 snapshots of same tensor with decreasing changes (converging)
+snapshots = []
+base_vals = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+changes = [0.5, 0.2, 0.05]  # decreasing = converging
+current = list(base_vals)
+for i in range(4):
+    t_data = b''
+    for v in current:
+        t_data += struct.pack('<f', v)
+    write_checkpoint(f'/tmp/testdata/drift_{i}.bin',
+        {"name": f"epoch-{i}", "seed": 42},
+        [("weights", 0, [2, 3], t_data)])
+    if i < 3:
+        current = [v + changes[i] for v in current]
+
+# Drift test: diverging tensor (increasing changes)
+div_base = [1.0, 2.0]
+div_changes = [0.01, 0.05, 0.2]
+div_current = list(div_base)
+for i in range(4):
+    t_data = b''
+    for v in div_current:
+        t_data += struct.pack('<f', v)
+    # Also include a second tensor "bias" that converges
+    b_data = b''
+    b_vals = [10.0 + i * (0.5 / (i + 1)), 20.0 + i * (0.3 / (i + 1))]
+    for v in b_vals:
+        b_data += struct.pack('<f', v)
+    write_checkpoint(f'/tmp/testdata/drift_mix_{i}.bin',
+        {"name": f"mix-epoch-{i}"},
+        [("diverging_w", 0, [2], t_data), ("converging_b", 0, [2], b_data)])
+    if i < 3:
+        div_current = [v + div_changes[i] for v in div_current]
+
+print("Merge and drift test data created")
+PYEOF2
+
+# Test merge with --conflict first (default)
+OUTPUT=$(/app/repro-verify merge-checkpoints /tmp/testdata/merged_first.bin /tmp/testdata/merge_a.bin /tmp/testdata/merge_b.bin 2>/dev/null)
+EXIT_CODE=$?
+check "merge-checkpoints first exits 0" "[ $EXIT_CODE -eq 0 ]"
+check "merge first reports num_input_files=2" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['num_input_files']==2\""
+check "merge first reports total_tensors=3" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['total_tensors']==3\""
+check "merge first reports conflicts_resolved=1" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['conflicts_resolved']==1\""
+check "merge first conflict_strategy=first" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['conflict_strategy']=='first'\""
+
+# Verify the output file is a valid MLCK
+OUTPUT2=$(/app/repro-verify verify-checkpoint /tmp/testdata/merged_first.bin)
+check "merge first output is valid MLCK" "echo '$OUTPUT2' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['valid']==True\""
+check "merge first output has 3 tensors" "echo '$OUTPUT2' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['num_tensors']==3\""
+check "merge first keeps alpha from first file" "echo '$OUTPUT2' | python3 -c \"
+import sys,json,struct,hashlib
+d=json.load(sys.stdin)
+alpha=[t for t in d['tensors'] if t['name']=='alpha'][0]
+expected_data=b''
+for v in [1.0,2.0,3.0,4.0]:
+    expected_data+=struct.pack('<f',v)
+expected_hash=hashlib.sha256(expected_data).hexdigest()
+assert alpha['checksum']==expected_hash, f'{alpha[\"checksum\"]} != {expected_hash}'
+\""
+
+# Test merge with --conflict last
+OUTPUT=$(/app/repro-verify merge-checkpoints /tmp/testdata/merged_last.bin /tmp/testdata/merge_a.bin /tmp/testdata/merge_b.bin --conflict last 2>/dev/null)
+EXIT_CODE=$?
+check "merge-checkpoints last exits 0" "[ $EXIT_CODE -eq 0 ]"
+check "merge last conflict_strategy=last" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['conflict_strategy']=='last'\""
+OUTPUT2=$(/app/repro-verify verify-checkpoint /tmp/testdata/merged_last.bin)
+check "merge last keeps alpha from last file" "echo '$OUTPUT2' | python3 -c \"
+import sys,json,struct,hashlib
+d=json.load(sys.stdin)
+alpha=[t for t in d['tensors'] if t['name']=='alpha'][0]
+expected_data=b''
+for v in [5.0,6.0,7.0,8.0]:
+    expected_data+=struct.pack('<f',v)
+expected_hash=hashlib.sha256(expected_data).hexdigest()
+assert alpha['checksum']==expected_hash
+\""
+
+# Test merge with --conflict average (same dtype)
+OUTPUT=$(/app/repro-verify merge-checkpoints /tmp/testdata/merged_avg.bin /tmp/testdata/merge_a.bin /tmp/testdata/merge_b.bin --conflict average 2>/dev/null)
+EXIT_CODE=$?
+check "merge-checkpoints average exits 0" "[ $EXIT_CODE -eq 0 ]"
+check "merge average conflict_strategy=average" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['conflict_strategy']=='average'\""
+OUTPUT2=$(/app/repro-verify verify-checkpoint /tmp/testdata/merged_avg.bin)
+check "merge average alpha is averaged" "echo '$OUTPUT2' | python3 -c \"
+import sys,json,struct,hashlib
+d=json.load(sys.stdin)
+alpha=[t for t in d['tensors'] if t['name']=='alpha'][0]
+expected_data=b''
+for v in [3.0,4.0,5.0,6.0]:
+    expected_data+=struct.pack('<f',v)
+expected_hash=hashlib.sha256(expected_data).hexdigest()
+assert alpha['checksum']==expected_hash, f'avg checksum mismatch: {alpha[\"checksum\"]} != {expected_hash}'
+\""
+
+# Test merge with dtype promotion (float32 + float64 -> float64)
+OUTPUT=$(/app/repro-verify merge-checkpoints /tmp/testdata/merged_promo.bin /tmp/testdata/merge_a.bin /tmp/testdata/merge_c.bin --conflict average 2>/dev/null)
+EXIT_CODE=$?
+check "merge dtype promotion exits 0" "[ $EXIT_CODE -eq 0 ]"
+OUTPUT2=$(/app/repro-verify verify-checkpoint /tmp/testdata/merged_promo.bin)
+check "merge dtype promotion alpha is float64" "echo '$OUTPUT2' | python3 -c \"import sys,json; d=json.load(sys.stdin); alpha=[t for t in d['tensors'] if t['name']=='alpha'][0]; assert alpha['dtype']=='float64', f'got {alpha[\"dtype\"]}'\""
+
+# Test merge metadata merging (later overrides shared keys, preserves others)
+check "merge metadata later file overrides shared keys" "echo '$OUTPUT2' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['metadata'].get('name')=='model-c'\""
+check "merge metadata preserves non-conflicting earlier keys" "echo '$OUTPUT2' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['metadata'].get('framework')=='pytorch'\""
+
+# Test tensor source info
+OUTPUT=$(/app/repro-verify merge-checkpoints /tmp/testdata/merged_src.bin /tmp/testdata/merge_a.bin /tmp/testdata/merge_b.bin 2>/dev/null)
+check "merge tensor_sources has alpha with 2 sources" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); alpha=[t for t in d['tensor_sources'] if t['name']=='alpha'][0]; assert len(alpha['sources'])==2\""
+check "merge tensor_sources gamma unique" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); gamma=[t for t in d['tensor_sources'] if t['name']=='gamma'][0]; assert gamma['resolution']=='unique'\""
+
+# ============ TEST: drift-analysis ============
+
+# Test basic drift analysis (converging)
+OUTPUT=$(/app/repro-verify drift-analysis /tmp/testdata/drift_0.bin /tmp/testdata/drift_1.bin /tmp/testdata/drift_2.bin /tmp/testdata/drift_3.bin 2>/dev/null)
+EXIT_CODE=$?
+check "drift-analysis exits 0" "[ $EXIT_CODE -eq 0 ]"
+check "drift num_snapshots=4" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['num_snapshots']==4\""
+check "drift num_analyzed_tensors=1" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['num_analyzed_tensors']==1\""
+check "drift has step_changes with 3 entries" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert len(d['tensors'][0]['step_changes'])==3\""
+check "drift step_changes decreasing" "echo '$OUTPUT' | python3 -c \"
+import sys,json
+d=json.load(sys.stdin)
+sc=d['tensors'][0]['step_changes']
+assert sc[0]>sc[1]>sc[2], f'not decreasing: {sc}'
+\""
+check "drift convergence=converging" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['tensors'][0]['convergence']=='converging'\""
+check "drift stability_score>0" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['tensors'][0]['stability_score']>0\""
+check "drift overall_convergence=converging" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['overall_convergence']=='converging'\""
+
+# Test drift with 2 files (minimum)
+OUTPUT=$(/app/repro-verify drift-analysis /tmp/testdata/drift_0.bin /tmp/testdata/drift_1.bin 2>/dev/null)
+check "drift 2-file has 1 step_change" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert len(d['tensors'][0]['step_changes'])==1\""
+check "drift 2-file convergence=converging" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['tensors'][0]['convergence']=='converging'\""
+
+# Test drift with skipped tensors (tensor not in all files)
+OUTPUT=$(/app/repro-verify drift-analysis /tmp/testdata/merge_a.bin /tmp/testdata/merge_b.bin 2>/dev/null)
+check "drift skipped_tensors has entries" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert len(d['skipped_tensors'])>0\""
+check "drift analyzed only common tensors" "echo '$OUTPUT' | python3 -c \"import sys,json; d=json.load(sys.stdin); assert d['num_analyzed_tensors']==1\""
+
+# Test mean_change computation
+check "drift mean_change is positive" "echo '$OUTPUT' | python3 -c \"
+import sys,json; d=json.load(sys.stdin)
+if d['num_analyzed_tensors']>0:
+    assert d['tensors'][0]['mean_change']>=0
+\""
+
+# ============ SUMMARY ============
+
+echo ""
+echo "=============================="
+echo "Results: $PASS passed, $FAIL failed, $TOTAL total"
+echo "=============================="
+
+# Write reward
+mkdir -p /logs/verifier
+if [ $FAIL -eq 0 ]; then
+    echo "1.0" > /logs/verifier/reward.txt
+else
+    echo "0.0" > /logs/verifier/reward.txt
+fi

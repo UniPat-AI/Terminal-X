@@ -1,0 +1,623 @@
+// Copyright © SixtyFPS GmbH <info@slint.dev>
+// SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0
+
+import { LineEdit, Palette, VerticalBox, CheckBox, ComboBox, ScrollView, Button, HorizontalBox, SpinBox, Slider } from "std-widgets.slint";
+
+import { Api, ElementInformation, PropertyDeclaration, PropertyGroup, PropertyInformation, PropertyValue, PropertyValueKind } from "../api.slint";
+import { GroupHeader } from "../components/group.slint";
+import { BodyStrongText } from "../components/body-strong-text.slint";
+import { BodyText } from "../components/body-text.slint";
+import { StateLayer } from "../components/state-layer.slint";
+import { EditorSizeSettings, Icons, EditorAnimationSettings, EditorSpaceSettings, EditorSizeSettings, EditorFontSettings, EditorPalette } from "../components/styling.slint";
+
+component CodeButton inherits Button {
+    in property <ElementInformation> element-information;
+    in property <PropertyInformation> property-information;
+
+    text: @tr("Code");
+    clicked => {
+        Api.show-document-offset-range(
+            element-information.source-uri,
+            Api.property-declaration-ranges(property-information.name).defined-at.expression-range.start,
+            Api.property-declaration-ranges(property-information.name).defined-at.expression-range.start,
+            true,
+        );
+    }
+}
+
+component ResetButton inherits Button {
+    in property <ElementInformation> element-information;
+    in property <PropertyInformation> property-information;
+    text: @tr("Reset");
+    clicked => {
+        Api.set-code-binding(
+            element-information.source-uri,
+            element-information.source-version,
+            element-information.range.start,
+            property-information.name,
+            "",
+        );
+    }
+}
+
+component NameLabel inherits HorizontalLayout {
+    in property <ElementInformation> element-information;
+    in property <PropertyInformation> property-information;
+    horizontal-stretch: 0;
+    BodyText {
+        min-width: EditorSizeSettings.min-prefix-text-width;
+
+        text: root.property-information.name;
+
+        font-size: 1rem;
+        font-weight: property-information.value.code != "" ? EditorFontSettings.bold-font-weight : EditorFontSettings.light-font-weight;
+        font-italic: property-information.value.code == "";
+
+        overflow: elide;
+    }
+}
+
+component ResettingLineEdit {
+    property <length> border: 3px;
+    in property <string> default-text;
+    in-out property <bool> can-compile: true;
+
+    in property <bool> enabled <=> le.enabled;
+    in property <InputType> input-type <=> le.input-type;
+    in property <TextHorizontalAlignment> horizontal-alignment <=> le.horizontal-alignment;
+    in property <string> placeholder-text <=> le.placeholder-text;
+    out property <bool> has-focus <=> le.has-focus;
+    out property <string> text <=> le.text;
+
+    callback accepted <=> le.accepted;
+    callback edited <=> le.edited;
+
+    min-width <=> le.min-width;
+    preferred-width <=> le.preferred-width;
+    max-width <=> le.max-width;
+
+    min-height <=> le.min-height;
+    preferred-height <=> le.preferred-height;
+    max-height <=> le.max-height;
+
+    le := LineEdit {
+        width: 100%;
+        height: 100%;
+        x: 0px;
+        y: 0px;
+
+        text: root.default-text;
+        font-size: 1rem;
+
+        // Reset on focus loss:
+        changed has-focus => {
+            if !self.has_focus && text != default-text {
+                if root.can-compile {
+                    root.accepted(self.text);
+                }
+            } else {
+                self.text = root.default-text;
+                root.can-compile = true;
+            }
+        }
+    }
+
+    Rectangle {
+        visible: !root.can-compile;
+
+        background: Colors.red.transparentize(0.94);
+        x: root.border;
+        y: root.border;
+        width: root.width - 2 * root.border;
+        height: root.height - 2 * root.border;
+
+        border-radius: root.border;
+    }
+}
+
+component FloatWidget inherits VerticalLayout {
+    in property <ElementInformation> element-information;
+    in property <PropertyInformation> property-information;
+
+    private property <string> current-unit: find_current_unit(property-information.value);
+
+    pure function find_current_unit(value: PropertyValue) -> string {
+        if value.visual-items.length == 0 {
+            return "";
+        }
+        return value.visual-items[self.find-current-index(value)];
+    }
+
+    pure function find_current_index(value: PropertyValue) -> int {
+        return value.code == "" ? value.default-selection : value.value-int;
+    }
+
+    width: 100%;
+
+    NameLabel {
+        property-information: root.property-information;
+        element-information: root.element-information;
+    }
+
+    function set-binding() {
+        Api.set-code-binding(
+            self.element-information.source-uri,
+            self.element-information.source-version,
+            self.element-information.range.start,
+            self.property-information.name,
+            number.text == "" ? "" : number.text + self.current-unit,
+        );
+    }
+
+    HorizontalLayout {
+        spacing: EditorSpaceSettings.default-spacing;
+        alignment: stretch;
+        height: 2rem;
+        number := ResettingLineEdit {
+            horizontal-alignment: right;
+            min-width: EditorSizeSettings.float-size;
+            horizontal-stretch: 0;
+
+            default-text: property-information.value.value-float;
+
+            edited(text) => {
+                self.can-compile = Api.test-code-binding(
+                    root.element-information.source-uri,
+                    root.element-information.source-version,
+                    root.element-information.range.start,
+                    root.property-information.name,
+                    number.text == "" ? "" : number.text + root.current-unit,
+                );
+            }
+
+            accepted(text) => {
+                root.set-binding();
+            }
+        }
+
+        if property-information.value.visual-items.length > 1: ComboBox {
+            horizontal-stretch: 0;
+
+            min-width: EditorSizeSettings.length-combo;
+            model: property-information.value.visual-items;
+            current-index: root.find_current_index(root.property-information.value);
+
+            selected(unit) => {
+                root.current-unit = unit;
+                set-binding();
+            }
+        }
+        if property-information.value.visual-items.length == 1: Text {
+            text: property-information.value.visual-items[0];
+
+            changed text => {
+                root.current-unit = self.text;
+            }
+        }
+    }
+}
+
+component ColorWidget inherits VerticalLayout {
+    in property <ElementInformation> element-information;
+    in property <PropertyInformation> property-information;
+    padding-bottom: EditorSpaceSettings.property-spacing;
+    width: 100%;
+    NameLabel {
+        property-information: root.property-information;
+        element-information: root.element-information;
+    }
+
+    HorizontalLayout {
+        spacing: EditorSpaceSettings.default-spacing;
+        alignment: stretch;
+
+        ResettingLineEdit {
+            default-text: property-information.value.value-string;
+
+            edited(text) => {
+                if text == "" {
+                    // allow empty text -- which will delete the property
+                    self.can-compile = true;
+                    color-preview.background = Colors.transparent;
+                } else {
+                    self.can-compile = Api.string-is-color(text);
+                    if self.can-compile {
+                        color-preview.background = Api.string-to-color(text);
+                    }
+                }
+            }
+
+            accepted(text) => {
+                Api.set-code-binding(
+                    root.element-information.source-uri,
+                    root.element-information.source-version,
+                    root.element-information.range.start,
+                    root.property-information.name,
+                    text,
+                );
+            }
+        }
+
+        color-preview := Rectangle {
+            height: 1.8rem;
+            background: property-information.value.value-brush;
+            border-width: 1px;
+            border-color: Palette.foreground;
+        }
+    }
+}
+
+export component ExpandableProperty inherits Rectangle {
+    callback toggled;
+    in-out property <bool> checked:false;
+    property <duration> dur:300ms;
+    in-out property <color> headerBG: Palette.alternate-background;
+    in-out property <bool> enabled:true;
+    in property <string> title: "Title";
+    clip: true;
+    height: header.height + EditorSpaceSettings.default-spacing + (root.checked ? content.preferred-height : 0px);
+    animate height {
+        duration: dur;
+        easing: ease-out;
+    }
+
+    VerticalLayout {
+        x: 0;
+        spacing: EditorSpaceSettings.default-spacing;
+        Rectangle {
+            height: 5px;
+        }
+
+        touch-area := TouchArea {
+            clicked => {
+                if (root.enabled) {
+                    root.checked = !root.checked;
+                    root.toggled();
+                }
+            }
+
+            state-layer := StateLayer {
+                width: 100%;
+                height: 100%;
+                has-hover: touch-area.has-hover;
+                pressed: touch-area.pressed;
+            }
+
+            header := Rectangle {
+                width: 100%;
+                height: 30px;
+                background: headerBG;
+            }
+
+            HorizontalLayout {
+                x: 0;
+                y: 0;
+                width: 100%;
+                alignment: stretch;
+
+                accordionIcon := Image {
+                    width: EditorSpaceSettings.group-indent;
+                    source: Icons.add;
+                    colorize: Palette.foreground;
+                    vertical-alignment: top;
+                    visible: state-layer.has-hover;
+                    rotation-angle: root.checked ? 180deg : 0deg;
+                    animate rotation-angle {
+                        duration: dur / 2;
+                        easing: ease-in;
+                    }
+                }
+
+                content := Rectangle {
+                    background: headerBG;
+                    height: root.checked ? self.preferred-height : 10px;
+                    animate height {
+                        duration: dur;
+                        easing: ease-out;
+                    }
+                    VerticalLayout {
+                        width: 100%;
+                        @children
+                    }
+                }
+            }
+        }
+    }
+}
+
+component ExpandableGroup {
+    in property <ElementInformation> element-information;
+    in property <string> text;
+    in property <[PropertyInformation]> properties;
+
+    property <bool> open: true;
+    group-layer := Rectangle {
+
+        content-layer := VerticalLayout {
+            // header
+            padding-left: 0;
+            padding-right: EditorSpaceSettings.default-padding;
+
+            if text != "": Rectangle {
+                touch-area := TouchArea {
+                    clicked => {
+                        root.open = !root.open;
+                    }
+                }
+
+                state-layer := StateLayer {
+                    width: group-layer.width - EditorSpaceSettings.default-padding;
+                    height: group-layer.height;
+                    x: 0;
+                    y: group-layer.y;
+                    has-hover: touch-area.has-hover;
+                    pressed: touch-area.pressed;
+                }
+
+                HorizontalLayout {
+                    icon-image := Image {
+                        width: EditorSizeSettings.default-icon-width;
+                        colorize: Palette.foreground;
+                        source: Icons.chevron-down;
+                        height: 2rem;
+                        rotation-origin-x: self.width / 2;
+                        rotation-origin-y: self.height / 2;
+                        states [
+                            closed when !root.open: {
+                                rotation-angle: -0.25turn;
+                            }
+                        ]
+
+                        animate rotation-angle { duration: EditorAnimationSettings.roation-duration; }
+                    }
+
+                    BodyStrongText {
+                        text: root.text;
+                    }
+                }
+            }
+
+            if root.open: Rectangle {
+                background: Palette.alternate-background;
+                VerticalLayout {
+                    spacing: EditorSpaceSettings.property-spacing;
+                    padding-left: EditorSpaceSettings.group-indent;
+                    padding-right: EditorSpaceSettings.group-indent;
+                    padding-top: EditorSpaceSettings.default-padding;
+                    padding-bottom: EditorSpaceSettings.default-padding;
+                    for property in root.properties: HorizontalLayout {
+                        alignment: stretch;
+
+                        if property.value.kind == PropertyValueKind.boolean: VerticalLayout {
+
+                            NameLabel {
+                                property-information: property;
+                                element-information: root.element-information;
+                            }
+
+                            HorizontalLayout {
+                                alignment: start;
+                                height: 2rem;
+                                Rectangle {
+                                    width: 100%;
+                                    height: 100%;
+                                    background: Palette.alternate-background;
+                                    HorizontalLayout {
+                                        alignment: start;
+                                        padding-left: 0;
+                                        CheckBox {
+                                            checked: property.value.value_bool;
+
+                                            toggled() => {
+                                                Api.set-code-binding(
+                                    root.element-information.source-uri,
+                                    root.element-information.source-version,
+                                    root.element-information.range.start,
+                                    property.name,
+                                    self.checked ? "true" : "false",
+                                );
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if (property.value.kind == PropertyValueKind.color) || (property.value.kind == PropertyValueKind.brush): ColorWidget {
+                            element-information <=> root.element-information;
+                            property-information: property;
+                        }
+
+                        if property.value.kind == PropertyValueKind.code: VerticalLayout {
+                            padding-top: 2px;
+
+                            NameLabel {
+                                property-information: property;
+                                element-information: root.element-information;
+                            }
+
+                            spacing: EditorSpaceSettings.default-spacing;
+                            if property.value.code == "": Rectangle {
+                                min-height: 2rem;
+                                width: 100%;
+                                background: Palette.alternate-background;
+                                Text {
+                                    x: EditorSpaceSettings.default-padding;
+                                    horizontal-alignment: left;
+                                    vertical-alignment: center;
+                                    text: @tr("Not Set");
+                                    font-italic: true;
+                                }
+                            }
+                            if property.value.code != "": HorizontalLayout {
+                                spacing: EditorSpaceSettings.default-spacing;
+                                ResetButton {
+                                    element-information <=> root.element-information;
+                                    property-information: property;
+                                }
+
+                                CodeButton {
+                                    element-information <=> root.element-information;
+                                    property-information: property;
+                                }
+                            }
+                        }
+                        if property.value.kind == PropertyValueKind.enum: VerticalLayout {
+
+                            NameLabel {
+                                property-information: property;
+                                element-information: root.element-information;
+                            }
+
+                            HorizontalLayout {
+                                ComboBox {
+                                    current-index: property.value.value-int;
+
+                                    model: property.value.visual-items;
+
+                                    selected(value) => {
+                                        Api.set-code-binding(
+                                        root.element-information.source-uri,
+                                        root.element-information.source-version,
+                                        root.element-information.range.start,
+                                        property.name,
+                                        property.value.value_string + "." + value,
+                                    )
+                                    }
+                                }
+                            }
+                        }
+                        if property.value.kind == PropertyValueKind.float:  FloatWidget {
+                            element-information <=> root.element-information;
+                            property-information: property;
+                        }
+                        if property.value.kind == PropertyValueKind.integer: VerticalLayout {
+                            NameLabel {
+                                property-information: property;
+                                element-information: root.element-information;
+                            }
+
+                            HorizontalLayout {
+                                height: 2rem;
+                                spacing: EditorSpaceSettings.default-spacing;
+                                ResettingLineEdit {
+                                    horizontal-alignment: right;
+                                    input-type: number;
+
+                                    default-text: property.value.value-int;
+
+                                    edited(text) => {
+                                        self.can-compile = Api.test-code-binding(
+                                    root.element-information.source-uri,
+                                    root.element-information.source-version,
+                                    root.element-information.range.start,
+                                    property.name,
+                                    text,
+                                );
+                                    }
+
+                                    accepted(text) => {
+                                        Api.set-code-binding(
+                                    root.element-information.source-uri,
+                                    root.element-information.source-version,
+                                    root.element-information.range.start,
+                                    property.name,
+                                    text,
+                                );
+                                    }
+                                }
+                            }
+                        }
+                        if property.value.kind == PropertyValueKind.string: VerticalLayout {
+
+                            NameLabel {
+                                property-information: property;
+                                element-information: root.element-information;
+                            }
+
+                            HorizontalLayout {
+                                spacing: EditorSpaceSettings.default-spacing;
+                                height: 2rem;
+
+                                ResettingLineEdit {
+                                    default-text: property.value.value-string;
+
+                                    edited(text) => {
+                                        self.can-compile = Api.test-string-binding(
+                                    root.element-information.source-uri,
+                                    root.element-information.source-version,
+                                    root.element-information.range.start,
+                                    property.name,
+                                    text,
+                                    property.value.is-translatable,
+                                    property.value.tr-context,
+                                    property.value.tr-plural,
+                                    property.value.tr-plural-expression,
+                                );
+                                    }
+
+                                    accepted(text) => {
+                                        Api.set-string-binding(
+                                    root.element-information.source-uri,
+                                    root.element-information.source-version,
+                                    root.element-information.range.start,
+                                    property.name,
+                                    text,
+                                    property.value.is-translatable,
+                                    property.value.tr-context,
+                                    property.value.tr-plural,
+                                    property.value.tr-plural-expression,
+                                );
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component PropertyView {
+    in property <ElementInformation> current-element <=> Api.current-element;
+    in property <[PropertyGroup]> properties <=> Api.properties;
+
+    property <length> key-width: self.width / 2.5;
+    property <bool> element-loaded: root.properties.length > 0;
+
+    width: EditorSizeSettings.property-bar-width;
+
+    content-layer := VerticalLayout {
+        GroupHeader {
+            title: @tr("{} Properties", root.current-element.type-name);
+            vertical-stretch: 0;
+        }
+
+        if !root.element-loaded: Text {
+            text: @tr("Select an Element");
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            vertical-stretch: 1;
+        }
+
+        if root.element-loaded: ScrollView {
+            preferred-height: groups.preferred-height;
+            groups := VerticalBox {
+                alignment: start;
+
+                for group in root.properties: ExpandableGroup {
+                    text: group.group-name;
+
+                    element-information <=> root.current-element;
+                    properties: group.properties;
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        x: 0;
+        width: 1px;
+        background: Palette.border;
+    }
+}

@@ -1,0 +1,7 @@
+Advanced sorting algorithms improve upon basic comparison based sorts. Merge sort uses divide and conquer to split arrays and merge sorted halves achieving consistent performance. Quick sort selects a pivot element and partitions the array achieving excellent average case performance. Radix sort and counting sort achieve linear time for integer sorting by exploiting value ranges.
+
+Graph algorithms solve complex network problems efficiently. Breadth first search and depth first search form the basis of many graph traversal algorithms. Shortest path algorithms like Dijkstra algorithm and Bellman Ford algorithm find optimal routes in weighted graphs. Minimum spanning tree algorithms like Kruskal and Prim connect all nodes with minimum total edge weight.
+
+Dynamic programming solves complex problems by breaking them into overlapping subproblems. Memoization stores previously computed results to avoid redundant calculations. Classic dynamic programming problems include fibonacci sequence knapsack problem and longest common subsequence. String matching algorithms like KMP and Rabin Karp enable efficient pattern searching.
+
+Advanced data structures extend basic building blocks for specialized use cases. Trees and binary search trees provide efficient lookup insertion and deletion operations. Balanced trees like AVL trees and red black trees maintain logarithmic height. Hash tables use hash functions to map keys to indices. Segment trees and Fenwick trees support efficient range queries. Trie data structures enable fast prefix matching for string operations.

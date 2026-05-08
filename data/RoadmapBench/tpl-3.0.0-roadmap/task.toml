@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "tpl-3.0.0-roadmap"
+description = "Namespace migration, multi_future class, condition-variable waiting, non-blocking parallelize_loop"
+category    = "software_engineering"
+difficulty  = "medium"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__tpl-3.0.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

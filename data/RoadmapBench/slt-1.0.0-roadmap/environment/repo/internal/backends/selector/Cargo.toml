@@ -1,0 +1,34 @@
+# Copyright © SixtyFPS GmbH <info@slint-ui.com>
+# SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-Slint-commercial
+
+[package]
+name = "i-slint-backend-selector"
+version = "0.3.5"
+authors = ["Slint Developers <info@slint-ui.com>"]
+edition = "2021"
+license = "GPL-3.0-only OR LicenseRef-Slint-commercial"
+description = "Helper crate to pick the default rendering backend for Slint"
+repository = "https://github.com/slint-ui/slint"
+homepage = "https://slint-ui.com"
+
+[lib]
+path = "lib.rs"
+
+[features]
+backend-winit = ["backend-winit-x11", "backend-winit-wayland"]
+backend-winit-x11 = ["i-slint-backend-winit/x11"]
+backend-winit-wayland = ["i-slint-backend-winit/wayland"]
+
+renderer-winit-femtovg = ["i-slint-backend-winit/renderer-winit-femtovg"]
+renderer-winit-skia = ["i-slint-backend-winit/renderer-winit-skia"]
+renderer-winit-skia-opengl = ["i-slint-backend-winit/renderer-winit-skia-opengl"]
+renderer-winit-software = ["i-slint-backend-winit/renderer-winit-software"]
+
+rtti = ["i-slint-backend-winit?/rtti", "i-slint-backend-qt?/rtti"]
+
+[dependencies]
+i-slint-core = { version = "=0.3.5", path = "../../../internal/core", default-features = false }
+i-slint-backend-winit = { version = "=0.3.5", path = "../winit", optional = true }
+i-slint-backend-qt = { version = "=0.3.5", path = "../qt", optional = true }
+
+cfg-if = "1"

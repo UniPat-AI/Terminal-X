@@ -1,0 +1,8 @@
+{
+  "description": "Correct code entry",
+  "machine": "door_lock",
+  "events": ["correct_code", "close"],
+  "context": {"attempts": 0, "has_master_key": false},
+  "expected_final_state": "locked",
+  "expected_trace": ["locked->unlocked", "unlocked->locked"]
+}

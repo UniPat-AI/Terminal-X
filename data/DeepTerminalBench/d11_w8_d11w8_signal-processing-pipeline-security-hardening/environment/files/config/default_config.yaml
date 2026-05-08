@@ -1,0 +1,34 @@
+pipeline:
+  name: "default-dsp-pipeline"
+  stages:
+    - name: "load"
+      type: "input"
+      format: "csv"
+    - name: "filter"
+      type: "fir"
+      cutoff: 200
+      filter_type: "lowpass"
+      num_taps: 51
+    - name: "analyze"
+      type: "fft"
+      window: "hann"
+    - name: "export"
+      type: "output"
+      format: "csv"
+
+filter:
+  cutoff: 200
+  type: "lowpass"
+  order: 4
+
+spectral:
+  window: "hann"
+  nperseg: 256
+  overlap_ratio: 0.5
+
+output:
+  directory: "/app/output"
+  formats:
+    - "csv"
+    - "json"
+  report_template: "DSP Analysis Report: $method filter"

@@ -1,0 +1,8 @@
+{
+  "record_id": "TXN-001258",
+  "source": "pos",
+  "amount": 3575.13,
+  "stage": "dedup",
+  "reason": "conflict",
+  "quarantined_at": "2025-01-15T23:50:00Z"
+}

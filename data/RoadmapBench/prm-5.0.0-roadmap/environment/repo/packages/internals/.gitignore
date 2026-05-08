@@ -1,0 +1,13 @@
+node_modules
+query-engine*
+libquery_engine*
+migration-engine*
+libquery*
+/engines
+/debug.d.ts
+/debug.js
+/debug.js.map
+pnpm-lock.yaml
+yarn-error.log
+.DS_Store
+

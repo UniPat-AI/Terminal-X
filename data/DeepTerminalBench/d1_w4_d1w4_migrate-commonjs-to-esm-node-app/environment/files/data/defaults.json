@@ -1,0 +1,22 @@
+{
+  "port": 3000,
+  "host": "localhost",
+  "logLevel": "info",
+  "db": {
+    "type": "sqlite",
+    "path": "./data/tasks.db"
+  },
+  "cache": {
+    "type": "memory",
+    "ttl": 300
+  },
+  "auth": {
+    "strategy": "jwt",
+    "secret": "dev-secret-key-change-in-prod",
+    "expiresIn": "24h"
+  },
+  "rateLimit": {
+    "windowMs": 900000,
+    "max": 100
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json", /* omg */
+  "include": ["**/*", "**/.*", "../packages/*/src/**/*"],
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "noImplicitOverride": false,
+    "sourceMap": true
+  }
+}

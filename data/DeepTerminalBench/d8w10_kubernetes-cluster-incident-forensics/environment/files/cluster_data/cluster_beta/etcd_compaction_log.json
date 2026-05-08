@@ -1,0 +1,18 @@
+[
+  {
+    "timestamp": "2024-03-15T10:30:25Z",
+    "compacted_revision": 62800,
+    "deleted_keys": [
+      "/registry/events/order-service/order-service-4a5b6c7d8-ord01.old-start",
+      "/registry/pods/analytics/analytics-batch-job-old"
+    ]
+  },
+  {
+    "timestamp": "2024-03-15T09:00:25Z",
+    "compacted_revision": 61500,
+    "deleted_keys": [
+      "/registry/configmaps/kube-system/leader-migration-old",
+      "/registry/leases/kube-system/kube-controller-manager-old"
+    ]
+  }
+]

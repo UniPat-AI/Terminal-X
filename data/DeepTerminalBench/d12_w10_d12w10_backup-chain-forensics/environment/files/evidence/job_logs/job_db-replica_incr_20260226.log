@@ -1,0 +1,3 @@
+[2026-02-26 00:01:00] INFO: Starting backup job incr_20260226_000000 for service db-replica
+[2026-02-26 00:01:00] INFO: Backup type: incremental, parent: full_20260225_000000
+[2026-02-26 00:01:35] INFO: Backup job incr_20260226_000000 completed. Duration: 35s. Size: 70MB.

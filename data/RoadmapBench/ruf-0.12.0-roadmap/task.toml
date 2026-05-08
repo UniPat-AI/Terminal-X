@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "ruf-0.12.0-roadmap"
+description = "Graduate lint rules from preview to stable, add new pytest-raises detection rule, and stabilize behavior changes for boolean subtype detection and trusted subprocess input"
+category    = "software_engineering"
+difficulty  = "hard"
+
+[verifier]
+timeout_sec = 2400
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__ruf-0.12.0-roadmap"
+build_timeout_sec = 1200
+cpus       = 2
+memory_mb  = 8192
+storage_mb = 20480

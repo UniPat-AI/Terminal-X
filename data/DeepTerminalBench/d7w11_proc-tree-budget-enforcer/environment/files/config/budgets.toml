@@ -1,0 +1,34 @@
+[default]
+max_rss_kb = 200000
+max_cpu_percent = 80.0
+max_fd_count = 100
+max_children = 3
+max_tree_rss_kb = 500000
+action = "log"
+
+[nginx]
+match = "nginx*"
+max_rss_kb = 200000
+max_cpu_percent = 80.0
+max_fd_count = 50
+max_children = 10
+max_tree_rss_kb = 800000
+action = "warn"
+
+[postgres]
+match = "postgres*"
+max_rss_kb = 300000
+max_cpu_percent = 90.0
+max_fd_count = 200
+max_children = 10
+max_tree_rss_kb = 500000
+action = "kill"
+
+[worker]
+match = "worker"
+max_rss_kb = 100000
+max_cpu_percent = 50.0
+max_fd_count = 50
+max_children = 2
+max_tree_rss_kb = 200000
+action = "log"

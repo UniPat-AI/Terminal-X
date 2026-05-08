@@ -1,0 +1,7 @@
+Database systems store and manage structured data efficiently. Relational databases use SQL for querying and manipulating data organized in tables with rows and columns. Database indexing creates data structures like B trees and hash indexes to speed up query execution and data retrieval.
+
+Query optimization transforms SQL queries into efficient execution plans. The query optimizer considers multiple strategies including index scans table scans and join algorithms like nested loop hash join and merge join. Cost based optimization estimates the computational cost of different plans.
+
+Transaction management ensures ACID properties atomicity consistency isolation and durability. Concurrency control mechanisms like locking and multiversion concurrency control handle simultaneous access. Database recovery uses write ahead logging to restore consistent state after failures.
+
+Normalization reduces data redundancy by decomposing tables into normal forms. Denormalization strategically introduces redundancy for query performance. Database partitioning splits large tables across multiple storage units for scalability. Replication copies data across multiple servers for high availability and fault tolerance.

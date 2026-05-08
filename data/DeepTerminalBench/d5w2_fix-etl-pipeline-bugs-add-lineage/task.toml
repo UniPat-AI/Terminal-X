@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+task_id = "d5w2_fix_etl_pipeline_bugs_add_lineage"
+title = "Fix ETL Pipeline Bugs and Add Lineage Tracking"
+difficulty = "hard"
+topics = [ "data-engineering", "etl", "python", "csv-processing", "data-quality",]
+estimated_time_minutes = 120
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0

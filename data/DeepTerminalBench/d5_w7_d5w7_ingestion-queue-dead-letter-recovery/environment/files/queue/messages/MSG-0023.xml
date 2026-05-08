@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document>
+  <doc_id>doc-0023</doc_id>
+  <doc_type>config_update</doc_type>
+  <content>ÿþ<config key="db_host">prod-db-01</config></content>
+  <metadata><author>system</author></metadata>
+</document>

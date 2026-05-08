@@ -1,0 +1,68 @@
+[2025-01-15 14:20:00] === Build started: full rebuild ===
+[2025-01-15 14:20:01] make[1]: Entering directory '/app/project'
+[2025-01-15 14:20:02] make[2]: Entering directory '/app/project/core'
+[2025-01-15 14:20:03] gcc -c -Wall -O2 src/init.c -o obj/init.o
+[2025-01-15 14:20:04] gcc -c -Wall -O2 src/memory.c -o obj/memory.o
+[2025-01-15 14:20:05] gcc -c -Wall -O2 src/errors.c -o obj/errors.o
+[2025-01-15 14:20:06] ar rcs lib/libcore.a obj/init.o obj/memory.o obj/errors.o
+[2025-01-15 14:20:07] make[2]: Leaving directory '/app/project/core'
+[2025-01-15 14:20:08] make[2]: Entering directory '/app/project/config'
+[2025-01-15 14:20:09] gcc -c -I../core/include -Wall -O2 src/parser.c -o obj/parser.o
+[2025-01-15 14:20:10] gcc -c -I../core/include -Wall -O2 src/loader.c -o obj/loader.o
+[2025-01-15 14:20:11] ar rcs lib/libconfig.a obj/parser.o obj/loader.o
+[2025-01-15 14:20:12] make[2]: Leaving directory '/app/project/config'
+[2025-01-15 14:20:13] make[2]: Entering directory '/app/project/utils'
+[2025-01-15 14:20:14] gcc -c -I../core/include -Wall -O2 src/strings.c -o obj/strings.o
+[2025-01-15 14:20:15] gcc -c -I../core/include -Wall -O2 src/collections.c -o obj/collections.o
+[2025-01-15 14:20:16] gcc -c -I../core/include -Wall -O2 src/hash.c -o obj/hash.o
+[2025-01-15 14:20:17] ar rcs lib/libutils.a obj/strings.o obj/collections.o obj/hash.o
+[2025-01-15 14:20:18] make[2]: Leaving directory '/app/project/utils'
+[2025-01-15 14:20:19] make[2]: Entering directory '/app/project/crypto'
+[2025-01-15 14:20:20] gcc -c -I../core/include -I../utils/include -I../auth/include -Wall -O2 src/cipher.c -o obj/cipher.o
+[2025-01-15 14:20:21] gcc -c -I../core/include -I../utils/include -Wall -O2 src/hash_algo.c -o obj/hash_algo.o
+[2025-01-15 14:20:22] gcc -c -I../core/include -I../utils/include -Wall -O2 src/random.c -o obj/random.o
+[2025-01-15 14:20:23] ar rcs lib/libcrypto.a obj/cipher.o obj/hash_algo.o obj/random.o
+[2025-01-15 14:20:24] make[2]: Leaving directory '/app/project/crypto'
+[2025-01-15 14:20:25] make[2]: Entering directory '/app/project/auth'
+[2025-01-15 14:20:26] gcc -c -I../core/include -I../crypto/include -I../utils/include -Wall -O2 src/tokens.c -o obj/tokens.o
+[2025-01-15 14:20:27] gcc -c -I../core/include -I../crypto/include -I../utils/include -Wall -O2 src/session.c -o obj/session.o
+[2025-01-15 14:20:28] ar rcs lib/libauth.a obj/tokens.o obj/session.o
+[2025-01-15 14:20:29] make[2]: Leaving directory '/app/project/auth'
+[2025-01-15 14:20:30] make[2]: Entering directory '/app/project/logging_mod'
+[2025-01-15 14:20:31] gcc -c -I../core/include -I../config/include -Wall -O2 src/logger.c -o obj/logger.o
+[2025-01-15 14:20:32] gcc -c -I../core/include -I../config/include -Wall -O2 src/formatter.c -o obj/formatter.o
+[2025-01-15 14:20:33] ar rcs lib/liblogging.a obj/logger.o obj/formatter.o
+[2025-01-15 14:20:34] make[2]: Leaving directory '/app/project/logging_mod'
+[2025-01-15 14:20:35] make[2]: Entering directory '/app/project/network'
+[2025-01-15 14:20:36] gcc -c -I../core/include -I../utils/include -Wall -O2 src/socket.c -o obj/socket.o
+[2025-01-15 14:20:37] gcc -c -I../core/include -I../utils/include -Wall -O2 src/protocol.c -o obj/protocol.o
+[2025-01-15 14:20:38] gcc -c -I../core/include -I../utils/include -Wall -O2 src/dns.c -o obj/dns.o
+[2025-01-15 14:20:39] ar rcs lib/libnetwork.a obj/socket.o obj/protocol.o obj/dns.o
+[2025-01-15 14:20:40] make[2]: Leaving directory '/app/project/network'
+[2025-01-15 14:20:41] make[2]: Entering directory '/app/project/storage'
+[2025-01-15 14:20:42] gcc -c -I../core/include -I../config/include -Wall -O2 src/backend.c -o obj/backend.o
+[2025-01-15 14:20:43] gcc -c -I../core/include -I../config/include -Wall -O2 src/cache.c -o obj/cache.o
+[2025-01-15 14:20:44] ar rcs lib/libstorage.a obj/backend.o obj/cache.o
+[2025-01-15 14:20:45] make[2]: Leaving directory '/app/project/storage'
+[2025-01-15 14:20:46] make[2]: Entering directory '/app/project/scheduler'
+[2025-01-15 14:20:47] gcc -c -I../core/include -I../logging_mod/include -I../config/include -Wall -O2 src/worker.c -o obj/worker.o
+[2025-01-15 14:20:48] gcc -c -I../core/include -I../logging_mod/include -I../config/include -Wall -O2 src/queue.c -o obj/queue.o
+[2025-01-15 14:20:49] ar rcs lib/libscheduler.a obj/worker.o obj/queue.o
+[2025-01-15 14:20:50] make[2]: Leaving directory '/app/project/scheduler'
+[2025-01-15 14:20:51] make[2]: Entering directory '/app/project/api'
+[2025-01-15 14:20:52] gcc -c -I../core/include -I../auth/include -I../storage/include -I../network/include -Wall -O2 src/routes.c -o obj/routes.o
+[2025-01-15 14:20:53] gcc -c -I../core/include -I../auth/include -I../storage/include -I../network/include -Wall -O2 src/middleware.c -o obj/middleware.o
+[2025-01-15 14:20:54] ar rcs lib/libapi.a obj/routes.o obj/middleware.o
+[2025-01-15 14:20:55] make[2]: Leaving directory '/app/project/api'
+[2025-01-15 14:20:56] make[2]: Entering directory '/app/project/plugins'
+[2025-01-15 14:20:57] gcc -c -I../core/include -I../api/include -I../config/include -Wall -O2 src/loader.c -o obj/loader.o
+[2025-01-15 14:20:58] gcc -c -I../core/include -I../api/include -I../config/include -Wall -O2 src/registry.c -o obj/registry.o
+[2025-01-15 14:20:59] ar rcs lib/libplugins.a obj/loader.o obj/registry.o
+[2025-01-15 14:21:00] make[2]: Leaving directory '/app/project/plugins'
+[2025-01-15 14:21:01] make[2]: Entering directory '/app/project/legacy_compat'
+[2025-01-15 14:21:02] gcc -c -I../core/include -I../utils/include -I../api/include -Wall -O2 src/wrapper.c -o obj/wrapper.o
+[2025-01-15 14:21:03] gcc -c -I../core/include -I../utils/include -I../api/include -Wall -O2 src/adapter.c -o obj/adapter.o
+[2025-01-15 14:21:04] ar rcs lib/liblegacy_compat.a obj/wrapper.o obj/adapter.o
+[2025-01-15 14:21:05] make[2]: Leaving directory '/app/project/legacy_compat'
+[2025-01-15 14:21:06] make[1]: Leaving directory '/app/project'
+[2025-01-15 14:21:07] === Build completed successfully ===

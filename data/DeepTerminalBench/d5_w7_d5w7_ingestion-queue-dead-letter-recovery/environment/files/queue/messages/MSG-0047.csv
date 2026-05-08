@@ -1,0 +1,4 @@
+row_id,user_id,action,amount,currency,timestamp
+1,usr-938,refund,338.03,EUR,2025-01-15T07:09:01Z
+2,usr-147,refund,492.05,CAD,2025-01-15T06:29:26Z
+3,usr-744,withdrawal,101.25,JPY,2025-01-15T09:25:15Z

@@ -1,0 +1,20 @@
+version = "1"
+
+[metadata]
+name        = "prm-6.13.0-roadmap"
+description = "Upgrade from 6.12.0 to 6.13.0: graduate config API to GA with experimental feature gating, externally managed tables, and TypeScript type builders for SQL views"
+category    = "software_engineering"
+difficulty  = "medium"
+
+[verifier]
+timeout_sec = 1800
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+docker_image = "hb__prm-6.13.0-roadmap"
+build_timeout_sec = 600
+cpus       = 2
+memory_mb  = 4096
+storage_mb = 10240

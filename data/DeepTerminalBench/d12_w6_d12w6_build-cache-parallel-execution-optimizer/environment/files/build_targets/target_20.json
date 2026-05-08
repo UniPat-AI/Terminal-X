@@ -1,0 +1,11 @@
+{
+  "name": "target_20",
+  "type": "test",
+  "sources": [
+    "source_files/module_5/api_9.py",
+    "source_files/module_5/api_10.py",
+    "source_files/module_4/service_11.py",
+    "source_files/module_4/service_12.py"
+  ],
+  "dependencies": ["target_17", "target_18"]
+}

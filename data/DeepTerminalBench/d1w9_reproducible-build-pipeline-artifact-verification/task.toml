@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+task_id = "d1w9_reproducible-c-build-artifact-verification"
+title = "Reproducible C Build Pipeline with Artifact Verification"
+difficulty = "hard"
+topics = [ "python", "c", "build-system", "reproducibility", "sha256", "deterministic-compilation", "content-addressable",]
+estimated_time_minutes = 60
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0

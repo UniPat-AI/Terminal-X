@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "name": "user_profile",
+  "fields": {
+    "id": {
+      "type": "string",
+      "required": true
+    },
+    "region": {
+      "type": "string",
+      "required": true,
+      "default": "us-east-1"
+    }
+  }
+}

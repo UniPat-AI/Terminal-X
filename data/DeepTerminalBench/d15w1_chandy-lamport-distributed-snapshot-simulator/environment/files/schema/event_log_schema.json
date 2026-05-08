@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Event Log Output",
+  "description": "Processed events with annotated Lamport clocks",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["seq", "type", "process", "lamport_clock_after", "details"],
+    "properties": {
+      "seq": {"type": "integer"},
+      "type": {"type": "string", "enum": ["internal", "send", "receive", "snapshot_init", "process_fail", "process_recover"]},
+      "process": {"type": "string"},
+      "lamport_clock_after": {"type": "integer"},
+      "details": {"type": "object"}
+    }
+  }
+}

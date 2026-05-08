@@ -1,0 +1,8 @@
+{
+  "input_file": "batch_001.csv",
+  "status": "done",
+  "records_processed": 8,
+  "valid_records": 6,
+  "invalid_records": 2,
+  "completed_at": "2026-03-09T08:40:00"
+}

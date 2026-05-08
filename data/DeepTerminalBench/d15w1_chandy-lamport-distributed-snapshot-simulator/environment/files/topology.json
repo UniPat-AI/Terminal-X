@@ -1,0 +1,14 @@
+{
+  "processes": {
+    "P1": {"initial_balance": 100},
+    "P2": {"initial_balance": 50},
+    "P3": {"initial_balance": 75}
+  },
+  "channels": [
+    {"from": "P1", "to": "P2"},
+    {"from": "P2", "to": "P1"},
+    {"from": "P2", "to": "P3"},
+    {"from": "P3", "to": "P1"},
+    {"from": "P1", "to": "P3"}
+  ]
+}

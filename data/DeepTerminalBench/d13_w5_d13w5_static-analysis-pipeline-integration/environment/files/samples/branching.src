@@ -1,0 +1,22 @@
+// branching.src - If/elif/else with unreachable branches
+// Tests: dead code, constant conditions, unreachable branches
+
+fn check(x: int) -> int {
+    if true {
+        return 1;
+    } else {
+        return 0;
+    }
+    let dead = 99;
+    return dead;
+}
+
+fn classify(val: int) -> int {
+    if val > 100 {
+        return 2;
+    } elif val > 50 {
+        return 1;
+    } else {
+        return 0;
+    }
+}

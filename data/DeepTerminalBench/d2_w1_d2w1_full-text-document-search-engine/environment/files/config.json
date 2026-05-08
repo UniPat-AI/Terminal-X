@@ -1,0 +1,8 @@
+{
+  "stop_words": ["the", "a", "an", "is", "are", "was", "were", "in", "on", "at", "to", "for", "of", "and", "or", "but", "not", "with", "as", "by", "from", "this", "that"],
+  "stemming": true,
+  "min_token_length": 2,
+  "bm25_k1": 1.2,
+  "bm25_b": 0.75,
+  "field_boosts": {"title": 3.0, "body": 1.0, "tags": 2.0, "author": 1.5}
+}

@@ -1,0 +1,13 @@
+{
+  "id": "doc028",
+  "title": "Database Replication Strategies",
+  "body": "Database replication copies data across multiple servers for availability and performance. Synchronous replication ensures consistency but adds latency. Asynchronous replication improves performance with eventual consistency. Multi-master replication allows writes to any node with conflict resolution. Streaming replication in PostgreSQL sends WAL records to standby servers. Logical replication enables selective table replication.",
+  "author": "Carol Williams",
+  "tags": [
+    "database",
+    "replication",
+    "availability"
+  ],
+  "year": 2023,
+  "category": "databases"
+}

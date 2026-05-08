@@ -1,0 +1,26 @@
+{
+  "event": "batch_update_crash",
+  "timestamp": "2025-12-22T00:00:00",
+  "affected_groups": [
+    "user_profile",
+    "interaction_history"
+  ],
+  "error": "MemoryError during batch feature computation",
+  "partial_writes": {
+    "user_profile": {
+      "version": "v4",
+      "rows_written": 30,
+      "rows_expected": 55
+    },
+    "interaction_history": {
+      "version": "v4",
+      "rows_written": 60,
+      "rows_expected": 180
+    }
+  },
+  "unaffected_groups": [
+    "item_catalog",
+    "user_embeddings",
+    "context_features"
+  ]
+}

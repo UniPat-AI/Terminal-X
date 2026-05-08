@@ -1,0 +1,19 @@
+{
+    "name": "imagefilter",
+    "version": "1.13.1",
+    "main": "main.js",
+    "type": "module",
+    "dependencies": {
+        "slint-ui": "workspace:*",
+        "jimp": "1.6.0"
+    },
+    "devDependencies": {
+        "@types/node": "20.16.10",
+        "typescript": "5.9.2"
+    },
+    "scripts": {
+        "start": "tsc --build && node ./main.js",
+        "prestart": "cd ../../../api/node/ && pnpm run build && pnpm compile",
+        "check": "tsc --noEmit"
+    }
+}
