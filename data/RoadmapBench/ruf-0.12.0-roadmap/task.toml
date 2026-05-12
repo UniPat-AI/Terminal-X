@@ -13,7 +13,7 @@ timeout_sec = 2400
 timeout_sec = 7200
 
 [environment]
-docker_image = "hb__ruf-0.12.0-roadmap"
+docker_image = "znpt/roadmapbench-ruf-0.12.0-roadmap"
 build_timeout_sec = 1200
 cpus       = 2
 memory_mb  = 8192

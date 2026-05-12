@@ -13,7 +13,7 @@ timeout_sec = 1800
 timeout_sec = 7200
 
 [environment]
-docker_image = "hb__glz-5.6.0-roadmap"
+docker_image = "znpt/roadmapbench-glz-5.6.0-roadmap"
 build_timeout_sec = 600
 cpus       = 2
 memory_mb  = 4096
