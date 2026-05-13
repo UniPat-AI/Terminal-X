@@ -5,12 +5,10 @@
 #   ./eval/run_pass1.sh <dataset_dir> [model_nickname ...]
 #
 #   dataset_dir: path to a Terminal-X dataset (e.g. data/DeepTerminalBench)
-#   model_nickname(s): optional. If omitted, runs every model registered in MODEL_REGISTRY.
+#   model_nickname(s): optional. If omitted, runs every model in MODEL_REGISTRY.
 #
-# Each task is executed via Harbor's terminus-2 scaffold inside a Docker container
-# (see https://github.com/laude-institute/harbor). Set HARBOR_REPO to your local
-# Harbor checkout path. By default the script expects:
-#   ${HARBOR_REPO}/run_harbor_test_multiple.sh
+# Each task is executed via Harbor inside a Docker container.
+# Set HARBOR_REPO to your local Harbor checkout path.
 #
 # Output:
 #   .runs/<timestamp>/<model_nickname>/run.log
@@ -24,7 +22,8 @@ export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 # ───────── Configuration ─────────
 HARBOR_REPO="${HARBOR_REPO:-}"
 [ -n "${HARBOR_REPO}" ] || { echo "ERROR: Set HARBOR_REPO to your Harbor checkout path." >&2; exit 1; }
-MULTI_SCRIPT="${HARBOR_REPO}/run_harbor_test_multiple.sh"
+HARBOR_REPO="$(cd "${HARBOR_REPO}" && pwd)"
+HARBOR_CMD="uv --directory ${HARBOR_REPO} run harbor"
 
 MAX_JOBS="${MAX_JOBS:-20}"
 TASK_TIMEOUT="${TASK_TIMEOUT:-5400}"
@@ -34,19 +33,19 @@ SKIP_EXISTING="${SKIP_EXISTING:-false}"
 HARBOR_N_CONCURRENT="${HARBOR_N_CONCURRENT:-${AGENT_ATTEMPTS}}"
 
 # ───────── Model registry ─────────
-# Format: "nickname|API_PROVIDER|AGENT_MODEL|HARBOR_AGENT_KWARGS"
-# Edit this list to evaluate different models. Provider must be supported by
-# Harbor's setup_api_provider() — typically: qiniu, mindra, openrouter, volcengine.
+# Format: "nickname | API_PROVIDER | AGENT_MODEL | HARBOR_AGENT_KWARGS"
+# Edit this list to evaluate different models. Provider must be one of:
+#   qiniu, mindra, sufy, openrouter (or leave empty to use OPENAI_* env directly)
 declare -a MODEL_REGISTRY=(
-  "Claude-Opus-4.7    | mindra | openai/claude-opus-4-7              | "
-  "GPT-5.5-high       | mindra | openai/gpt5.5                       | reasoning_effort=high"
-  "DeepSeek-V4-Pro    | qiniu  | openai/deepseek/deepseek-v4-pro     | "
-  "Kimi-K2.6          | qiniu  | openai/moonshotai/kimi-k2.6         | "
-  "Qwen-3.6-Plus      | qiniu  | openai/qwen/qwen3.6-plus            | "
-  "GLM-5.1            | qiniu  | openai/z-ai/glm-5.1                 | "
-  "Qwen-3.5-397B-A17B | qiniu  | openai/qwen/qwen3.5-plus            | "
-  "Gemini-3.1-Pro     | mindra | openai/gemini-3.1-pro-preview       | "
-  "MiniMax-M2.7       | qiniu  | openai/minimax/minimax-m2.7         | "
+  "claude-opus-4-7    | mindra | openai/claude-opus-4-7              | "
+  "gpt-5.5-high       | mindra | openai/gpt5.5                       | reasoning_effort=high"
+  "deepseek-v4-pro    | qiniu  | openai/deepseek/deepseek-v4-pro     | "
+  "kimi-k2.6          | qiniu  | openai/moonshotai/kimi-k2.6         | "
+  "qwen-3.6-plus      | qiniu  | openai/qwen/qwen3.6-plus            | "
+  "glm-5.1            | qiniu  | openai/z-ai/glm-5.1                 | "
+  "qwen-3.5-397b-a17b | qiniu  | openai/qwen/qwen3.5-plus            | "
+  "gemini-3.1-pro     | mindra | openai/gemini-3.1-pro-preview       | "
+  "minimax-m2.7       | qiniu  | openai/minimax/minimax-m2.7         | "
 )
 
 # ───────── Args ─────────
@@ -72,6 +71,31 @@ ok()     { echo -e "${GREEN}[OK]${NC}   $(date '+%H:%M:%S') $*"; }
 warn()   { echo -e "${YELLOW}[WARN]${NC} $(date '+%H:%M:%S') $*"; }
 err()    { echo -e "${RED}[ERR]${NC}  $(date '+%H:%M:%S') $*"; }
 
+setup_provider_env() {
+  local prov="$1"
+  case "${prov}" in
+    qiniu)
+      export OPENAI_API_KEY="${QINIU_API_KEY:-}"
+      export OPENAI_API_BASE="${QINIU_API_BASE:-https://api.qnaigc.com}/v1"
+      ;;
+    mindra)
+      export OPENAI_API_KEY="${MINDRACODE_API_KEY:-}"
+      export OPENAI_API_BASE="${MINDRACODE_API_BASE:-https://api.mindracode.com}/v1"
+      ;;
+    sufy)
+      export OPENAI_API_KEY="${SUFY_API_KEY:-}"
+      export OPENAI_API_BASE="${SUFY_API_BASE:-https://openai.sufy.com/v1}"
+      ;;
+    openrouter)
+      export OPENAI_API_KEY="${OPENROUTER_API_KEY:-}"
+      export OPENAI_API_BASE="${OPENROUTER_API_BASE:-https://openrouter.ai/api/v1}"
+      ;;
+    *)
+      log "Provider '${prov}': assuming OPENAI_API_KEY / OPENAI_API_BASE are pre-set"
+      ;;
+  esac
+}
+
 lookup_model() {
   local needle="$1"
   for line in "${MODEL_REGISTRY[@]}"; do
@@ -88,11 +112,11 @@ lookup_model() {
 
 agent_jobs_subdir() { echo "${1##*/}"; }
 
-# ───────── Validate ─────────
-[ -d "${TASKS_DIR}" ]    || { err "TASKS_DIR not found: ${TASKS_DIR}"; exit 1; }
-[ -x "${MULTI_SCRIPT}" ] || { err "Harbor multi.sh not found or not executable: ${MULTI_SCRIPT}"; exit 1; }
+# ───────── Discover tasks ─────────
+[ -d "${TASKS_DIR}" ] || { err "TASKS_DIR not found: ${TASKS_DIR}"; exit 1; }
 
-task_count="$(find -L "${TASKS_DIR}" -mindepth 1 -maxdepth 1 -type d -exec test -f '{}/instruction.md' \; -print 2>/dev/null | wc -l)"
+mapfile -t TASK_DIRS < <(find -L "${TASKS_DIR}" -mindepth 1 -maxdepth 1 -type d -exec test -f '{}/instruction.md' \; -print 2>/dev/null | sort)
+task_count="${#TASK_DIRS[@]}"
 log "TASKS_DIR : ${TASKS_DIR} (${task_count} tasks)"
 [ "${task_count}" -ge 1 ] || { err "No valid tasks (missing instruction.md)"; exit 1; }
 
@@ -118,6 +142,47 @@ log "Will evaluate ${#TARGET_NICKS[@]} model(s):"
 for n in "${TARGET_NICKS[@]}"; do echo "  - ${n}"; done
 echo ""
 
+# ───────── Run a single task (called in parallel) ─────────
+run_single_task() {
+  local task_path="$1"
+  local model="$2"
+  local kwargs="$3"
+  local model_short="${model##*/}"
+  local jobs_dir="${task_path}/harbor_jobs/${model_short}"
+
+  if [ "${SKIP_EXISTING}" = "true" ] && [ -d "${jobs_dir}" ] && [ -n "$(ls -A "${jobs_dir}" 2>/dev/null)" ]; then
+    return 0
+  fi
+
+  mkdir -p "${jobs_dir}"
+
+  local -a kwarg_args=()
+  if [ -n "${kwargs}" ]; then
+    IFS=',' read -ra kv_pairs <<< "${kwargs}"
+    for kv in "${kv_pairs[@]}"; do
+      kv="$(trim "${kv}")"
+      [ -n "${kv}" ] && kwarg_args+=(--agent-kwarg "${kv}")
+    done
+  fi
+
+  local -a delete_args=()
+  [ "${HARBOR_DELETE}" = "true" ] && delete_args=(--delete) || delete_args=(--no-delete)
+
+  timeout "${TASK_TIMEOUT}" \
+    ${HARBOR_CMD} run \
+      --path "${task_path}" \
+      --agent terminus-2 \
+      --model "${model}" \
+      --n-attempts "${AGENT_ATTEMPTS}" \
+      --n-concurrent "${HARBOR_N_CONCURRENT}" \
+      "${delete_args[@]}" \
+      --jobs-dir "${jobs_dir}" \
+      "${kwarg_args[@]}" \
+    2>&1 || true
+}
+export -f run_single_task trim
+export HARBOR_CMD TASK_TIMEOUT AGENT_ATTEMPTS HARBOR_N_CONCURRENT HARBOR_DELETE SKIP_EXISTING
+
 # ───────── Main loop ─────────
 declare -A MODEL_RC=()
 TOTAL_START="$(date +%s)"
@@ -134,22 +199,14 @@ for entry in "${RESOLVED[@]}"; do
   per_log="${GLOBAL_LOG_DIR}/${nick}"
   mkdir -p "${per_log}"
 
+  setup_provider_env "${prov}"
+
   start_ts="$(date +%s)"
   set +e
-  env \
-    API_PROVIDER="${prov}" \
-    AGENT_MODEL="${model}" \
-    HARBOR_AGENT_KWARGS="${kwargs}" \
-    AGENT_ATTEMPTS="${AGENT_ATTEMPTS}" \
-    HARBOR_N_CONCURRENT="${HARBOR_N_CONCURRENT}" \
-    HARBOR_DELETE="${HARBOR_DELETE}" \
-    SKIP_EXISTING="${SKIP_EXISTING}" \
-    TASK_TIMEOUT="${TASK_TIMEOUT}" \
-    "${MULTI_SCRIPT}" \
-      "${TASKS_DIR}" agent \
-      -j "${MAX_JOBS}" \
-      --no-config \
-      2>&1 | tee "${per_log}/run.log"
+  printf '%s\n' "${TASK_DIRS[@]}" | \
+    xargs -n1 -P"${MAX_JOBS}" -I{} \
+      bash -c 'run_single_task "$@"' _ {} "${model}" "${kwargs}" \
+    2>&1 | tee "${per_log}/run.log"
   rc="${PIPESTATUS[0]}"
   set -e
   end_ts="$(date +%s)"

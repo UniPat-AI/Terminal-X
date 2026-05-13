@@ -4,7 +4,7 @@
 # Usage:
 #   ./run.sh <dataset_dir> [model_nickname ...]
 #   ./run.sh data/DeepTerminalBench
-#   ./run.sh data/DeepTerminalBench Claude-Opus-4.7 GPT-5.5-high
+#   ./run.sh data/DeepTerminalBench claude-opus-4-7 gpt-5.5-high
 #
 # Environment variables (optional):
 #   HARBOR_REPO    path to your Harbor checkout (required)

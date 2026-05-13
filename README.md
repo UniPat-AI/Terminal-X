@@ -75,11 +75,11 @@ Terminal-X/
 # Python deps (light — only used by leaderboard / rerun helpers)
 pip install -r requirements.txt
 
-# uv — needed by the multi-round runner to invoke Harbor
+# uv — needed by all eval scripts to invoke Harbor
 # See https://docs.astral.sh/uv/getting-started/installation/
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Harbor evaluation framework (single-turn — for DeepTerminalBench)
+# Harbor evaluation framework (single-turn — for DeepTerminalBench / RoadmapBench)
 git clone https://github.com/laude-institute/harbor.git /path/to/harbor
 export HARBOR_REPO=/path/to/harbor
 
@@ -92,7 +92,7 @@ You also need Docker running (Harbor builds a fresh container per task).
 
 ### 2. Configure API keys
 
-The default `MODEL_REGISTRY` in `eval/run_pass1.sh` evaluates 9 frontier models routed through MindraCode (Anthropic / OpenAI / Google) and Qiniu (other providers). The same registry is used by **DeepTerminalBench** and **RoadmapBench** (single-shot) and by **EvoCodeBench** (multi-round). Set whichever credentials you need:
+The default `MODEL_REGISTRY` in `eval/run_pass1.sh` evaluates 9 frontier models routed through MindraCode (Anthropic / OpenAI / Google) and Qiniu (other providers). This registry is used by **DeepTerminalBench** and **RoadmapBench** (single-shot). Set whichever credentials you need:
 
 ```bash
 export MINDRACODE_API_KEY="..."
@@ -109,7 +109,7 @@ To evaluate a different model (or your own endpoint), edit the `MODEL_REGISTRY` 
 
 `API_PROVIDER` must be one supported by Harbor (`qiniu | openrouter | mindra | volcengine | …`). `AGENT_MODEL` follows LiteLLM conventions (e.g. `openai/gpt-5.5`).
 
-The multi-round runner (`eval/run_multiround_single.sh`) parses the same registry by nickname, so adding a model in one place picks it up across all three benchmarks.
+**For EvoCodeBench** (multi-round) — set `OPENAI_API_KEY` / `OPENAI_API_BASE` and `AGENT_MODEL` as environment variables directly. See [Step 7](#7-run-evocodebench-multi-round) for details.
 
 ### 3. Run a happy-pass check (recommended)
 
@@ -128,7 +128,7 @@ You'll get a status table with `rc / dur / reward` per model. Re-runs only take 
 ./run.sh data/DeepTerminalBench
 
 # A specific subset
-./run.sh data/DeepTerminalBench Claude-Opus-4.7 GPT-5.5-high
+./run.sh data/DeepTerminalBench claude-opus-4-7 gpt-5.5-high
 ```
 
 Each task runs once (Pass@1) inside its Docker container with a 5400-second timeout. Default parallelism is 20 tasks at a time per model. Outputs:
@@ -154,39 +154,63 @@ Output (TSV + Markdown) is written under `data/DeepTerminalBench/.runs/leaderboa
 ### 6. Re-run failed tasks (single model)
 
 ```bash
-python eval/rerun_failed.py data/DeepTerminalBench Claude-Opus-4.7
+python eval/rerun_failed.py data/DeepTerminalBench claude-opus-4-7
 ```
 
 This finds every task whose latest trial scored below 0.5 and re-runs only those, useful for high-variance sampling diagnostics.
 
 ### 7. Run EvoCodeBench (multi-round)
 
-EvoCodeBench tasks use a different runner (`eval/run_multiround_single.sh`) that supports multi-round evaluation. It reads the same `MODEL_REGISTRY` as `run_pass1.sh`, so the credentials configured in [Step 2](#2-configure-api-keys) apply directly.
-
-Run a single multi-round task (all rounds, model picked by nickname from `MODEL_REGISTRY`):
+EvoCodeBench tasks use a different runner (`eval/run_multiround_single.sh`) backed by the [harbor_multiturn](https://github.com/UniPat-AI/harbor_multiturn) fork. It reads `OPENAI_API_KEY` / `OPENAI_API_BASE` directly (not the provider-based `MODEL_REGISTRY`):
 
 ```bash
-./eval/run_multiround_single.sh data/EvoCodeBench/theme_d1_w1_code_build_greenfield_implementation \
-    agent --model Claude-Opus-4.7
+# Point to any OpenAI-compatible endpoint that serves your model
+export OPENAI_API_KEY="sk-..."
+export OPENAI_API_BASE="https://api.your-provider.com/v1"
 ```
 
-Run every theme (sweeping all 26 tasks for one model):
+There are two evaluation modes:
+
+#### Mode A — Sequential multi-round with selection (default)
+
+Runs every round 1 → N in sequence. At each round the agent makes `AGENT_ATTEMPTS` parallel attempts; the best `--continue-successes-per-round` successes carry forward to the next round. This is the standard evaluation protocol.
+
+```bash
+# 4 attempts per round, keep 1 success, run all rounds
+AGENT_MODEL=openai/claude-sonnet-4-6 AGENT_ATTEMPTS=4 \
+  ./eval/run_multiround_single.sh data/EvoCodeBench/theme_d1_w1_code_build_greenfield_implementation agent
+```
+
+Sweep all 26 tasks:
 
 ```bash
 for theme in data/EvoCodeBench/theme_*; do
-    ./eval/run_multiround_single.sh "$theme" agent --model Claude-Opus-4.7
+    AGENT_MODEL=openai/claude-sonnet-4-6 AGENT_ATTEMPTS=4 \
+      ./eval/run_multiround_single.sh "$theme" agent
 done
 ```
 
-Fast-forward to a specific round (oracle fills earlier rounds automatically):
+#### Mode B — Single-round fast-forward
+
+Rounds 1..(N-1) are fast-forwarded by applying the oracle (reference) solution, then the agent runs only round N. Useful for debugging a specific round or running per-round ablations.
 
 ```bash
 # Fast-forward rounds 1-4, run only round 5
-./eval/run_multiround_single.sh data/EvoCodeBench/theme_d1_w1_code_build_greenfield_implementation \
-    agent --model Claude-Opus-4.7 --start-round 5 --max-round 5
+AGENT_MODEL=openai/claude-sonnet-4-6 \
+  ./eval/run_multiround_single.sh data/EvoCodeBench/theme_d1_w1_code_build_greenfield_implementation \
+    agent --start-round 5 --max-round 5
 ```
 
-See `./eval/run_multiround_single.sh --help` for all options (resume, custom round ranges, agent kwargs).
+You can also fast-forward to round M and let the agent run from M to N:
+
+```bash
+# Fast-forward rounds 1-2, agent runs rounds 3-7
+AGENT_MODEL=openai/claude-sonnet-4-6 \
+  ./eval/run_multiround_single.sh data/EvoCodeBench/theme_d1_w1_code_build_greenfield_implementation \
+    agent --start-round 3 --max-round 7
+```
+
+See `./eval/run_multiround_single.sh --help` for all options (resume from a previous trial, custom kwargs, etc.).
 
 ### 8. Run RoadmapBench (version-upgrade)
 
@@ -197,7 +221,7 @@ RoadmapBench tasks share the same single-shot Harbor structure as DeepTerminalBe
 ./run.sh data/RoadmapBench
 
 # A specific subset
-./run.sh data/RoadmapBench Claude-Opus-4.7 GPT-5.5-high
+./run.sh data/RoadmapBench claude-opus-4-7 gpt-5.5-high
 ```
 
 RoadmapBench tasks have **longer agent timeouts (~7200s) and longer build timeouts** baked into each `task.toml`, because version upgrades typically require building, running and validating multi-phase changes against a real repository. We recommend reducing parallelism for this dataset:
@@ -211,7 +235,7 @@ Happy-pass check, leaderboard generation and failed-task re-run all work the sam
 ```bash
 ./eval/happypass.sh         data/RoadmapBench
 python eval/build_leaderboard.py data/RoadmapBench
-python eval/rerun_failed.py  data/RoadmapBench Claude-Opus-4.7
+python eval/rerun_failed.py  data/RoadmapBench claude-opus-4-7
 ```
 
 ## Scoring

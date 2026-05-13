@@ -7,11 +7,11 @@ Reads per-task results, finds tasks where the latest trial scored < 0.5 reward
 filtered task config.
 
 Usage:
-    python eval/rerun_failed.sh <dataset_dir> <model_nickname>
+    python eval/rerun_failed.py <dataset_dir> <model_nickname>
 
 Honors the same MODEL_REGISTRY format as run_pass1.sh.
 """
-import argparse, json, os, glob, subprocess, sys, tempfile, re
+import argparse, json, os, glob, subprocess, sys, re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -88,30 +88,53 @@ def main():
     if not failed:
         print("Nothing to do."); return
 
-    # Write conf file
-    with tempfile.NamedTemporaryFile("w", delete=False, suffix=".conf") as f:
-        f.write("\n".join(failed) + "\n")
-        conf = f.name
-    print(f"Task list: {conf}")
-
     harbor = os.environ.get("HARBOR_REPO")
     if not harbor:
         sys.exit("ERROR: Set HARBOR_REPO to your Harbor checkout path.")
-    multi = f"{harbor}/run_harbor_test_multiple.sh"
-    cmd = [
-        "env",
-        f"API_PROVIDER={prov}",
-        f"AGENT_MODEL={model}",
-        f"HARBOR_AGENT_KWARGS={kwargs}",
-        "AGENT_ATTEMPTS=1",
-        "HARBOR_N_CONCURRENT=1",
-        "HARBOR_DELETE=true",
-        "SKIP_EXISTING=false",
-        "TASK_TIMEOUT=5400",
-        multi, str(tasks_dir), "agent", "-c", conf, "-j", "8",
-    ]
-    print("Running:", " ".join(cmd))
-    rc = subprocess.call(cmd)
+    harbor = str(Path(harbor).resolve())
+
+    # Provider → env mapping
+    provider_map = {
+        "qiniu":      ("QINIU_API_KEY",      "QINIU_API_BASE",      "https://api.qnaigc.com"),
+        "mindra":     ("MINDRACODE_API_KEY",  "MINDRACODE_API_BASE", "https://api.mindracode.com"),
+        "sufy":       ("SUFY_API_KEY",        "SUFY_API_BASE",       "https://openai.sufy.com/v1"),
+        "openrouter": ("OPENROUTER_API_KEY",  "OPENROUTER_API_BASE", "https://openrouter.ai/api/v1"),
+    }
+    env = os.environ.copy()
+    if prov in provider_map:
+        key_var, base_var, default_base = provider_map[prov]
+        env["OPENAI_API_KEY"] = os.environ.get(key_var, "")
+        base = os.environ.get(base_var, default_base)
+        env["OPENAI_API_BASE"] = base if base.endswith("/v1") else f"{base}/v1"
+
+    kwarg_args = []
+    if kwargs:
+        for kv in kwargs.split(","):
+            kv = kv.strip()
+            if kv:
+                kwarg_args += ["--agent-kwarg", kv]
+
+    # Re-run each failed task
+    rc = 0
+    for i, task_name in enumerate(failed, 1):
+        task_path = str(tasks_dir / task_name)
+        model_short = model.split("/")[-1]
+        jobs_dir = str(tasks_dir / task_name / "harbor_jobs" / model_short)
+        os.makedirs(jobs_dir, exist_ok=True)
+        cmd = [
+            "uv", "--directory", harbor, "run", "harbor", "run",
+            "--path", task_path,
+            "--agent", "terminus-2",
+            "--model", model,
+            "--n-attempts", "1",
+            "--n-concurrent", "1",
+            "--delete",
+            "--jobs-dir", jobs_dir,
+        ] + kwarg_args
+        print(f"[{i}/{len(failed)}] {task_name}: {' '.join(cmd)}")
+        ret = subprocess.call(cmd, env=env)
+        if ret != 0:
+            rc = 1
     sys.exit(rc)
 
 

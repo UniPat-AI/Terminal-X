@@ -114,6 +114,9 @@ run_harbor() {
     local jobs_dir
     if [ -n "${RESUME_TRIAL}" ]; then
         jobs_dir="$(cd "$(dirname "$(dirname "${RESUME_TRIAL}")")" && pwd)"
+    elif [ -n "${JOBS_DIR_OVERRIDE}" ]; then
+        jobs_dir="${JOBS_DIR_OVERRIDE}"
+        mkdir -p "${jobs_dir}"
     else
         local sub="${model##*/}"; [ "${type}" = "oracle" ] && sub="oracle"
         jobs_dir="${TASK_PATH}/harbor_jobs/${sub}"
@@ -158,7 +161,7 @@ COMMAND="all"
 if [ $# -gt 0 ] && [[ ! "$1" =~ ^- ]]; then COMMAND="$1"; shift; fi
 case "${COMMAND}" in oracle|agent|all) ;; *) err "unknown command: ${COMMAND}"; exit 1 ;; esac
 
-START_ROUND="" MAX_ROUND="" RESUME_TRIAL="" RESUME_ROUND="" CONTINUE_SUCCESSES="1"
+START_ROUND="" MAX_ROUND="" RESUME_TRIAL="" RESUME_ROUND="" CONTINUE_SUCCESSES="1" JOBS_DIR_OVERRIDE=""
 
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -167,7 +170,7 @@ while [ $# -gt 0 ]; do
         --resume-trial)                 RESUME_TRIAL="$2";       shift 2 ;;
         --resume-round)                 RESUME_ROUND="$2";       shift 2 ;;
         --continue-successes-per-round) CONTINUE_SUCCESSES="$2"; shift 2 ;;
-        --jobs-dir)                     JOBS_DIR_OVERRIDE="$2";  shift 2 ;;
+        --jobs-dir)                     JOBS_DIR_OVERRIDE="$2"; shift 2 ;;
         -h|--help)                      show_help; exit 0 ;;
         *)                              err "unknown option: $1"; exit 1 ;;
     esac

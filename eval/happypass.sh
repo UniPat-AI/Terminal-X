@@ -6,9 +6,10 @@
 #   ./eval/happypass.sh <dataset_dir> [model_nickname ...]
 #
 # Env vars:
+#   HARBOR_REPO        path to Harbor checkout (required for single-turn datasets)
 #   HAPPYPASS_TASK     name of a single task in dataset_dir (default: first listed)
 #   HAPPYPASS_TIMEOUT  per-model timeout in seconds (default: 1200)
-#   PARALLEL       max concurrent models (default: 10)
+#   PARALLEL           max concurrent models (default: 10)
 
 set -euo pipefail
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
@@ -21,7 +22,8 @@ fi
 TASKS_DIR="$(cd "$1" && pwd)"; shift
 HARBOR_REPO="${HARBOR_REPO:-}"
 [ -n "${HARBOR_REPO}" ] || { echo "ERROR: Set HARBOR_REPO to your Harbor checkout path." >&2; exit 1; }
-SINGLE_SCRIPT="${HARBOR_REPO}/run_harbor_test_single.sh"
+HARBOR_REPO="$(cd "${HARBOR_REPO}" && pwd)"
+HARBOR_CMD="uv --directory ${HARBOR_REPO} run harbor"
 RUN_SCRIPT="$(cd "$(dirname "$0")" && pwd)/run_pass1.sh"
 
 HAPPYPASS_TIMEOUT="${HAPPYPASS_TIMEOUT:-1200}"
@@ -33,10 +35,35 @@ if [ -z "${HAPPYPASS_TASK:-}" ]; then
 fi
 
 TASK_PATH="${TASKS_DIR}/${HAPPYPASS_TASK}"
-[ -d "${TASK_PATH}" ]    || { echo "ERR: happy-pass task not found: ${TASK_PATH}"; exit 1; }
-[ -x "${SINGLE_SCRIPT}" ] || { echo "ERR: ${SINGLE_SCRIPT} not found"; exit 1; }
+[ -d "${TASK_PATH}" ] || { echo "ERR: happy-pass task not found: ${TASK_PATH}"; exit 1; }
 
-# Parse MODEL_REGISTRY out of run_pass1.sh
+# ── Provider → env mapping ──────────────────────────────────────────────────
+setup_provider_env() {
+  local prov="$1"
+  case "${prov}" in
+    qiniu)
+      export OPENAI_API_KEY="${QINIU_API_KEY:-}"
+      export OPENAI_API_BASE="${QINIU_API_BASE:-https://api.qnaigc.com}/v1"
+      ;;
+    mindra)
+      export OPENAI_API_KEY="${MINDRACODE_API_KEY:-}"
+      export OPENAI_API_BASE="${MINDRACODE_API_BASE:-https://api.mindracode.com}/v1"
+      ;;
+    sufy)
+      export OPENAI_API_KEY="${SUFY_API_KEY:-}"
+      export OPENAI_API_BASE="${SUFY_API_BASE:-https://openai.sufy.com/v1}"
+      ;;
+    openrouter)
+      export OPENAI_API_KEY="${OPENROUTER_API_KEY:-}"
+      export OPENAI_API_BASE="${OPENROUTER_API_BASE:-https://openrouter.ai/api/v1}"
+      ;;
+    *)
+      echo "WARN: unknown provider '${prov}', assuming OPENAI_API_KEY/OPENAI_API_BASE are pre-set"
+      ;;
+  esac
+}
+
+# ── Parse MODEL_REGISTRY from run_pass1.sh ──────────────────────────────────
 mapfile -t REG_LINES < <(awk '
   /^declare -a MODEL_REGISTRY=\(/ { in_reg=1; next }
   in_reg && /^\)/ { in_reg=0 }
@@ -45,12 +72,11 @@ mapfile -t REG_LINES < <(awk '
 
 declare -A MODELS=()
 declare -a ORDER=()
+trim() { local v="$1"; v="${v#"${v%%[![:space:]]*}"}"; v="${v%"${v##*[![:space:]]}"}"; echo "$v"; }
+
 for line in "${REG_LINES[@]}"; do
   IFS='|' read -r nick prov model kwargs <<< "${line}"
-  nick="$(echo "${nick}" | sed 's/^[ \t]*//;s/[ \t]*$//')"
-  prov="$(echo "${prov}" | sed 's/^[ \t]*//;s/[ \t]*$//')"
-  model="$(echo "${model}" | sed 's/^[ \t]*//;s/[ \t]*$//')"
-  kwargs="$(echo "${kwargs}" | sed 's/^[ \t]*//;s/[ \t]*$//')"
+  nick="$(trim "${nick}")"; prov="$(trim "${prov}")"; model="$(trim "${model}")"; kwargs="$(trim "${kwargs}")"
   [ -z "${nick}" ] && continue
   MODELS["${nick}"]="${prov}|${model}|${kwargs}"
   ORDER+=("${nick}")
@@ -82,21 +108,33 @@ run_one() {
   local sub="${model##*/}"
   local out="${HAPPYPASS_DIR}/${nick}"
   mkdir -p "${out}"
-  local jobs_dir="${out}/harbor_jobs"
+  local jobs_dir="${out}/harbor_jobs/${sub}"
   mkdir -p "${jobs_dir}"
+
+  setup_provider_env "${prov}"
+
+  # Parse kwargs into --agent-kwarg flags
+  local -a kwarg_args=()
+  if [ -n "${kwargs}" ]; then
+    IFS=',' read -ra kv_pairs <<< "${kwargs}"
+    for kv in "${kv_pairs[@]}"; do
+      kv="$(trim "${kv}")"
+      [ -n "${kv}" ] && kwarg_args+=(--agent-kwarg "${kv}")
+    done
+  fi
 
   local start; start=$(date +%s)
   set +e
-  timeout "${HAPPYPASS_TIMEOUT}" env \
-    API_PROVIDER="${prov}" \
-    AGENT_MODEL="${model}" \
-    HARBOR_AGENT_KWARGS="${kwargs}" \
-    AGENT_ATTEMPTS=1 \
-    HARBOR_N_CONCURRENT=1 \
-    HARBOR_DELETE=true \
-    SKIP_EXISTING=false \
-    JOBS_DIR="${jobs_dir}" \
-    "${SINGLE_SCRIPT}" "${TASK_PATH}" agent \
+  timeout "${HAPPYPASS_TIMEOUT}" \
+    ${HARBOR_CMD} run \
+      --path "${TASK_PATH}" \
+      --agent terminus-2 \
+      --model "${model}" \
+      --n-attempts 1 \
+      --n-concurrent 1 \
+      --delete \
+      --jobs-dir "${jobs_dir}" \
+      "${kwarg_args[@]}" \
     >"${out}/stdout.log" 2>"${out}/stderr.log"
   local rc=$?
   set -e
@@ -104,7 +142,7 @@ run_one() {
 
   local reward="N/A"
   local rj
-  rj="$(find "${jobs_dir}/${sub}" -mindepth 2 -maxdepth 2 -name result.json 2>/dev/null | head -1)"
+  rj="$(find "${jobs_dir}" -mindepth 1 -maxdepth 2 -name result.json 2>/dev/null | head -1)"
   if [ -n "${rj}" ]; then
     reward="$(python3 -c "
 import json
@@ -121,8 +159,10 @@ except: print('parse_err')
     > "${out}/status.tsv"
 }
 
-export -f run_one
-export SINGLE_SCRIPT TASK_PATH HAPPYPASS_DIR HAPPYPASS_TIMEOUT
+export -f run_one setup_provider_env trim
+export HARBOR_CMD TASK_PATH HAPPYPASS_DIR HAPPYPASS_TIMEOUT
+export QINIU_API_KEY QINIU_API_BASE MINDRACODE_API_KEY MINDRACODE_API_BASE
+export SUFY_API_KEY SUFY_API_BASE OPENROUTER_API_KEY OPENROUTER_API_BASE
 MODELS_SERIALIZED=""
 for k in "${!MODELS[@]}"; do MODELS_SERIALIZED+="${k}=${MODELS[$k]}"$'\n'; done
 export MODELS_SERIALIZED
