@@ -18,7 +18,7 @@ A suite of three terminal-based datasets for evaluating LLM coding agents along 
 | Dataset             | Capability   | Tasks | Format                                |
 |:--------------------|:-------------|------:|:--------------------------------------|
 | **DeepTerminalBench** | Depth        |    50 | Single-shot deep engineering          |
-| **EvoCodeBench**      | Iteration    |    26 | Multi-turn (5–30 rounds)              |
+| **EvoCode-Bench**      | Iteration    |    26 | Multi-turn (5-15 rounds)              |
 | **RoadmapBench**      | Evolution    |   115 | Version-upgrade across phases         |
 
 All three datasets are included in this repo.
@@ -36,7 +36,7 @@ Terminal-X/
 │   │       ├── solution/            # reference solution (solve.sh + artifacts)
 │   │       └── task.toml            # difficulty, timeouts, resource limits
 │   │
-│   ├── EvoCodeBench/                # 26 multi-turn tasks (5–30 rounds each)
+│   ├── EvoCodeBench/                # 26 EvoCode-Bench multi-turn tasks (5-15 rounds each)
 │   │   └── <theme_name>/
 │   │       ├── instruction.md       # initial task statement
 │   │       ├── environment/         # Dockerfile + starter code
@@ -56,7 +56,7 @@ Terminal-X/
 │
 ├── eval/                            # Evaluation scripts
 │   ├── run_pass1.sh                 # parallel multi-model Pass@1 runner (DeepTerminalBench / RoadmapBench)
-│   ├── run_multiround_single.sh     # single-task multi-round runner (EvoCodeBench)
+│   ├── run_multiround_single.sh     # single-task multi-round runner (EvoCode-Bench)
 │   ├── build_leaderboard.py         # aggregate results into TSV + Markdown
 │   ├── rerun_failed.py              # retry only failed tasks for one model
 │   └── happypass.sh                # 1-task happy-pass endpoint check
@@ -83,7 +83,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 git clone https://github.com/laude-institute/harbor.git /path/to/harbor
 export HARBOR_REPO=/path/to/harbor
 
-# Harbor multi-turn fork (for EvoCodeBench)
+# Harbor multi-turn fork (for EvoCode-Bench)
 git clone https://github.com/UniPat-AI/harbor_multiturn.git /path/to/harbor_multiturn
 export HARBOR_MULTITURN_REPO=/path/to/harbor_multiturn
 ```
@@ -109,7 +109,7 @@ To evaluate a different model (or your own endpoint), edit the `MODEL_REGISTRY` 
 
 `API_PROVIDER` must be one supported by Harbor (`qiniu | openrouter | mindra | volcengine | …`). `AGENT_MODEL` follows LiteLLM conventions (e.g. `openai/gpt-5.5`).
 
-**For EvoCodeBench** (multi-round) — set `OPENAI_API_KEY` / `OPENAI_API_BASE` and `AGENT_MODEL` as environment variables directly. See [Step 7](#7-run-evocodebench-multi-round) for details.
+**For EvoCode-Bench** (multi-round) — set `OPENAI_API_KEY` / `OPENAI_API_BASE` and `AGENT_MODEL` as environment variables directly. See [Step 7](#7-run-evocode-bench-multi-round) for details.
 
 ### 3. Run a happy-pass check (recommended)
 
@@ -159,9 +159,9 @@ python eval/rerun_failed.py data/DeepTerminalBench claude-opus-4-7
 
 This finds every task whose latest trial scored below 0.5 and re-runs only those, useful for high-variance sampling diagnostics.
 
-### 7. Run EvoCodeBench (multi-round)
+### 7. Run EvoCode-Bench (multi-round)
 
-EvoCodeBench tasks use a different runner (`eval/run_multiround_single.sh`) backed by the [harbor_multiturn](https://github.com/UniPat-AI/harbor_multiturn) fork. It reads `OPENAI_API_KEY` / `OPENAI_API_BASE` directly (not the provider-based `MODEL_REGISTRY`):
+EvoCode-Bench tasks use a different runner (`eval/run_multiround_single.sh`) backed by the [harbor_multiturn](https://github.com/UniPat-AI/harbor_multiturn) fork. It reads `OPENAI_API_KEY` / `OPENAI_API_BASE` directly (not the provider-based `MODEL_REGISTRY`):
 
 ```bash
 # Point to any OpenAI-compatible endpoint that serves your model
@@ -258,7 +258,7 @@ All three datasets share the Terminal-Bench 2.0 task spec and Harbor's container
 | Dataset             | Tasks | Capability axis        | Curation                                         | Per-task agent budget |
 |:--------------------|------:|:-----------------------|:-------------------------------------------------|----------------------:|
 | DeepTerminalBench   |   50  | Depth (single-shot)    | Claude-Opus-4.6 Pass@4 calibrated; preserves headroom under Pass@1 | up to 90 min          |
-| EvoCodeBench        |   26  | Iteration (multi-turn) | 5–30 evolving rounds per theme; cumulative state across rounds     | up to 30 min/round    |
+| EvoCode-Bench        |   26  | Iteration (multi-turn) | 5-15 evolving rounds per task; cumulative state across rounds     | up to 30 min/round    |
 | RoadmapBench        |  115  | Evolution (version-upgrade) | Real open-source repos with multi-phase upgrade roadmaps     | up to 120 min         |
 
 Languages covered are **primarily Python**, with a smaller share of Bash, C, and other languages depending on the source repo. Median test functions per task is roughly 30, and median environment files per task is about 10.
