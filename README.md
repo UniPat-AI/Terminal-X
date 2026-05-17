@@ -13,7 +13,7 @@
 
 </div>
 
-A suite of three terminal-based datasets for evaluating LLM coding agents along three orthogonal dimensions of real-world software work — **depth**, **iteration**, and **evolution**. Every task is a self-contained problem inside a Docker image with execution-verified rewards, built on the [Terminal-Bench 2.0](https://www.tbench.ai/news/announcement-2-0) task format and the [Harbor](https://github.com/laude-institute/harbor) evaluation framework.
+Terminal-X is a suite of three terminal-based datasets for evaluating LLM coding agents: **depth**, **iteration**, and **evolution**. Every task is a self-contained problem inside a Docker image with execution-verified rewards, built on the [Terminal-Bench 2.0](https://www.tbench.ai/news/announcement-2-0) task format and the [Harbor](https://github.com/laude-institute/harbor) evaluation framework.
 
 | Dataset             | Capability   | Tasks | Format                                |
 |:--------------------|:-------------|------:|:--------------------------------------|
@@ -253,7 +253,7 @@ These are reported as **Avg Turns** and **Output Tok. (K)** in the leaderboard.
 
 ## Datasets at a Glance
 
-All three datasets share the Terminal-Bench 2.0 task spec and Harbor's container-based execution model, so the same evaluation primitives apply. They differ in **task structure** (single-shot vs. multi-round vs. version-upgrade) and in the **capability axis** they probe.
+All three datasets share the Terminal-Bench 2.0 task spec and Harbor's container-based execution model. They differ in **task structure**: single-shot tasks, multi-round tasks, and version-upgrade tasks.
 
 | Dataset             | Tasks | Capability axis        | Curation                                         | Per-task agent budget |
 |:--------------------|------:|:-----------------------|:-------------------------------------------------|----------------------:|
